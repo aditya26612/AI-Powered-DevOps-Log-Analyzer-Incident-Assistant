@@ -4,7 +4,7 @@ DevInsight AI - System Routes
 ===============================================================================
 """
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Request, Response, status
 
 from app.bootstrap.system import SystemBootstrap
 from app.services.system_service import SystemService
@@ -38,6 +38,22 @@ def health(
     Returns the operational health of the ML service.
     """
     return system_service.get_health()
+
+
+@router.get(
+    "/ready",
+    status_code=status.HTTP_204_NO_CONTENT,
+    responses={status.HTTP_503_SERVICE_UNAVAILABLE: {"description": "Model unavailable"}},
+)
+def ready(
+    request: Request,
+    system_service: SystemService = Depends(get_system_service),
+) -> Response:
+    if getattr(request.app.state, "model_ready", False):
+        report = system_service.get_health()
+        if report.status == "UP" and report.model_loaded:
+            return Response(status_code=status.HTTP_204_NO_CONTENT)
+    return Response(status_code=status.HTTP_503_SERVICE_UNAVAILABLE)
 
 
 @router.get(

@@ -39,9 +39,11 @@ async def lifespan(app: FastAPI):
 
     from app.api.v1.dependencies import get_prediction_service
     service = get_prediction_service()
+    app.state.model_ready = True
     try:
         yield
     finally:
+        app.state.model_ready = False
         service.close()
         get_prediction_service.cache_clear()
 

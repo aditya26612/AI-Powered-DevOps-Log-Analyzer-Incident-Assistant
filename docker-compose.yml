@@ -95,7 +95,7 @@ services:
       ENVIRONMENT: production
     healthcheck:
       <<: *http-health
-      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/system/health', timeout=3)"]
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/system/ready', timeout=3)"]
 
   user-service:
     image: devinsight/user-service:local
