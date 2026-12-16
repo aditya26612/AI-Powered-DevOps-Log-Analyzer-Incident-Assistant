@@ -1130,3 +1130,20 @@ The experiments do **not** provide evidence that the tested lexical reranking st
 The important outcome of this work is therefore not simply that multiple RAG techniques were implemented. The experiments establish a measured baseline and document which approaches improved, maintained, or degraded retrieval performance.
 
 The next meaningful improvement should be evaluated using a semantic reranking approach and compared against the existing benchmark and frozen reference configuration.
+
+
+---
+
+# 26. Offline cross-encoder follow-up
+
+On December 15, 2026, the original 20-query runbook benchmark was rerun against an isolated in-memory index with local `nomic-embed-text:latest` embeddings and 1,000-character chunks with zero overlap. The cached `BAAI/bge-reranker-v2-m3` cross-encoder rescored the same 3–10 RRF candidates per query on a Core i5-12450H CPU using four PyTorch threads.
+
+| Variant | MRR@5 | Hit@1 | Warm p50 | Warm p95 |
+|---|---:|---:|---:|---:|
+| Dense | 0.8000 | 70% (14/20) | 41.7 ms | 79.3 ms |
+| RRF | 0.9250 | 85% (17/20) | 42.0 ms | 80.2 ms |
+| RRF + cross-encoder | 0.9250 | 90% (18/20) | 16.64 s | 27.16 s |
+
+This table uses fresh values throughout. The archived dense and RRF figures in section 18 belong to their earlier run. The combined latency sums retrieval and reranking for each query. Model load, indexing, and Ollama answer generation are outside the measured interval.
+
+**Decision:** Retain RRF. The cross-encoder improved Hit@1 by one query, maintained MRR@5, and added 16.58 s p50 and 27.12 s p95 for reranking alone. Two expected runbooks moved up and two moved down.
