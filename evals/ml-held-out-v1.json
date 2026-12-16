@@ -1,0 +1,258 @@
+[
+  {
+    "id": "holdout-01-incident",
+    "category": "database",
+    "level": "ERROR",
+    "service_name": "fulfillment-view",
+    "message": "Snapshot reads have stopped: the failover endpoint rejects every socket until the read deadline.",
+    "is_anomaly": true
+  },
+  {
+    "id": "holdout-01-control",
+    "category": "database",
+    "level": "INFO",
+    "service_name": "fulfillment-view",
+    "message": "Snapshot read fell back to the second replica and returned 64 pending orders.",
+    "is_anomaly": false
+  },
+  {
+    "id": "holdout-02-incident",
+    "category": "database",
+    "level": "INFO",
+    "service_name": "meter-indexer",
+    "message": "No meter rows written for 11 minutes. Writer shows zero successful commits across all shards.",
+    "is_anomaly": true
+  },
+  {
+    "id": "holdout-02-control",
+    "category": "database",
+    "level": "INFO",
+    "service_name": "meter-indexer",
+    "message": "No meter rows written in this interval because the upstream batch was empty.",
+    "is_anomaly": false
+  },
+  {
+    "id": "holdout-03-incident",
+    "category": "database",
+    "level": "WARN",
+    "service_name": "label-resolver",
+    "message": "Every label lookup has a lock wait of 12 seconds and the resolver is refusing new work.",
+    "is_anomaly": true
+  },
+  {
+    "id": "holdout-03-control",
+    "category": "database",
+    "level": "WARN",
+    "service_name": "label-resolver",
+    "message": "A single label lookup waited on a short lock and then succeeded within budget.",
+    "is_anomaly": false
+  },
+  {
+    "id": "holdout-04-incident",
+    "category": "messaging",
+    "level": "ERROR",
+    "service_name": "refund-reconciler",
+    "message": "Refund stream seek failed with OFFSET_OUT_OF_RANGE; committed offsets cannot be read after retention advanced.",
+    "is_anomaly": true
+  },
+  {
+    "id": "holdout-04-control",
+    "category": "messaging",
+    "level": "WARN",
+    "service_name": "refund-reconciler",
+    "message": "Refund stream restarted from its saved offset; backlog drained within the rebalance budget.",
+    "is_anomaly": false
+  },
+  {
+    "id": "holdout-05-incident",
+    "category": "messaging",
+    "level": "WARN",
+    "service_name": "usage-relay",
+    "message": "Consumer count fell to zero and unhandled usage records are accumulating in every assigned partition.",
+    "is_anomaly": true
+  },
+  {
+    "id": "holdout-05-control",
+    "category": "messaging",
+    "level": "WARN",
+    "service_name": "usage-relay",
+    "message": "Consumer count briefly fell during a planned rebalance and the backlog returned to zero.",
+    "is_anomaly": false
+  },
+  {
+    "id": "holdout-06-incident",
+    "category": "messaging",
+    "level": "INFO",
+    "service_name": "shipment-router",
+    "message": "Publisher has acknowledged zero shipments in ten minutes while its pending buffer continues growing.",
+    "is_anomaly": true
+  },
+  {
+    "id": "holdout-06-control",
+    "category": "messaging",
+    "level": "INFO",
+    "service_name": "shipment-router",
+    "message": "Publisher acknowledged 22 shipments; the pending buffer returned to zero.",
+    "is_anomaly": false
+  },
+  {
+    "id": "holdout-07-incident",
+    "category": "network",
+    "level": "ERROR",
+    "service_name": "export-connector",
+    "message": "The upstream trust handshake rejects the expired peer certificate on all export requests.",
+    "is_anomaly": true
+  },
+  {
+    "id": "holdout-07-control",
+    "category": "network",
+    "level": "ERROR",
+    "service_name": "export-connector",
+    "message": "A one-off handshake failure on a retired endpoint was expected during a smoke check; active exports succeeded.",
+    "is_anomaly": false
+  },
+  {
+    "id": "holdout-08-incident",
+    "category": "network",
+    "level": "ERROR",
+    "service_name": "address-lookup",
+    "message": "Resolver reports SERVFAIL for every geocode dependency and no address lookups can finish.",
+    "is_anomaly": true
+  },
+  {
+    "id": "holdout-08-control",
+    "category": "network",
+    "level": "WARN",
+    "service_name": "address-lookup",
+    "message": "One resolver missed its cache entry and an alternate resolver returned the lookup successfully.",
+    "is_anomaly": false
+  },
+  {
+    "id": "holdout-09-incident",
+    "category": "network",
+    "level": "WARN",
+    "service_name": "product-preview",
+    "message": "All preview requests time out after retransmission and no response bytes reach the proxy.",
+    "is_anomaly": true
+  },
+  {
+    "id": "holdout-09-control",
+    "category": "network",
+    "level": "INFO",
+    "service_name": "product-preview",
+    "message": "One preview response was slow during cache fill and returned a complete response.",
+    "is_anomaly": false
+  },
+  {
+    "id": "holdout-10-incident",
+    "category": "resource",
+    "level": "ERROR",
+    "service_name": "label-renderer",
+    "message": "The rendering spool cannot append data because its mount is read-only. Every label render is queued indefinitely.",
+    "is_anomaly": true
+  },
+  {
+    "id": "holdout-10-control",
+    "category": "resource",
+    "level": "WARN",
+    "service_name": "label-renderer",
+    "message": "A read-only reference mount was skipped; output was written to the writable spool.",
+    "is_anomaly": false
+  },
+  {
+    "id": "holdout-11-incident",
+    "category": "resource",
+    "level": "WARN",
+    "service_name": "statement-worker",
+    "message": "Memory throttling is sustained and no statement jobs have reached completion for eight minutes.",
+    "is_anomaly": true
+  },
+  {
+    "id": "holdout-11-control",
+    "category": "resource",
+    "level": "WARN",
+    "service_name": "statement-worker",
+    "message": "A single memory pressure warning cleared after the large statement was exported.",
+    "is_anomaly": false
+  },
+  {
+    "id": "holdout-12-incident",
+    "category": "resource",
+    "level": "FATAL",
+    "service_name": "backup-index",
+    "message": "Inode allocation failed on the backup index volume and new checkpoints cannot be written.",
+    "is_anomaly": true
+  },
+  {
+    "id": "holdout-12-control",
+    "category": "resource",
+    "level": "INFO",
+    "service_name": "backup-index",
+    "message": "Backup index compacted successfully and inode utilization dropped below the alert threshold.",
+    "is_anomaly": false
+  },
+  {
+    "id": "holdout-13-incident",
+    "category": "dependency",
+    "level": "ERROR",
+    "service_name": "tax-estimator",
+    "message": "Pricing dependency returned HTTP 503 for every rate lookup and checkout tax calculations stopped.",
+    "is_anomaly": true
+  },
+  {
+    "id": "holdout-13-control",
+    "category": "dependency",
+    "level": "WARN",
+    "service_name": "tax-estimator",
+    "message": "One rate lookup returned HTTP 503; an allowed cached rate completed the request.",
+    "is_anomaly": false
+  },
+  {
+    "id": "holdout-14-incident",
+    "category": "dependency",
+    "level": "INFO",
+    "service_name": "archive-sync",
+    "message": "The identity endpoint has denied all archive sync operations for five consecutive runs; backlog is rising.",
+    "is_anomaly": true
+  },
+  {
+    "id": "holdout-14-control",
+    "category": "dependency",
+    "level": "INFO",
+    "service_name": "archive-sync",
+    "message": "One expired session was replaced automatically and the archive sync finished.",
+    "is_anomaly": false
+  },
+  {
+    "id": "holdout-15-incident",
+    "category": "input",
+    "level": "ERROR",
+    "service_name": "profile-import",
+    "message": "Shard 3 rejects every schema-valid profile batch because the decoder registry has no active version.",
+    "is_anomaly": true
+  },
+  {
+    "id": "holdout-15-control",
+    "category": "input",
+    "level": "WARN",
+    "service_name": "profile-import",
+    "message": "One deliberately malformed preview was rejected by the decoder and no batch was submitted.",
+    "is_anomaly": false
+  },
+  {
+    "id": "holdout-16-incident",
+    "category": "input",
+    "level": "ERROR",
+    "service_name": "delivery-events",
+    "message": "Every newly emitted event has a truncated message body and consumers cannot decode the live stream.",
+    "is_anomaly": true
+  },
+  {
+    "id": "holdout-16-control",
+    "category": "input",
+    "level": "ERROR",
+    "service_name": "delivery-events",
+    "message": "An invalid sample event from a test harness was discarded as expected; the live stream continued.",
+    "is_anomaly": false
+  }
+]

@@ -1,0 +1,3655 @@
+{
+  "run_utc": "2026-12-16T09:23:32+00:00",
+  "environment": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.0",
+    "scikit_learn": "1.8.0",
+    "numpy": "2.4.6"
+  },
+  "datasets": {
+    "baseline": {
+      "path": "ml-pipeline/data/labeled_operational_logs.jsonl",
+      "sha256": "01d08117afe00dc7ca16515505e55a931d70352b5541c9cebf1ed6df3ad0d710"
+    },
+    "held_out": {
+      "path": "evals/ml-held-out-v1.json",
+      "sha256": "cf1450c80d42e4f8e98559bc06afb7c83d6eec7b1eec90ca987961c5e0c1ab81"
+    }
+  },
+  "models": {
+    "v1": {
+      "model_version": "1.0.0",
+      "threshold": 0.0,
+      "artifact_sha256": "f20a0402a69f405faa6f17cc5b8d4677ee5c3769b4e0fc4a2db3d0abddcd221f",
+      "datasets": {
+        "baseline": {
+          "n": 213,
+          "excluded": 2,
+          "metrics": {
+            "tp": 13,
+            "fp": 0,
+            "tn": 149,
+            "fn": 51,
+            "precision": 1.0,
+            "recall": 0.203125,
+            "f1": 0.33766233766233766,
+            "false_alerts_per_1000_normal": 0.0,
+            "average_precision": 0.7183966222386687,
+            "roc_auc": 0.7404572147651007
+          },
+          "by_category": {
+            "healthy_operation": {
+              "total": 104,
+              "missed_incidents": 0,
+              "false_alerts": 0
+            },
+            "benign_warning": {
+              "total": 23,
+              "missed_incidents": 0,
+              "false_alerts": 0
+            },
+            "benign_error": {
+              "total": 22,
+              "missed_incidents": 0,
+              "false_alerts": 0
+            },
+            "silent_info_anomaly": {
+              "total": 29,
+              "missed_incidents": 29,
+              "false_alerts": 0
+            },
+            "operational_incident": {
+              "total": 35,
+              "missed_incidents": 22,
+              "false_alerts": 0
+            }
+          },
+          "cases": [
+            {
+              "id": 1,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.0898701814641909
+            },
+            {
+              "id": 2,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.17271616132690637
+            },
+            {
+              "id": 3,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.16234305245028086
+            },
+            {
+              "id": 4,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10240267723673246
+            },
+            {
+              "id": 5,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.09123001415374288
+            },
+            {
+              "id": 6,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.04997649842442908
+            },
+            {
+              "id": 7,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.13209558725643844
+            },
+            {
+              "id": 8,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.03035137192450177
+            },
+            {
+              "id": 9,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.07666214241885588
+            },
+            {
+              "id": 10,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.07874751924249307
+            },
+            {
+              "id": 11,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.04966278497384663
+            },
+            {
+              "id": 12,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.10551629396536244
+            },
+            {
+              "id": 13,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.06276661122858285
+            },
+            {
+              "id": 14,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.09661050757709971
+            },
+            {
+              "id": 15,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.07327065921279174
+            },
+            {
+              "id": 16,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.09639214896497966
+            },
+            {
+              "id": 17,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.000733532989275365
+            },
+            {
+              "id": 18,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.0313281552907001
+            },
+            {
+              "id": 19,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.05452593726881738
+            },
+            {
+              "id": 20,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.005111669205093317
+            },
+            {
+              "id": 21,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.04683104854381237
+            },
+            {
+              "id": 22,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.01425345793073185
+            },
+            {
+              "id": 23,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10470511921539466
+            },
+            {
+              "id": 24,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10566730766622118
+            },
+            {
+              "id": 25,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10371658707258763
+            },
+            {
+              "id": 26,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.1054913597045054
+            },
+            {
+              "id": 27,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.09285127135086158
+            },
+            {
+              "id": 28,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10834966032927007
+            },
+            {
+              "id": 29,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.09815859885727068
+            },
+            {
+              "id": 30,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10136303182933265
+            },
+            {
+              "id": 31,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10748276438362392
+            },
+            {
+              "id": 32,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.09919737503849013
+            },
+            {
+              "id": 33,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10860916060466497
+            },
+            {
+              "id": 34,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.09148252761908598
+            },
+            {
+              "id": 35,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.08940766217007357
+            },
+            {
+              "id": 36,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10639745944839879
+            },
+            {
+              "id": 37,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.08940766217007357
+            },
+            {
+              "id": 38,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.09791019203833995
+            },
+            {
+              "id": 39,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10725266256547378
+            },
+            {
+              "id": 40,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.1048971014287845
+            },
+            {
+              "id": 41,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10417563697927312
+            },
+            {
+              "id": 42,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.09045528411921355
+            },
+            {
+              "id": 43,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.09312635313405893
+            },
+            {
+              "id": 44,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10411373394683854
+            },
+            {
+              "id": 45,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.08940766217007357
+            },
+            {
+              "id": 46,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.09713975305648742
+            },
+            {
+              "id": 47,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10356554248538064
+            },
+            {
+              "id": 48,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.1048971014287845
+            },
+            {
+              "id": 49,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10356554248538064
+            },
+            {
+              "id": 50,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.09709083910399552
+            },
+            {
+              "id": 51,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.08630582587143887
+            },
+            {
+              "id": 52,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.09958932317265407
+            },
+            {
+              "id": 53,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.08990602693405031
+            },
+            {
+              "id": 54,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.09437322788857239
+            },
+            {
+              "id": 55,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10417563697927312
+            },
+            {
+              "id": 56,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10172450416129525
+            },
+            {
+              "id": 57,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.09947574195096753
+            },
+            {
+              "id": 58,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.09318497760012179
+            },
+            {
+              "id": 59,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.08940766217007357
+            },
+            {
+              "id": 60,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.1056421634685159
+            },
+            {
+              "id": 61,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.08940766217007357
+            },
+            {
+              "id": 62,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.09260673151635418
+            },
+            {
+              "id": 63,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.09947574195096753
+            },
+            {
+              "id": 64,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10172450416129525
+            },
+            {
+              "id": 65,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10356554248538064
+            },
+            {
+              "id": 66,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.09318497760012179
+            },
+            {
+              "id": 67,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.08562649030464947
+            },
+            {
+              "id": 68,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.1032790409527729
+            },
+            {
+              "id": 69,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.08990602693405031
+            },
+            {
+              "id": 70,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.09713975305648742
+            },
+            {
+              "id": 71,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10099784591247168
+            },
+            {
+              "id": 72,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10384288182167145
+            },
+            {
+              "id": 73,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10725266256547378
+            },
+            {
+              "id": 74,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.09709083910399552
+            },
+            {
+              "id": 75,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.08630582587143887
+            },
+            {
+              "id": 76,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.1056421634685159
+            },
+            {
+              "id": 77,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.08940766217007357
+            },
+            {
+              "id": 78,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.09437322788857239
+            },
+            {
+              "id": 79,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10417563697927312
+            },
+            {
+              "id": 80,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.09827508209166524
+            },
+            {
+              "id": 81,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10099784591247168
+            },
+            {
+              "id": 82,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.09148252761908598
+            },
+            {
+              "id": 83,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.08562649030464947
+            },
+            {
+              "id": 84,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10503409587267942
+            },
+            {
+              "id": 85,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.08630582587143887
+            },
+            {
+              "id": 86,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.09401146592428156
+            },
+            {
+              "id": 87,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10725266256547378
+            },
+            {
+              "id": 88,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.1048971014287845
+            },
+            {
+              "id": 89,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10099784591247168
+            },
+            {
+              "id": 90,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.09148252761908598
+            },
+            {
+              "id": 91,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.08940766217007357
+            },
+            {
+              "id": 92,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10095788275601147
+            },
+            {
+              "id": 93,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.08940766217007357
+            },
+            {
+              "id": 94,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.09437322788857239
+            },
+            {
+              "id": 95,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10180463736488848
+            },
+            {
+              "id": 96,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10172450416129525
+            },
+            {
+              "id": 97,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10356554248538064
+            },
+            {
+              "id": 98,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.09998134260908237
+            },
+            {
+              "id": 99,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.08990602693405031
+            },
+            {
+              "id": 100,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10247492987863
+            },
+            {
+              "id": 101,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.08630582587143887
+            },
+            {
+              "id": 102,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.09401146592428156
+            },
+            {
+              "id": 103,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10180463736488848
+            },
+            {
+              "id": 104,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10238006448485798
+            },
+            {
+              "id": 105,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10180463736488848
+            },
+            {
+              "id": 106,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.09354740165571113
+            },
+            {
+              "id": 107,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.08940766217007357
+            },
+            {
+              "id": 108,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10503409587267942
+            },
+            {
+              "id": 109,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.08562649030464947
+            },
+            {
+              "id": 110,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.09401146592428156
+            },
+            {
+              "id": 111,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10180463736488848
+            },
+            {
+              "id": 112,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10049436364402636
+            },
+            {
+              "id": 113,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10417563697927312
+            },
+            {
+              "id": 114,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.09709083910399552
+            },
+            {
+              "id": 115,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.08990602693405031
+            },
+            {
+              "id": 116,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10503409587267942
+            },
+            {
+              "id": 117,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.08349066979247455
+            },
+            {
+              "id": 118,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.09401146592428156
+            },
+            {
+              "id": 119,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10356554248538064
+            },
+            {
+              "id": 120,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.09423593497849497
+            },
+            {
+              "id": 121,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.09552058044321804
+            },
+            {
+              "id": 122,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.04725551568844055
+            },
+            {
+              "id": 123,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.057800323771785234
+            },
+            {
+              "id": 124,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.039390754893930624
+            },
+            {
+              "id": 125,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10894943145711689
+            },
+            {
+              "id": 126,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.03683244023810406
+            },
+            {
+              "id": 127,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.0889284022006675
+            },
+            {
+              "id": 128,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.027181311370388705
+            },
+            {
+              "id": 129,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.11022325567619062
+            },
+            {
+              "id": 130,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.04725551568844055
+            },
+            {
+              "id": 131,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.08419385172659827
+            },
+            {
+              "id": 132,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.03881471295035277
+            },
+            {
+              "id": 133,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.1012458891961317
+            },
+            {
+              "id": 134,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.00584494402886615
+            },
+            {
+              "id": 135,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.08250439511927204
+            },
+            {
+              "id": 136,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.02776446622015105
+            },
+            {
+              "id": 137,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10397307699926128
+            },
+            {
+              "id": 138,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.010742939359365877
+            },
+            {
+              "id": 139,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.08450907538018776
+            },
+            {
+              "id": 140,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.03877570591225965
+            },
+            {
+              "id": 141,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.1012458891961317
+            },
+            {
+              "id": 142,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.00584494402886615
+            },
+            {
+              "id": 143,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.0819749528869812
+            },
+            {
+              "id": 144,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.027181311370388705
+            },
+            {
+              "id": 145,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10397307699926128
+            },
+            {
+              "id": 146,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.010742939359365877
+            },
+            {
+              "id": 147,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.08450907538018776
+            },
+            {
+              "id": 148,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.03881471295035277
+            },
+            {
+              "id": 149,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10385641894561842
+            },
+            {
+              "id": 150,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.00584494402886615
+            },
+            {
+              "id": 151,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.08218780096746414
+            },
+            {
+              "id": 152,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.02776446622015105
+            },
+            {
+              "id": 153,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10217993499519507
+            },
+            {
+              "id": 154,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.018131559783454376
+            },
+            {
+              "id": 155,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.08450907538018776
+            },
+            {
+              "id": 156,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.03471870864959392
+            },
+            {
+              "id": 157,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10320899096295116
+            },
+            {
+              "id": 158,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.00584494402886615
+            },
+            {
+              "id": 159,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.08250439511927204
+            },
+            {
+              "id": 160,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.023287841418811905
+            },
+            {
+              "id": 161,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.14793837576455782
+            },
+            {
+              "id": 162,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.04461936451264681
+            },
+            {
+              "id": 163,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.1366607533304957
+            },
+            {
+              "id": 164,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.005819673902415778
+            },
+            {
+              "id": 165,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.13839039055636598
+            },
+            {
+              "id": 166,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.044704224396633685
+            },
+            {
+              "id": 167,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.1265173949221886
+            },
+            {
+              "id": 168,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.009850432703675915
+            },
+            {
+              "id": 169,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.14901641409111233
+            },
+            {
+              "id": 170,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.04178326503870322
+            },
+            {
+              "id": 171,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.1366607533304957
+            },
+            {
+              "id": 172,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.005819673902415778
+            },
+            {
+              "id": 173,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.13839039055636598
+            },
+            {
+              "id": 174,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.04314106515846383
+            },
+            {
+              "id": 175,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.1265173949221886
+            },
+            {
+              "id": 176,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.009850432703675915
+            },
+            {
+              "id": 177,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.14901641409111233
+            },
+            {
+              "id": 178,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.04171653137411846
+            },
+            {
+              "id": 179,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.1366607533304957
+            },
+            {
+              "id": 180,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.005819673902415778
+            },
+            {
+              "id": 181,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.13839039055636598
+            },
+            {
+              "id": 182,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.04289932201472613
+            },
+            {
+              "id": 183,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.1265173949221886
+            },
+            {
+              "id": 184,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.009850432703675915
+            },
+            {
+              "id": 185,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.004060727157225941
+            },
+            {
+              "id": 186,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.023251888741601667
+            },
+            {
+              "id": 187,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.07685326934760245
+            },
+            {
+              "id": 188,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.005500610817598783
+            },
+            {
+              "id": 189,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.012976368521052772
+            },
+            {
+              "id": 190,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.002414574914934353
+            },
+            {
+              "id": 191,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.01832770313011578
+            },
+            {
+              "id": 192,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.07902795140088636
+            },
+            {
+              "id": 193,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.004782850444931874
+            },
+            {
+              "id": 194,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.0007797418381870758
+            },
+            {
+              "id": 195,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.004060727157225941
+            },
+            {
+              "id": 196,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.013266076272765992
+            },
+            {
+              "id": 197,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.06568380206137853
+            },
+            {
+              "id": 198,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.005552063553675213
+            },
+            {
+              "id": 199,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.014356786875371785
+            },
+            {
+              "id": 200,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.005347405601716537
+            },
+            {
+              "id": 201,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.02767112365577873
+            },
+            {
+              "id": 202,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.08121371026075158
+            },
+            {
+              "id": 203,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.004782850444931874
+            },
+            {
+              "id": 204,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.0026673331524288413
+            },
+            {
+              "id": 205,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.01598186716621075
+            },
+            {
+              "id": 206,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.04008399708290877
+            },
+            {
+              "id": 207,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.06568380206137853
+            },
+            {
+              "id": 208,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.006048467324422324
+            },
+            {
+              "id": 209,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.0010029577403509737
+            },
+            {
+              "id": 210,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.0015913002621299466
+            },
+            {
+              "id": 211,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.02194004877932576
+            },
+            {
+              "id": 212,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.07762400324102853
+            },
+            {
+              "id": 213,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.0031153325716174463
+            }
+          ]
+        },
+        "held_out": {
+          "n": 32,
+          "excluded": 0,
+          "metrics": {
+            "tp": 1,
+            "fp": 1,
+            "tn": 15,
+            "fn": 15,
+            "precision": 0.5,
+            "recall": 0.0625,
+            "f1": 0.1111111111111111,
+            "false_alerts_per_1000_normal": 62.5,
+            "average_precision": 0.629453407865236,
+            "roc_auc": 0.66796875
+          },
+          "by_category": {
+            "database": {
+              "total": 6,
+              "missed_incidents": 3,
+              "false_alerts": 0
+            },
+            "messaging": {
+              "total": 6,
+              "missed_incidents": 3,
+              "false_alerts": 0
+            },
+            "network": {
+              "total": 6,
+              "missed_incidents": 3,
+              "false_alerts": 1
+            },
+            "resource": {
+              "total": 6,
+              "missed_incidents": 2,
+              "false_alerts": 0
+            },
+            "dependency": {
+              "total": 4,
+              "missed_incidents": 2,
+              "false_alerts": 0
+            },
+            "input": {
+              "total": 4,
+              "missed_incidents": 2,
+              "false_alerts": 0
+            }
+          },
+          "cases": [
+            {
+              "id": "holdout-01-incident",
+              "category": "database",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.02385755829005054
+            },
+            {
+              "id": "holdout-01-control",
+              "category": "database",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.07728157161134458
+            },
+            {
+              "id": "holdout-02-incident",
+              "category": "database",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.05741758002583197
+            },
+            {
+              "id": "holdout-02-control",
+              "category": "database",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.061388229914668135
+            },
+            {
+              "id": "holdout-03-incident",
+              "category": "database",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.0034598762486405255
+            },
+            {
+              "id": "holdout-03-control",
+              "category": "database",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.033414591417770034
+            },
+            {
+              "id": "holdout-04-incident",
+              "category": "messaging",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.03710305071539577
+            },
+            {
+              "id": "holdout-04-control",
+              "category": "messaging",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.05100879703235628
+            },
+            {
+              "id": "holdout-05-incident",
+              "category": "messaging",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.044381512480727414
+            },
+            {
+              "id": "holdout-05-control",
+              "category": "messaging",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.03165030972571048
+            },
+            {
+              "id": "holdout-06-incident",
+              "category": "messaging",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.06378435861865445
+            },
+            {
+              "id": "holdout-06-control",
+              "category": "messaging",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.13780609426628837
+            },
+            {
+              "id": "holdout-07-incident",
+              "category": "network",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.04156741418757404
+            },
+            {
+              "id": "holdout-07-control",
+              "category": "network",
+              "expected": false,
+              "predicted": true,
+              "decision_score": -0.003352478758593458
+            },
+            {
+              "id": "holdout-08-incident",
+              "category": "network",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.028570069780479823
+            },
+            {
+              "id": "holdout-08-control",
+              "category": "network",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.01200052982774813
+            },
+            {
+              "id": "holdout-09-incident",
+              "category": "network",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.04116699493749809
+            },
+            {
+              "id": "holdout-09-control",
+              "category": "network",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.059778330524678625
+            },
+            {
+              "id": "holdout-10-incident",
+              "category": "resource",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.009448486029346004
+            },
+            {
+              "id": "holdout-10-control",
+              "category": "resource",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.039917035116277755
+            },
+            {
+              "id": "holdout-11-incident",
+              "category": "resource",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.0397651650829437
+            },
+            {
+              "id": "holdout-11-control",
+              "category": "resource",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.045096179861279895
+            },
+            {
+              "id": "holdout-12-incident",
+              "category": "resource",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.001609031640612657
+            },
+            {
+              "id": "holdout-12-control",
+              "category": "resource",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.06116328110163011
+            },
+            {
+              "id": "holdout-13-incident",
+              "category": "dependency",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.03140970258711073
+            },
+            {
+              "id": "holdout-13-control",
+              "category": "dependency",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.03610078772373304
+            },
+            {
+              "id": "holdout-14-incident",
+              "category": "dependency",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.03829774041222678
+            },
+            {
+              "id": "holdout-14-control",
+              "category": "dependency",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.09016413446417432
+            },
+            {
+              "id": "holdout-15-incident",
+              "category": "input",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.02598715599762491
+            },
+            {
+              "id": "holdout-15-control",
+              "category": "input",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.034487126351561814
+            },
+            {
+              "id": "holdout-16-incident",
+              "category": "input",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.007452771109751732
+            },
+            {
+              "id": "holdout-16-control",
+              "category": "input",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.007753105915403569
+            }
+          ]
+        }
+      }
+    },
+    "v2": {
+      "model_version": "2.0.0-candidate",
+      "threshold": -0.02,
+      "artifact_sha256": "f4d1d9939b4cbd2dc5da7e8ca60da0ea5b5f4688283a4530a35d1d45bca2451d",
+      "datasets": {
+        "baseline": {
+          "n": 213,
+          "excluded": 2,
+          "metrics": {
+            "tp": 29,
+            "fp": 8,
+            "tn": 141,
+            "fn": 35,
+            "precision": 0.7837837837837838,
+            "recall": 0.453125,
+            "f1": 0.5742574257425742,
+            "false_alerts_per_1000_normal": 53.691275167785236,
+            "average_precision": 0.6819674601693928,
+            "roc_auc": 0.7464345637583892
+          },
+          "by_category": {
+            "healthy_operation": {
+              "total": 104,
+              "missed_incidents": 0,
+              "false_alerts": 0
+            },
+            "benign_warning": {
+              "total": 23,
+              "missed_incidents": 0,
+              "false_alerts": 0
+            },
+            "benign_error": {
+              "total": 22,
+              "missed_incidents": 0,
+              "false_alerts": 8
+            },
+            "silent_info_anomaly": {
+              "total": 29,
+              "missed_incidents": 20,
+              "false_alerts": 0
+            },
+            "operational_incident": {
+              "total": 35,
+              "missed_incidents": 15,
+              "false_alerts": 0
+            }
+          },
+          "cases": [
+            {
+              "id": 1,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.025062263862649203
+            },
+            {
+              "id": 2,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.09928632127624926
+            },
+            {
+              "id": 3,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.10807846341477245
+            },
+            {
+              "id": 4,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.05811922487376897
+            },
+            {
+              "id": 5,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.027650538494720267
+            },
+            {
+              "id": 6,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": -0.006423111129573278
+            },
+            {
+              "id": 7,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.06667625141778721
+            },
+            {
+              "id": 8,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": true,
+              "decision_score": -0.03416611879658327
+            },
+            {
+              "id": 9,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.022989063561699496
+            },
+            {
+              "id": 10,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.03972871574909215
+            },
+            {
+              "id": 11,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": -0.01966816822095596
+            },
+            {
+              "id": 12,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.049927727840541225
+            },
+            {
+              "id": 13,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.0002590142719842703
+            },
+            {
+              "id": 14,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.02374943302454241
+            },
+            {
+              "id": 15,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.018909620163901297
+            },
+            {
+              "id": 16,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.022393133281751132
+            },
+            {
+              "id": 17,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.04033299294544446
+            },
+            {
+              "id": 18,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.031133131748818044
+            },
+            {
+              "id": 19,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.009707134269207274
+            },
+            {
+              "id": 20,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.04361624541596976
+            },
+            {
+              "id": 21,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.07460436360699008
+            },
+            {
+              "id": 22,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": false,
+              "decision_score": -0.007331801383901659
+            },
+            {
+              "id": 23,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.06307518729164074
+            },
+            {
+              "id": 24,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.04841213305358172
+            },
+            {
+              "id": 25,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.07333654702271697
+            },
+            {
+              "id": 26,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.07506822187015144
+            },
+            {
+              "id": 27,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.05761266977400331
+            },
+            {
+              "id": 28,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.036497767612751475
+            },
+            {
+              "id": 29,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.07506822187015144
+            },
+            {
+              "id": 30,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.042474497793381694
+            },
+            {
+              "id": 31,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.06288650424639936
+            },
+            {
+              "id": 32,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.04619605337898908
+            },
+            {
+              "id": 33,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.07752733109595805
+            },
+            {
+              "id": 34,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.07612634754514674
+            },
+            {
+              "id": 35,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.05931837211384816
+            },
+            {
+              "id": 36,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.03943983001350576
+            },
+            {
+              "id": 37,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.07636892214779512
+            },
+            {
+              "id": 38,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.04262166108892801
+            },
+            {
+              "id": 39,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.06457288547928863
+            },
+            {
+              "id": 40,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.047369530267338256
+            },
+            {
+              "id": 41,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.07427621049897265
+            },
+            {
+              "id": 42,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.07343710153296923
+            },
+            {
+              "id": 43,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.060399829206270295
+            },
+            {
+              "id": 44,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.03869381960925883
+            },
+            {
+              "id": 45,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.07636892214779512
+            },
+            {
+              "id": 46,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.044572436800231985
+            },
+            {
+              "id": 47,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.06307501291764434
+            },
+            {
+              "id": 48,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.047369530267338256
+            },
+            {
+              "id": 49,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.07636892214779512
+            },
+            {
+              "id": 50,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.07427621049897265
+            },
+            {
+              "id": 51,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.055695624402863686
+            },
+            {
+              "id": 52,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.03454504118783286
+            },
+            {
+              "id": 53,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.07427621049897265
+            },
+            {
+              "id": 54,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.039832809699134886
+            },
+            {
+              "id": 55,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.06113917501332816
+            },
+            {
+              "id": 56,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.04716971737495246
+            },
+            {
+              "id": 57,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.07612634754514674
+            },
+            {
+              "id": 58,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.0737363114747962
+            },
+            {
+              "id": 59,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.05931837211384816
+            },
+            {
+              "id": 60,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.03781894651419848
+            },
+            {
+              "id": 61,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.07636892214779512
+            },
+            {
+              "id": 62,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.0443887116873396
+            },
+            {
+              "id": 63,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.06302597615708255
+            },
+            {
+              "id": 64,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.04716971737495246
+            },
+            {
+              "id": 65,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.07636892214779512
+            },
+            {
+              "id": 66,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.0737363114747962
+            },
+            {
+              "id": 67,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.056564651588687176
+            },
+            {
+              "id": 68,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.03579528160819517
+            },
+            {
+              "id": 69,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.07427621049897265
+            },
+            {
+              "id": 70,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.044572436800231985
+            },
+            {
+              "id": 71,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.06058288217195851
+            },
+            {
+              "id": 72,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.04930964273086336
+            },
+            {
+              "id": 73,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.07740918308801331
+            },
+            {
+              "id": 74,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.07427621049897265
+            },
+            {
+              "id": 75,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.055695624402863686
+            },
+            {
+              "id": 76,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.03781894651419848
+            },
+            {
+              "id": 77,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.07636892214779512
+            },
+            {
+              "id": 78,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.039832809699134886
+            },
+            {
+              "id": 79,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.06113917501332816
+            },
+            {
+              "id": 80,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.044367187660703356
+            },
+            {
+              "id": 81,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.0737363114747962
+            },
+            {
+              "id": 82,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.07612634754514674
+            },
+            {
+              "id": 83,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.056564651588687176
+            },
+            {
+              "id": 84,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.03880256527684278
+            },
+            {
+              "id": 85,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.07272795131087623
+            },
+            {
+              "id": 86,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.04179224295543832
+            },
+            {
+              "id": 87,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.06457288547928863
+            },
+            {
+              "id": 88,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.047369530267338256
+            },
+            {
+              "id": 89,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.0737363114747962
+            },
+            {
+              "id": 90,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.07612634754514674
+            },
+            {
+              "id": 91,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.05931837211384816
+            },
+            {
+              "id": 92,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.037691408623870326
+            },
+            {
+              "id": 93,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.07636892214779512
+            },
+            {
+              "id": 94,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.039832809699134886
+            },
+            {
+              "id": 95,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.059740032078293925
+            },
+            {
+              "id": 96,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.04716971737495246
+            },
+            {
+              "id": 97,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.07636892214779512
+            },
+            {
+              "id": 98,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.07740918308801331
+            },
+            {
+              "id": 99,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.0571259525641416
+            },
+            {
+              "id": 100,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.03707034948126087
+            },
+            {
+              "id": 101,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.07272795131087623
+            },
+            {
+              "id": 102,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.04179224295543832
+            },
+            {
+              "id": 103,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.059740032078293925
+            },
+            {
+              "id": 104,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.04611670354300762
+            },
+            {
+              "id": 105,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.07272795131087623
+            },
+            {
+              "id": 106,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.07272795131087623
+            },
+            {
+              "id": 107,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.05931837211384816
+            },
+            {
+              "id": 108,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.03880256527684278
+            },
+            {
+              "id": 109,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.0737363114747962
+            },
+            {
+              "id": 110,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.04179224295543832
+            },
+            {
+              "id": 111,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.059740032078293925
+            },
+            {
+              "id": 112,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.04963503078066861
+            },
+            {
+              "id": 113,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.07427621049897265
+            },
+            {
+              "id": 114,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.07427621049897265
+            },
+            {
+              "id": 115,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.0571259525641416
+            },
+            {
+              "id": 116,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.03880256527684278
+            },
+            {
+              "id": 117,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.07256961665916417
+            },
+            {
+              "id": 118,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.04179224295543832
+            },
+            {
+              "id": 119,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.06307501291764434
+            },
+            {
+              "id": 120,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.04606167093360436
+            },
+            {
+              "id": 121,
+              "category": "healthy_operation",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.0719609815226741
+            },
+            {
+              "id": 122,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": false,
+              "decision_score": -0.011976077619050063
+            },
+            {
+              "id": 123,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.003096515927340615
+            },
+            {
+              "id": 124,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": false,
+              "decision_score": -0.0035041543873787218
+            },
+            {
+              "id": 125,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.06653897424156524
+            },
+            {
+              "id": 126,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": false,
+              "decision_score": -0.010554199332428293
+            },
+            {
+              "id": 127,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.03947937824328018
+            },
+            {
+              "id": 128,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": false,
+              "decision_score": -0.0019781982848039448
+            },
+            {
+              "id": 129,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.036123565300476224
+            },
+            {
+              "id": 130,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": false,
+              "decision_score": -0.011976077619050063
+            },
+            {
+              "id": 131,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.03468830385374755
+            },
+            {
+              "id": 132,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": false,
+              "decision_score": -0.0006263962222157193
+            },
+            {
+              "id": 133,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.06472026768007122
+            },
+            {
+              "id": 134,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": true,
+              "decision_score": -0.03379364736582935
+            },
+            {
+              "id": 135,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.03444124005096233
+            },
+            {
+              "id": 136,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": false,
+              "decision_score": -0.0006263962222157193
+            },
+            {
+              "id": 137,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.036492308039061505
+            },
+            {
+              "id": 138,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": true,
+              "decision_score": -0.03541943039318274
+            },
+            {
+              "id": 139,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.03824994362116102
+            },
+            {
+              "id": 140,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": false,
+              "decision_score": -0.0015464208471952512
+            },
+            {
+              "id": 141,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.06472026768007122
+            },
+            {
+              "id": 142,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": true,
+              "decision_score": -0.03379364736582935
+            },
+            {
+              "id": 143,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.028672233955977622
+            },
+            {
+              "id": 144,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": false,
+              "decision_score": -0.0019781982848039448
+            },
+            {
+              "id": 145,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.036492308039061505
+            },
+            {
+              "id": 146,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": true,
+              "decision_score": -0.03541943039318274
+            },
+            {
+              "id": 147,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.03824994362116102
+            },
+            {
+              "id": 148,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": false,
+              "decision_score": -0.0006263962222157193
+            },
+            {
+              "id": 149,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.0655332207117087
+            },
+            {
+              "id": 150,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": true,
+              "decision_score": -0.03379364736582935
+            },
+            {
+              "id": 151,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.029491550816144685
+            },
+            {
+              "id": 152,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": false,
+              "decision_score": -0.0006263962222157193
+            },
+            {
+              "id": 153,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.03531510119029191
+            },
+            {
+              "id": 154,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": true,
+              "decision_score": -0.03516566289354406
+            },
+            {
+              "id": 155,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.03824994362116102
+            },
+            {
+              "id": 156,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": false,
+              "decision_score": -0.0017629695690410951
+            },
+            {
+              "id": 157,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.0647746401869172
+            },
+            {
+              "id": 158,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": true,
+              "decision_score": -0.03379364736582935
+            },
+            {
+              "id": 159,
+              "category": "benign_warning",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.03444124005096233
+            },
+            {
+              "id": 160,
+              "category": "benign_error",
+              "expected": false,
+              "predicted": false,
+              "decision_score": -0.0017629695690410951
+            },
+            {
+              "id": 161,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.08325758722486082
+            },
+            {
+              "id": 162,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.02095192692069181
+            },
+            {
+              "id": 163,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.08608072819395735
+            },
+            {
+              "id": 164,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": -0.008421432694908804
+            },
+            {
+              "id": 165,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.09204615597726434
+            },
+            {
+              "id": 166,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.03194139196984025
+            },
+            {
+              "id": 167,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.08608072819395735
+            },
+            {
+              "id": 168,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.022020188002229824
+            },
+            {
+              "id": 169,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.0850706453780225
+            },
+            {
+              "id": 170,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.020661204865346505
+            },
+            {
+              "id": 171,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.08608072819395735
+            },
+            {
+              "id": 172,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": -0.008421432694908804
+            },
+            {
+              "id": 173,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.09204615597726434
+            },
+            {
+              "id": 174,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.02981236217404659
+            },
+            {
+              "id": 175,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.08608072819395735
+            },
+            {
+              "id": 176,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.022020188002229824
+            },
+            {
+              "id": 177,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.0850706453780225
+            },
+            {
+              "id": 178,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.021283668552287804
+            },
+            {
+              "id": 179,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.08608072819395735
+            },
+            {
+              "id": 180,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": -0.008421432694908804
+            },
+            {
+              "id": 181,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.09204615597726434
+            },
+            {
+              "id": 182,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.02981236217404659
+            },
+            {
+              "id": 183,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.08608072819395735
+            },
+            {
+              "id": 184,
+              "category": "silent_info_anomaly",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.022020188002229824
+            },
+            {
+              "id": 185,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.042602415149079365
+            },
+            {
+              "id": 186,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": false,
+              "decision_score": -0.011852959022183862
+            },
+            {
+              "id": 187,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.03149861774243545
+            },
+            {
+              "id": 188,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.023757259396982477
+            },
+            {
+              "id": 189,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.05477682844736531
+            },
+            {
+              "id": 190,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.02642832357510838
+            },
+            {
+              "id": 191,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.020866424878270118
+            },
+            {
+              "id": 192,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.0061168545024977705
+            },
+            {
+              "id": 193,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.048874646638612074
+            },
+            {
+              "id": 194,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.05919449406006416
+            },
+            {
+              "id": 195,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": false,
+              "decision_score": -0.012664502201588768
+            },
+            {
+              "id": 196,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": false,
+              "decision_score": -0.002175999229341752
+            },
+            {
+              "id": 197,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.020093691248796453
+            },
+            {
+              "id": 198,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.03933157618409777
+            },
+            {
+              "id": 199,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.04558785705400481
+            },
+            {
+              "id": 200,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.03537142105274549
+            },
+            {
+              "id": 201,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": false,
+              "decision_score": -0.0008136927423534335
+            },
+            {
+              "id": 202,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.0072479843348962625
+            },
+            {
+              "id": 203,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.023757259396982477
+            },
+            {
+              "id": 204,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.04317492886345575
+            },
+            {
+              "id": 205,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.02252353894782022
+            },
+            {
+              "id": 206,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.0020650142310630892
+            },
+            {
+              "id": 207,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.035165802438675065
+            },
+            {
+              "id": 208,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.042785234942317674
+            },
+            {
+              "id": 209,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.06376797736580364
+            },
+            {
+              "id": 210,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.03778620686556611
+            },
+            {
+              "id": 211,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.006668369087698078
+            },
+            {
+              "id": 212,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.035165802438675065
+            },
+            {
+              "id": 213,
+              "category": "operational_incident",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.034174209484209794
+            }
+          ]
+        },
+        "held_out": {
+          "n": 32,
+          "excluded": 0,
+          "metrics": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 16,
+            "fn": 15,
+            "precision": 1.0,
+            "recall": 0.0625,
+            "f1": 0.11764705882352941,
+            "false_alerts_per_1000_normal": 0.0,
+            "average_precision": 0.6760670627969056,
+            "roc_auc": 0.6796875
+          },
+          "by_category": {
+            "database": {
+              "total": 6,
+              "missed_incidents": 3,
+              "false_alerts": 0
+            },
+            "messaging": {
+              "total": 6,
+              "missed_incidents": 3,
+              "false_alerts": 0
+            },
+            "network": {
+              "total": 6,
+              "missed_incidents": 3,
+              "false_alerts": 0
+            },
+            "resource": {
+              "total": 6,
+              "missed_incidents": 3,
+              "false_alerts": 0
+            },
+            "dependency": {
+              "total": 4,
+              "missed_incidents": 2,
+              "false_alerts": 0
+            },
+            "input": {
+              "total": 4,
+              "missed_incidents": 1,
+              "false_alerts": 0
+            }
+          },
+          "cases": [
+            {
+              "id": "holdout-01-incident",
+              "category": "database",
+              "expected": true,
+              "predicted": false,
+              "decision_score": -0.008371321419058608
+            },
+            {
+              "id": "holdout-01-control",
+              "category": "database",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.030646481052195695
+            },
+            {
+              "id": "holdout-02-incident",
+              "category": "database",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.03322562452095157
+            },
+            {
+              "id": "holdout-02-control",
+              "category": "database",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.028848022983384958
+            },
+            {
+              "id": "holdout-03-incident",
+              "category": "database",
+              "expected": true,
+              "predicted": false,
+              "decision_score": -0.006458694708871171
+            },
+            {
+              "id": "holdout-03-control",
+              "category": "database",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.01340082980010554
+            },
+            {
+              "id": "holdout-04-incident",
+              "category": "messaging",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.020075548972157076
+            },
+            {
+              "id": "holdout-04-control",
+              "category": "messaging",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.02710669869022253
+            },
+            {
+              "id": "holdout-05-incident",
+              "category": "messaging",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.006181524287767748
+            },
+            {
+              "id": "holdout-05-control",
+              "category": "messaging",
+              "expected": false,
+              "predicted": false,
+              "decision_score": -0.0008905258122072768
+            },
+            {
+              "id": "holdout-06-incident",
+              "category": "messaging",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.025772583213400535
+            },
+            {
+              "id": "holdout-06-control",
+              "category": "messaging",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.09701774040530314
+            },
+            {
+              "id": "holdout-07-incident",
+              "category": "network",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.00736847104907834
+            },
+            {
+              "id": "holdout-07-control",
+              "category": "network",
+              "expected": false,
+              "predicted": false,
+              "decision_score": -0.018951168696125786
+            },
+            {
+              "id": "holdout-08-incident",
+              "category": "network",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.01318679215127988
+            },
+            {
+              "id": "holdout-08-control",
+              "category": "network",
+              "expected": false,
+              "predicted": false,
+              "decision_score": -0.002079502276358447
+            },
+            {
+              "id": "holdout-09-incident",
+              "category": "network",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.009730221848362364
+            },
+            {
+              "id": "holdout-09-control",
+              "category": "network",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.0219851454126353
+            },
+            {
+              "id": "holdout-10-incident",
+              "category": "resource",
+              "expected": true,
+              "predicted": false,
+              "decision_score": -0.013486790227267509
+            },
+            {
+              "id": "holdout-10-control",
+              "category": "resource",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.01367633197763346
+            },
+            {
+              "id": "holdout-11-incident",
+              "category": "resource",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.008295002875221669
+            },
+            {
+              "id": "holdout-11-control",
+              "category": "resource",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.01381585471863922
+            },
+            {
+              "id": "holdout-12-incident",
+              "category": "resource",
+              "expected": true,
+              "predicted": false,
+              "decision_score": -0.01789596771160007
+            },
+            {
+              "id": "holdout-12-control",
+              "category": "resource",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.04667651851888838
+            },
+            {
+              "id": "holdout-13-incident",
+              "category": "dependency",
+              "expected": true,
+              "predicted": false,
+              "decision_score": -0.013083856345646683
+            },
+            {
+              "id": "holdout-13-control",
+              "category": "dependency",
+              "expected": false,
+              "predicted": false,
+              "decision_score": -0.0064460544387568985
+            },
+            {
+              "id": "holdout-14-incident",
+              "category": "dependency",
+              "expected": true,
+              "predicted": false,
+              "decision_score": 0.023025736141452535
+            },
+            {
+              "id": "holdout-14-control",
+              "category": "dependency",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.04861736891883767
+            },
+            {
+              "id": "holdout-15-incident",
+              "category": "input",
+              "expected": true,
+              "predicted": false,
+              "decision_score": -0.0034860369358761245
+            },
+            {
+              "id": "holdout-15-control",
+              "category": "input",
+              "expected": false,
+              "predicted": false,
+              "decision_score": 0.003621288626416419
+            },
+            {
+              "id": "holdout-16-incident",
+              "category": "input",
+              "expected": true,
+              "predicted": true,
+              "decision_score": -0.022522092121294413
+            },
+            {
+              "id": "holdout-16-control",
+              "category": "input",
+              "expected": false,
+              "predicted": false,
+              "decision_score": -0.012096145127719837
+            }
+          ]
+        }
+      }
+    }
+  }
+}
