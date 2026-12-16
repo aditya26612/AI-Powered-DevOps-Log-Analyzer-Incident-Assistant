@@ -32,6 +32,7 @@ function ApplicationSettings({ organization, app, refresh }) {
   const [name, setName] = useState("");
   const [error, setError] = useState("");
   const [webhook, setWebhook] = useState("");
+  const [policyStatus, setPolicyStatus] = useState("");
   const [slackEnabled, setSlackEnabled] = useState(app.slackDeliveryEnabled ?? true);
   const [slackSeverity, setSlackSeverity] = useState(app.slackMinimumSeverity ?? 1);
   const [environment, setEnvironment] = useState(app.environment);
@@ -168,19 +169,34 @@ function ApplicationSettings({ organization, app, refresh }) {
           </form>
           <p>{app.slackConfigured ? "A webhook is configured." : "No webhook configured."}
             {" Replacing a webhook invalidates work queued for the previous destination."}</p>
-          <form onSubmit={(event) => {
+          <form onSubmit={async (event) => {
             event.preventDefault();
-            perform(async () => {
+            if (policyStatus === "saving") return;
+            setPolicyStatus("saving");
+            try {
               await setSlackPolicy(organization.id, app.id, slackEnabled, slackSeverity);
-              await refresh();
-            });
+              setPolicyStatus("saved");
+              refresh();
+            } catch {
+              setPolicyStatus("error");
+            }
           }}>
             <label>Slack notifications <input type="checkbox" checked={slackEnabled}
-              onChange={(event) => setSlackEnabled(event.target.checked)} /></label>
-            <label>Minimum severity <select value={slackSeverity} onChange={(event) => setSlackSeverity(Number(event.target.value))}>
+              disabled={policyStatus === "saving"} onChange={(event) => {
+                setSlackEnabled(event.target.checked);
+                setPolicyStatus("");
+              }} /></label>
+            <label>Minimum severity <select value={slackSeverity} disabled={policyStatus === "saving"} onChange={(event) => {
+              setSlackSeverity(Number(event.target.value));
+              setPolicyStatus("");
+            }}>
               <option value={1}>Medium</option><option value={2}>High</option><option value={3}>Critical</option>
             </select></label>
-            <button type="submit">Save notification policy</button>
+            <button type="submit" disabled={policyStatus === "saving"}>
+              {policyStatus === "saving" ? "Saving…" : "Save notification policy"}
+            </button>
+            <span role="status">{policyStatus === "saved" && "Notification policy saved."}</span>
+            {policyStatus === "error" && <p role="alert">Could not save the notification policy. Try again.</p>}
           </form>
           <button type="button" onClick={() => {
             if (window.confirm("Deactivate this application? Its historical logs will be preserved.")) {

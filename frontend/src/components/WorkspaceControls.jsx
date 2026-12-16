@@ -1,5 +1,5 @@
 import { RefreshCw } from "lucide-react";
-import { dateTime, label, ranges } from "../observability";
+import { label, ranges } from "../observability";
 
 export function RangeSelect({ value, onChange }) {
   return <label className="work-field">Time range
@@ -19,10 +19,14 @@ export function ApplicationSelect({ applications, value, onChange }) {
 }
 
 export function Refresh({ resource }) {
+  const updated = resource.updatedAt && new Date(resource.updatedAt).toLocaleString(undefined, {
+    dateStyle: "medium", timeStyle: "medium",
+  });
   return <div className="work-refresh">
-    <span>{resource.error ? "Refresh failed" : resource.updatedAt ? `Updated ${dateTime(resource.updatedAt)}` : "Waiting for data"}</span>
-    <button type="button" className="work-button" onClick={resource.refresh}>
-      <RefreshCw size={15} aria-hidden="true" /> Refresh
+    <span role="status">{resource.refreshing ? "Refreshing…" : resource.error ? "Refresh failed"
+      : updated ? `Updated ${updated}` : "Waiting for data"}</span>
+    <button type="button" className="work-button" onClick={resource.refresh} disabled={resource.refreshing}>
+      <RefreshCw size={15} aria-hidden="true" /> {resource.refreshing ? "Refreshing…" : "Refresh"}
     </button>
   </div>;
 }

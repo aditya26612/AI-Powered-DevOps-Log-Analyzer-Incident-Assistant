@@ -30,7 +30,7 @@ export default function useResource(key, load, interval = 0, shouldPoll) {
         const data = await load(current.signal);
         if (!current.signal.aborted) {
           needsRequest = false;
-          setSnapshot({ key, data, updatedAt: Date.now(), error: "" });
+          setSnapshot({ key, revision, data, updatedAt: Date.now(), error: "" });
           if (shouldPoll) poll = poll && shouldPoll(data);
         }
       } catch (error) {
@@ -39,7 +39,7 @@ export default function useResource(key, load, interval = 0, shouldPoll) {
           const retain = !status || status >= 500 || status === 429;
           if (!retain) poll = false;
           setSnapshot((previous) => ({
-            key, data: retain && previous?.key === key ? previous.data : null,
+            key, revision, data: retain && previous?.key === key ? previous.data : null,
             updatedAt: retain && previous?.key === key ? previous.updatedAt : null, error: readError(error),
           }));
         }
@@ -62,5 +62,6 @@ export default function useResource(key, load, interval = 0, shouldPoll) {
     };
   }, [key, load, interval, revision, shouldPoll]);
   return { data: value?.data, error: value?.error, updatedAt: value?.updatedAt,
+    refreshing: Boolean(key && value?.revision !== revision),
     refresh: () => setRevision((count) => count + 1) };
 }
