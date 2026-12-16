@@ -4,3 +4,8 @@
 /ml-pipeline/data/synthetic_logs.json -text whitespace=cr-at-eol
 /ml-pipeline/data/labeled_operational_logs.jsonl -text whitespace=cr-at-eol
 /ml-pipeline/data/operational_challenge_scenarios.jsonl -text whitespace=cr-at-eol
+
+# Preserve evaluation fixture hashes across platforms.
+/evals/action-golden-*.json text eol=lf
+/evals/ml-held-out-v1.json text eol=lf
+/llm-service/src/test/resources/evals/*.json text eol=lf

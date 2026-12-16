@@ -108,6 +108,7 @@ logs/
 !/docs/SETUP_GUIDE.md
 !/docs/LOKI_LOG_SOURCES.md
 !/docs/VERIFICATION.md
+!/docs/evals.md
 !/docs/screenshots/
 /docs/screenshots/*
 !/docs/screenshots/overview-synthetic.png
