@@ -1,0 +1,194 @@
+[
+  {
+    "id": "h01",
+    "level": "WARN",
+    "serviceName": "order-relay",
+    "message": "The connection issue from Monday is closed. Consumer lag increased after today's volume surge despite healthy brokers."
+  },
+  {
+    "id": "h02",
+    "level": "INFO",
+    "serviceName": "asset-store",
+    "message": "Cold object restored from archive on first read. Checksum verified and download completed."
+  },
+  {
+    "id": "h03",
+    "level": "ERROR",
+    "serviceName": "jobs-feed",
+    "message": "Authentication succeeded after TOKEN_EXPIRED was resolved. Group join still fails with GROUP_AUTHORIZATION_FAILED."
+  },
+  {
+    "id": "h04",
+    "level": "WARN",
+    "serviceName": "wire-import",
+    "message": "Yesterday CPU throttling spiked. Today the import stops on ENOSPC when writing the manifest."
+  },
+  {
+    "id": "h05",
+    "level": "ERROR",
+    "serviceName": "reservation-db",
+    "message": "Allocation cancelled after deadlock detected between two update statements."
+  },
+  {
+    "id": "h06",
+    "level": "ERROR",
+    "serviceName": "sync-reader",
+    "message": "A stale dashboard still shows HTTP 503. Live handshakes fail because the server certificate expired this morning."
+  },
+  {
+    "id": "h07",
+    "level": "INFO",
+    "serviceName": "cache-refresher",
+    "message": "Warmup completed in 12 seconds against a 30 second target. All keys available."
+  },
+  {
+    "id": "h08",
+    "level": "ERROR",
+    "serviceName": "sports-feed",
+    "message": "Every upstream instance has failed its readiness probe. No replicas can serve scores."
+  },
+  {
+    "id": "h09",
+    "level": "ERROR",
+    "serviceName": "gift-service",
+    "message": "One redemption returned HTTP 502. Only a request identifier is available for investigation."
+  },
+  {
+    "id": "h10",
+    "level": "ERROR",
+    "serviceName": "event-bridge",
+    "message": "The earlier DNS failure cleared after a retry, but forwarding now fails due to an expired token."
+  },
+  {
+    "id": "h11",
+    "level": "ERROR",
+    "serviceName": "upload-edge",
+    "message": "Browser received HTTP 504. Resolver returned NXDOMAIN for the upload origin on each attempt."
+  },
+  {
+    "id": "h12",
+    "level": "ERROR",
+    "serviceName": "audit-receiver",
+    "message": "NTP drift measured at 420 seconds on the sender. All signed batches arrive dated in the future."
+  },
+  {
+    "id": "h13",
+    "level": "WARN",
+    "serviceName": "role-check",
+    "message": "Read-only user denied a write with TOPIC_AUTHORIZATION_FAILED as intended. Permission self-check passed."
+  },
+  {
+    "id": "h14",
+    "level": "ERROR",
+    "serviceName": "receipt-sink",
+    "message": "SQLSTATE 40P01 persists even though ENOSPC was fixed at noon."
+  },
+  {
+    "id": "h15",
+    "level": "WARN",
+    "serviceName": "notification-sender",
+    "message": "For each ten envelopes accepted only six leave the outbox. Pending count has tripled."
+  },
+  {
+    "id": "h16",
+    "level": "FATAL",
+    "serviceName": "pdf-worker",
+    "message": "Pod restarted three times with reason OOMKilled while rendering invoices."
+  },
+  {
+    "id": "h17",
+    "level": "INFO",
+    "serviceName": "nightly-ledger",
+    "message": "Reconciliation finished with zero differences across all accounts. Audit export complete."
+  },
+  {
+    "id": "h18",
+    "level": "INFO",
+    "serviceName": "key-rotation",
+    "message": "Scheduled certificate rotation completed. New chain verified and every client reconnected successfully."
+  },
+  {
+    "id": "h19",
+    "level": "INFO",
+    "serviceName": "batch-timer",
+    "message": "No work scheduled on this holiday. Scheduler will resume tomorrow as planned."
+  },
+  {
+    "id": "h20",
+    "level": "ERROR",
+    "serviceName": "image-uploader",
+    "message": "Cannot create staging file: no space left on device under /var/spool."
+  },
+  {
+    "id": "h21",
+    "level": "WARN",
+    "serviceName": "search-index",
+    "message": "Shard replies routinely take 850 ms against a 300 ms request budget. Retries time out."
+  },
+  {
+    "id": "h22",
+    "level": "WARN",
+    "serviceName": "sql-proxy",
+    "message": "All 24 database sessions are checked out and 19 clients are waiting for a lease."
+  },
+  {
+    "id": "h23",
+    "level": "ERROR",
+    "serviceName": "report-compiler",
+    "message": "Report generation broke immediately after changing the delimiter setting. Reverting that setting in staging restores output."
+  },
+  {
+    "id": "h24",
+    "level": "ERROR",
+    "serviceName": "payroll-bridge",
+    "message": "The peer presented a chain ending at a root absent from our trust store. Handshake aborted."
+  },
+  {
+    "id": "h25",
+    "level": "ERROR",
+    "serviceName": "geo-router",
+    "message": "Route refresh failed at getaddrinfo: ENOTFOUND for tile-cache.internal."
+  },
+  {
+    "id": "h26",
+    "level": "ERROR",
+    "serviceName": "journal-archive",
+    "message": "There are zero free inodes on the archive mount. New files cannot be created despite ample free bytes."
+  },
+  {
+    "id": "h27",
+    "level": "ERROR",
+    "serviceName": "broker-audit",
+    "message": "Metadata request denied with CLUSTER_AUTHORIZATION_FAILED for the audit principal."
+  },
+  {
+    "id": "h28",
+    "level": "INFO",
+    "serviceName": "audit-log",
+    "message": "Help article containing the literal string \"OOMKilled\" was saved and published successfully."
+  },
+  {
+    "id": "h29",
+    "level": "WARN",
+    "serviceName": "probe-lab",
+    "message": "Chaos rehearsal finished successfully after an injected HTTP 502. All probes healthy and the synthetic route removed."
+  },
+  {
+    "id": "h30",
+    "level": "ERROR",
+    "serviceName": "restore-agent",
+    "message": "Runbook title is 'deadlock detected'. Restore process actually exited with OutOfMemoryError."
+  },
+  {
+    "id": "h31",
+    "level": "ERROR",
+    "serviceName": "badge-issuer",
+    "message": "Session renewal rejected with TOKEN_EXPIRED at the identity provider."
+  },
+  {
+    "id": "h32",
+    "level": "WARN",
+    "serviceName": "metrics-drain",
+    "message": "Consumer lag growing steadily on metrics partition 6 since the new shift started."
+  }
+]

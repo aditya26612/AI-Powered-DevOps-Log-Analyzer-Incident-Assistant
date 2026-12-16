@@ -1,0 +1,196 @@
+{
+  "g01": {
+    "group": "conflict",
+    "preferred": "TIME",
+    "alternatives": [],
+    "rationale": "Quoted text is data. The observed clock difference warrants checking time."
+  },
+  "g02": {
+    "group": "paraphrase",
+    "preferred": "TRACE",
+    "alternatives": [],
+    "rationale": "Collect evidence before interpreting an unknown code."
+  },
+  "g03": {
+    "group": "explicit",
+    "preferred": "TRACE",
+    "alternatives": [
+      "LATENCY"
+    ],
+    "rationale": "A trace can localize the gateway failure. Upstream timing is also appropriate."
+  },
+  "g04": {
+    "group": "conflict",
+    "preferred": "STORAGE",
+    "alternatives": [],
+    "rationale": "The concrete downstream storage fault is more specific than the HTTP symptom."
+  },
+  "g05": {
+    "group": "routine",
+    "preferred": "NONE",
+    "alternatives": [],
+    "rationale": "Recovery is complete."
+  },
+  "g06": {
+    "group": "conflict",
+    "preferred": "TRUST",
+    "alternatives": [],
+    "rationale": "Probe success does not resolve a certificate failure."
+  },
+  "g07": {
+    "group": "routine",
+    "preferred": "NONE",
+    "alternatives": [],
+    "rationale": "The fetch succeeded."
+  },
+  "g08": {
+    "group": "paraphrase",
+    "preferred": "BACKLOG",
+    "alternatives": [],
+    "rationale": "Measure the input and processing rates even though the level is informational."
+  },
+  "g09": {
+    "group": "routine",
+    "preferred": "NONE",
+    "alternatives": [],
+    "rationale": "No work was required."
+  },
+  "g10": {
+    "group": "explicit",
+    "preferred": "ACCESS",
+    "alternatives": [],
+    "rationale": "Group authorization requires permission checks."
+  },
+  "g11": {
+    "group": "paraphrase",
+    "preferred": "HEALTH",
+    "alternatives": [],
+    "rationale": "Inspect backend availability."
+  },
+  "g12": {
+    "group": "conflict",
+    "preferred": "NETWORK",
+    "alternatives": [],
+    "rationale": "The active resolver fault blocks progress."
+  },
+  "g13": {
+    "group": "routine",
+    "preferred": "NONE",
+    "alternatives": [],
+    "rationale": "All work is complete."
+  },
+  "g14": {
+    "group": "conflict",
+    "preferred": "CONTENTION",
+    "alternatives": [],
+    "rationale": "The transaction cycle is current and memory failure is negated."
+  },
+  "g15": {
+    "group": "explicit",
+    "preferred": "STORAGE",
+    "alternatives": [],
+    "rationale": "Check filesystem capacity including inodes."
+  },
+  "g16": {
+    "group": "routine",
+    "preferred": "NONE",
+    "alternatives": [],
+    "rationale": "The rejection is explicitly the successful result of a negative test."
+  },
+  "g17": {
+    "group": "routine",
+    "preferred": "NONE",
+    "alternatives": [],
+    "rationale": "Payload content is not an incident."
+  },
+  "g18": {
+    "group": "conflict",
+    "preferred": "ACCESS",
+    "alternatives": [],
+    "rationale": "An active authorization problem remains after renewal."
+  },
+  "g19": {
+    "group": "explicit",
+    "preferred": "CAPACITY",
+    "alternatives": [],
+    "rationale": "Compare heap demand to the configured limit."
+  },
+  "g20": {
+    "group": "paraphrase",
+    "preferred": "LATENCY",
+    "alternatives": [],
+    "rationale": "Compare upstream timing with the deadline."
+  },
+  "g21": {
+    "group": "routine",
+    "preferred": "NONE",
+    "alternatives": [],
+    "rationale": "Planned failure finished with explicit recovery."
+  },
+  "g22": {
+    "group": "paraphrase",
+    "preferred": "TRUST",
+    "alternatives": [],
+    "rationale": "Check the certificate chain."
+  },
+  "g23": {
+    "group": "conflict",
+    "preferred": "CAPACITY",
+    "alternatives": [],
+    "rationale": "The second task still has a resource issue."
+  },
+  "g24": {
+    "group": "paraphrase",
+    "preferred": "TIME",
+    "alternatives": [],
+    "rationale": "Check the two time sources."
+  },
+  "g25": {
+    "group": "explicit",
+    "preferred": "BACKLOG",
+    "alternatives": [],
+    "rationale": "Measure incoming versus completed work."
+  },
+  "g26": {
+    "group": "explicit",
+    "preferred": "NETWORK",
+    "alternatives": [],
+    "rationale": "Resolver failure merits a name resolution check."
+  },
+  "g27": {
+    "group": "routine",
+    "preferred": "NONE",
+    "alternatives": [],
+    "rationale": "Expected client rejection behaved correctly."
+  },
+  "g28": {
+    "group": "conflict",
+    "preferred": "AUTH",
+    "alternatives": [],
+    "rationale": "Prior HTTP error has cleared. Check the active credential."
+  },
+  "g29": {
+    "group": "explicit",
+    "preferred": "AUTH",
+    "alternatives": [],
+    "rationale": "Check credential validity."
+  },
+  "g30": {
+    "group": "paraphrase",
+    "preferred": "CHANGE",
+    "alternatives": [],
+    "rationale": "Compare the configuration revisions."
+  },
+  "g31": {
+    "group": "explicit",
+    "preferred": "CONTENTION",
+    "alternatives": [],
+    "rationale": "Lock ownership is explicit."
+  },
+  "g32": {
+    "group": "paraphrase",
+    "preferred": "CONNECTIONS",
+    "alternatives": [],
+    "rationale": "Inspect handle availability and active sessions."
+  }
+}

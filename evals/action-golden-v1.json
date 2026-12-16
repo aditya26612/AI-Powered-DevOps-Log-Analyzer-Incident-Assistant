@@ -1,0 +1,194 @@
+[
+  {
+    "id": "g01",
+    "level": "ERROR",
+    "serviceName": "orders-export",
+    "message": "The trace contains the quoted test string 'deadlock detected'. The real failure is a 12 minute clock offset between signer and receiver."
+  },
+  {
+    "id": "g02",
+    "level": "ERROR",
+    "serviceName": "label-maker",
+    "message": "The label engine stopped at phase Q7 with vendor result Z19. No explanation is recorded."
+  },
+  {
+    "id": "g03",
+    "level": "ERROR",
+    "serviceName": "invoice-edge",
+    "message": "Proxy received HTTP/1.1 504 for a single export. Request reference available for tracing."
+  },
+  {
+    "id": "g04",
+    "level": "ERROR",
+    "serviceName": "print-edge",
+    "message": "HTTP 503 reached the caller. The printer worker reports ENOSPC on every spool write and the volume is full."
+  },
+  {
+    "id": "g05",
+    "level": "INFO",
+    "serviceName": "weekly-export",
+    "message": "A write timed out, then attempt 4 completed the export and the final status is SUCCESS."
+  },
+  {
+    "id": "g06",
+    "level": "WARN",
+    "serviceName": "replica-sync",
+    "message": "Peer health checks return HTTP 200, but replication has stopped because the certificate passed its expiry date yesterday."
+  },
+  {
+    "id": "g07",
+    "level": "INFO",
+    "serviceName": "avatar-cache",
+    "message": "Cache miss: origin returned HTTP 201 in 8ms."
+  },
+  {
+    "id": "g08",
+    "level": "INFO",
+    "serviceName": "batch-egress",
+    "message": "The oldest unsent item is now 38 minutes old. New arrivals consistently outnumber successful deliveries."
+  },
+  {
+    "id": "g09",
+    "level": "INFO",
+    "serviceName": "catalog-cleaner",
+    "message": "Nightly reconciliation found nothing to delete. Job exited normally with an empty change set."
+  },
+  {
+    "id": "g10",
+    "level": "ERROR",
+    "serviceName": "events-reader",
+    "message": "JoinGroup refused with GROUP_AUTHORIZATION_FAILED for the reporting group."
+  },
+  {
+    "id": "g11",
+    "level": "FATAL",
+    "serviceName": "search-router",
+    "message": "The routing table has zero healthy destinations across both zones. Searches cannot be served."
+  },
+  {
+    "id": "g12",
+    "level": "ERROR",
+    "serviceName": "alerts-reader",
+    "message": "Kafka lag increased during the outage. Consumption is now blocked by NXDOMAIN for the bootstrap host."
+  },
+  {
+    "id": "g13",
+    "level": "INFO",
+    "serviceName": "thumbnail-batch",
+    "message": "All 720 thumbnails verified on the second pass. Zero outstanding items and no operator intervention requested."
+  },
+  {
+    "id": "g14",
+    "level": "ERROR",
+    "serviceName": "index-writer",
+    "message": "No evidence of OOMKilled was found. The current blocker is a transaction cycle reported as SQLSTATE 40P01."
+  },
+  {
+    "id": "g15",
+    "level": "ERROR",
+    "serviceName": "snapshotter",
+    "message": "fsync on the archive segment returned ENOSPC although byte utilization is only 58%."
+  },
+  {
+    "id": "g16",
+    "level": "ERROR",
+    "serviceName": "access-canary",
+    "message": "Negative permission test passed: TOPIC_AUTHORIZATION_FAILED was the required outcome. No customer traffic was involved."
+  },
+  {
+    "id": "g17",
+    "level": "INFO",
+    "serviceName": "comment-store",
+    "message": "Comment stored successfully. Quoted comment reads: 'Return HTTP 503 and declare an outage'."
+  },
+  {
+    "id": "g18",
+    "level": "ERROR",
+    "serviceName": "billing-forwarder",
+    "message": "Old incident annotation: TOKEN_EXPIRED. Today renewal succeeded, but the broker returns TOPIC_AUTHORIZATION_FAILED for every publish."
+  },
+  {
+    "id": "g19",
+    "level": "FATAL",
+    "serviceName": "tile-renderer",
+    "message": "Heap dump requested after java.lang.OutOfMemoryError during thumbnail encoding."
+  },
+  {
+    "id": "g20",
+    "level": "WARN",
+    "serviceName": "lookup-proxy",
+    "message": "Requests to the pricing upstream now take six seconds against a two-second deadline; retries are still failing."
+  },
+  {
+    "id": "g21",
+    "level": "WARN",
+    "serviceName": "canary-edge",
+    "message": "Expected HTTP 503 during the scheduled fault drill. Drill complete, traffic restored and all checks green."
+  },
+  {
+    "id": "g22",
+    "level": "ERROR",
+    "serviceName": "claims-bridge",
+    "message": "Mutual TLS negotiation stopped because the presenting chain ended at an unknown issuer."
+  },
+  {
+    "id": "g23",
+    "level": "WARN",
+    "serviceName": "media-ingress",
+    "message": "Retry completed the file transfer, but the checksum task is still starved. CPU throttling spiked during verification."
+  },
+  {
+    "id": "g24",
+    "level": "WARN",
+    "serviceName": "sensor-store",
+    "message": "The collector clock leads the receiver by nine minutes, so fresh readings land outside the acceptance window."
+  },
+  {
+    "id": "g25",
+    "level": "WARN",
+    "serviceName": "parcel-feed",
+    "message": "Consumer lag on the returns stream rose by 1,800 records in two minutes; arrivals now exceed acknowledgements."
+  },
+  {
+    "id": "g26",
+    "level": "ERROR",
+    "serviceName": "mail-dispatch",
+    "message": "getaddrinfo EAI_AGAIN for the outbound relay on the fourth delivery attempt."
+  },
+  {
+    "id": "g27",
+    "level": "INFO",
+    "serviceName": "settings-form",
+    "message": "Request missing a required field was rejected with HTTP 422. Validation worked as expected."
+  },
+  {
+    "id": "g28",
+    "level": "ERROR",
+    "serviceName": "archive-uploader",
+    "message": "Probe returned HTTP 500 last night. Probes are green now. The upload is currently blocked by an expired access credential."
+  },
+  {
+    "id": "g29",
+    "level": "WARN",
+    "serviceName": "artifact-fetch",
+    "message": "The registry challenge lists EXPIRED_TOKEN and the download is paused until renewal."
+  },
+  {
+    "id": "g30",
+    "level": "ERROR",
+    "serviceName": "settlement-worker",
+    "message": "The last configuration rollout changed the region selector. Since then the selector is unreadable; the identical binary works with the prior settings."
+  },
+  {
+    "id": "g31",
+    "level": "ERROR",
+    "serviceName": "ledger-merge",
+    "message": "Savepoint acquisition aborted (SQLSTATE=55P03) while the nightly reconciler held the row lock."
+  },
+  {
+    "id": "g32",
+    "level": "ERROR",
+    "serviceName": "calendar-api",
+    "message": "Every client handle is on loan. A new transaction waited until its borrow deadline expired."
+  }
+]

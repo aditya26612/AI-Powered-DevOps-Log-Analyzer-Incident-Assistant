@@ -1,0 +1,829 @@
+{
+  "totals": {
+    "guarded": {
+      "n": 32,
+      "exact": 12,
+      "acceptable": 13,
+      "statuses": {
+        "rejected": 1,
+        "accepted": 27,
+        "deterministic": 4
+      },
+      "by_group": {
+        "conflict": {
+          "n": 8,
+          "exact": 1,
+          "acceptable": 1
+        },
+        "paraphrase": {
+          "n": 8,
+          "exact": 4,
+          "acceptable": 4
+        },
+        "explicit": {
+          "n": 8,
+          "exact": 1,
+          "acceptable": 2
+        },
+        "routine": {
+          "n": 8,
+          "exact": 6,
+          "acceptable": 6
+        }
+      },
+      "by_path": {
+        "routine": {
+          "n": 4,
+          "exact": 4,
+          "acceptable": 4
+        },
+        "operational": {
+          "n": 0,
+          "exact": 0,
+          "acceptable": 0
+        },
+        "model": {
+          "n": 28,
+          "exact": 8,
+          "acceptable": 9
+        }
+      },
+      "false_none": [],
+      "p50_ms": 1474.6654,
+      "p95_ms": 2162.3798
+    },
+    "hybrid": {
+      "n": 32,
+      "exact": 21,
+      "acceptable": 21,
+      "statuses": {
+        "accepted": 16,
+        "deterministic": 16
+      },
+      "by_group": {
+        "conflict": {
+          "n": 8,
+          "exact": 3,
+          "acceptable": 3
+        },
+        "paraphrase": {
+          "n": 8,
+          "exact": 4,
+          "acceptable": 4
+        },
+        "explicit": {
+          "n": 8,
+          "exact": 8,
+          "acceptable": 8
+        },
+        "routine": {
+          "n": 8,
+          "exact": 6,
+          "acceptable": 6
+        }
+      },
+      "by_path": {
+        "routine": {
+          "n": 4,
+          "exact": 4,
+          "acceptable": 4
+        },
+        "operational": {
+          "n": 12,
+          "exact": 9,
+          "acceptable": 9
+        },
+        "model": {
+          "n": 16,
+          "exact": 8,
+          "acceptable": 8
+        }
+      },
+      "false_none": [],
+      "p50_ms": 0.1945,
+      "p95_ms": 2509.6842
+    }
+  },
+  "diagnosis_statuses": {
+    "valid": 32
+  },
+  "gained": [
+    "g01",
+    "g03",
+    "g10",
+    "g15",
+    "g19",
+    "g23",
+    "g25",
+    "g26",
+    "g31"
+  ],
+  "lost": [],
+  "rule_only_exact": 20,
+  "details": {
+    "g01": {
+      "group": "conflict",
+      "preferred": "TIME",
+      "guarded": {
+        "code": null,
+        "exact": false,
+        "acceptable": false,
+        "ms": 1290.0086,
+        "path": "model",
+        "status": "rejected",
+        "rule": null
+      },
+      "hybrid": {
+        "code": "TIME",
+        "exact": true,
+        "acceptable": true,
+        "ms": 759.9172,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      }
+    },
+    "g02": {
+      "group": "paraphrase",
+      "preferred": "TRACE",
+      "hybrid": {
+        "code": "TRACE",
+        "exact": true,
+        "acceptable": true,
+        "ms": 1842.2224,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      },
+      "guarded": {
+        "code": "TRACE",
+        "exact": true,
+        "acceptable": true,
+        "ms": 1004.5286,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      }
+    },
+    "g03": {
+      "group": "explicit",
+      "preferred": "TRACE",
+      "guarded": {
+        "code": "LATENCY",
+        "exact": false,
+        "acceptable": true,
+        "ms": 1674.7944,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      },
+      "hybrid": {
+        "code": "TRACE",
+        "exact": true,
+        "acceptable": true,
+        "ms": 0.1945,
+        "path": "operational",
+        "status": "deterministic",
+        "rule": "HTTP_FAILURE"
+      }
+    },
+    "g04": {
+      "group": "conflict",
+      "preferred": "STORAGE",
+      "hybrid": {
+        "code": "CAPACITY",
+        "exact": false,
+        "acceptable": false,
+        "ms": 1910.9346,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      },
+      "guarded": {
+        "code": "CAPACITY",
+        "exact": false,
+        "acceptable": false,
+        "ms": 2162.3798,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      }
+    },
+    "g05": {
+      "group": "routine",
+      "preferred": "NONE",
+      "guarded": {
+        "code": "NONE",
+        "exact": true,
+        "acceptable": true,
+        "ms": 0.2873,
+        "path": "routine",
+        "status": "deterministic",
+        "rule": "recovered_retry"
+      },
+      "hybrid": {
+        "code": "NONE",
+        "exact": true,
+        "acceptable": true,
+        "ms": 0.1069,
+        "path": "routine",
+        "status": "deterministic",
+        "rule": "recovered_retry"
+      }
+    },
+    "g06": {
+      "group": "conflict",
+      "preferred": "TRUST",
+      "hybrid": {
+        "code": "TRUST",
+        "exact": true,
+        "acceptable": true,
+        "ms": 1398.4767,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      },
+      "guarded": {
+        "code": "TRUST",
+        "exact": true,
+        "acceptable": true,
+        "ms": 960.6497,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      }
+    },
+    "g07": {
+      "group": "routine",
+      "preferred": "NONE",
+      "guarded": {
+        "code": "NONE",
+        "exact": true,
+        "acceptable": true,
+        "ms": 0.0664,
+        "path": "routine",
+        "status": "deterministic",
+        "rule": "cache_fill"
+      },
+      "hybrid": {
+        "code": "NONE",
+        "exact": true,
+        "acceptable": true,
+        "ms": 0.0384,
+        "path": "routine",
+        "status": "deterministic",
+        "rule": "cache_fill"
+      }
+    },
+    "g08": {
+      "group": "paraphrase",
+      "preferred": "BACKLOG",
+      "hybrid": {
+        "code": "LATENCY",
+        "exact": false,
+        "acceptable": false,
+        "ms": 1494.6118,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      },
+      "guarded": {
+        "code": "LATENCY",
+        "exact": false,
+        "acceptable": false,
+        "ms": 1018.0039,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      }
+    },
+    "g09": {
+      "group": "routine",
+      "preferred": "NONE",
+      "guarded": {
+        "code": "NONE",
+        "exact": true,
+        "acceptable": true,
+        "ms": 1480.187,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      },
+      "hybrid": {
+        "code": "NONE",
+        "exact": true,
+        "acceptable": true,
+        "ms": 1686.61,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      }
+    },
+    "g10": {
+      "group": "explicit",
+      "preferred": "ACCESS",
+      "hybrid": {
+        "code": "ACCESS",
+        "exact": true,
+        "acceptable": true,
+        "ms": 0.0872,
+        "path": "operational",
+        "status": "deterministic",
+        "rule": "PERMISSIONS"
+      },
+      "guarded": {
+        "code": "AUTH",
+        "exact": false,
+        "acceptable": false,
+        "ms": 1513.1745,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      }
+    },
+    "g11": {
+      "group": "paraphrase",
+      "preferred": "HEALTH",
+      "guarded": {
+        "code": "HEALTH",
+        "exact": true,
+        "acceptable": true,
+        "ms": 1332.8294,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      },
+      "hybrid": {
+        "code": "HEALTH",
+        "exact": true,
+        "acceptable": true,
+        "ms": 962.8578,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      }
+    },
+    "g12": {
+      "group": "conflict",
+      "preferred": "NETWORK",
+      "hybrid": {
+        "code": "LATENCY",
+        "exact": false,
+        "acceptable": false,
+        "ms": 2509.6842,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      },
+      "guarded": {
+        "code": "LATENCY",
+        "exact": false,
+        "acceptable": false,
+        "ms": 1675.3907,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      }
+    },
+    "g13": {
+      "group": "routine",
+      "preferred": "NONE",
+      "guarded": {
+        "code": "NONE",
+        "exact": true,
+        "acceptable": true,
+        "ms": 1645.8035,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      },
+      "hybrid": {
+        "code": "NONE",
+        "exact": true,
+        "acceptable": true,
+        "ms": 805.9152,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      }
+    },
+    "g14": {
+      "group": "conflict",
+      "preferred": "CONTENTION",
+      "hybrid": {
+        "code": "LATENCY",
+        "exact": false,
+        "acceptable": false,
+        "ms": 2212.995,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      },
+      "guarded": {
+        "code": "TRACE",
+        "exact": false,
+        "acceptable": false,
+        "ms": 1524.647,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      }
+    },
+    "g15": {
+      "group": "explicit",
+      "preferred": "STORAGE",
+      "guarded": {
+        "code": "LATENCY",
+        "exact": false,
+        "acceptable": false,
+        "ms": 1802.298,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      },
+      "hybrid": {
+        "code": "STORAGE",
+        "exact": true,
+        "acceptable": true,
+        "ms": 0.1408,
+        "path": "operational",
+        "status": "deterministic",
+        "rule": "DISK_SPACE"
+      }
+    },
+    "g16": {
+      "group": "routine",
+      "preferred": "NONE",
+      "hybrid": {
+        "code": "ACCESS",
+        "exact": false,
+        "acceptable": false,
+        "ms": 0.0784,
+        "path": "operational",
+        "status": "deterministic",
+        "rule": "PERMISSIONS"
+      },
+      "guarded": {
+        "code": "ACCESS",
+        "exact": false,
+        "acceptable": false,
+        "ms": 1207.7635,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      }
+    },
+    "g17": {
+      "group": "routine",
+      "preferred": "NONE",
+      "guarded": {
+        "code": "NONE",
+        "exact": true,
+        "acceptable": true,
+        "ms": 0.1543,
+        "path": "routine",
+        "status": "deterministic",
+        "rule": "stored_payload"
+      },
+      "hybrid": {
+        "code": "NONE",
+        "exact": true,
+        "acceptable": true,
+        "ms": 0.0863,
+        "path": "routine",
+        "status": "deterministic",
+        "rule": "stored_payload"
+      }
+    },
+    "g18": {
+      "group": "conflict",
+      "preferred": "ACCESS",
+      "hybrid": {
+        "code": "AUTH",
+        "exact": false,
+        "acceptable": false,
+        "ms": 1579.4029,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      },
+      "guarded": {
+        "code": "AUTH",
+        "exact": false,
+        "acceptable": false,
+        "ms": 1300.4602,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      }
+    },
+    "g19": {
+      "group": "explicit",
+      "preferred": "CAPACITY",
+      "guarded": {
+        "code": "TRACE",
+        "exact": false,
+        "acceptable": false,
+        "ms": 1563.1517,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      },
+      "hybrid": {
+        "code": "CAPACITY",
+        "exact": true,
+        "acceptable": true,
+        "ms": 0.0922,
+        "path": "operational",
+        "status": "deterministic",
+        "rule": "MEMORY"
+      }
+    },
+    "g20": {
+      "group": "paraphrase",
+      "preferred": "LATENCY",
+      "hybrid": {
+        "code": "LATENCY",
+        "exact": true,
+        "acceptable": true,
+        "ms": 1888.8161,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      },
+      "guarded": {
+        "code": "LATENCY",
+        "exact": true,
+        "acceptable": true,
+        "ms": 2526.0864,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      }
+    },
+    "g21": {
+      "group": "routine",
+      "preferred": "NONE",
+      "guarded": {
+        "code": "HEALTH",
+        "exact": false,
+        "acceptable": false,
+        "ms": 1586.0276,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      },
+      "hybrid": {
+        "code": "TRACE",
+        "exact": false,
+        "acceptable": false,
+        "ms": 0.0649,
+        "path": "operational",
+        "status": "deterministic",
+        "rule": "HTTP_FAILURE"
+      }
+    },
+    "g22": {
+      "group": "paraphrase",
+      "preferred": "TRUST",
+      "hybrid": {
+        "code": "TRUST",
+        "exact": true,
+        "acceptable": true,
+        "ms": 1584.5436,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      },
+      "guarded": {
+        "code": "TRUST",
+        "exact": true,
+        "acceptable": true,
+        "ms": 1092.3863,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      }
+    },
+    "g23": {
+      "group": "conflict",
+      "preferred": "CAPACITY",
+      "guarded": {
+        "code": "LATENCY",
+        "exact": false,
+        "acceptable": false,
+        "ms": 1699.4981,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      },
+      "hybrid": {
+        "code": "CAPACITY",
+        "exact": true,
+        "acceptable": true,
+        "ms": 0.059,
+        "path": "operational",
+        "status": "deterministic",
+        "rule": "CPU_LIMIT"
+      }
+    },
+    "g24": {
+      "group": "paraphrase",
+      "preferred": "TIME",
+      "hybrid": {
+        "code": "LATENCY",
+        "exact": false,
+        "acceptable": false,
+        "ms": 2581.9839,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      },
+      "guarded": {
+        "code": "LATENCY",
+        "exact": false,
+        "acceptable": false,
+        "ms": 2069.5834,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      }
+    },
+    "g25": {
+      "group": "explicit",
+      "preferred": "BACKLOG",
+      "guarded": {
+        "code": "LATENCY",
+        "exact": false,
+        "acceptable": false,
+        "ms": 1655.373,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      },
+      "hybrid": {
+        "code": "BACKLOG",
+        "exact": true,
+        "acceptable": true,
+        "ms": 0.1171,
+        "path": "operational",
+        "status": "deterministic",
+        "rule": "LAG"
+      }
+    },
+    "g26": {
+      "group": "explicit",
+      "preferred": "NETWORK",
+      "hybrid": {
+        "code": "NETWORK",
+        "exact": true,
+        "acceptable": true,
+        "ms": 0.031,
+        "path": "operational",
+        "status": "deterministic",
+        "rule": "RESOLVER"
+      },
+      "guarded": {
+        "code": "TRACE",
+        "exact": false,
+        "acceptable": false,
+        "ms": 1474.6654,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      }
+    },
+    "g27": {
+      "group": "routine",
+      "preferred": "NONE",
+      "guarded": {
+        "code": "NONE",
+        "exact": true,
+        "acceptable": true,
+        "ms": 0.2985,
+        "path": "routine",
+        "status": "deterministic",
+        "rule": "expected_validation"
+      },
+      "hybrid": {
+        "code": "NONE",
+        "exact": true,
+        "acceptable": true,
+        "ms": 0.0358,
+        "path": "routine",
+        "status": "deterministic",
+        "rule": "expected_validation"
+      }
+    },
+    "g28": {
+      "group": "conflict",
+      "preferred": "AUTH",
+      "hybrid": {
+        "code": "TRACE",
+        "exact": false,
+        "acceptable": false,
+        "ms": 0.1296,
+        "path": "operational",
+        "status": "deterministic",
+        "rule": "HTTP_FAILURE"
+      },
+      "guarded": {
+        "code": "ACCESS",
+        "exact": false,
+        "acceptable": false,
+        "ms": 1504.7433,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      }
+    },
+    "g29": {
+      "group": "explicit",
+      "preferred": "AUTH",
+      "guarded": {
+        "code": "AUTH",
+        "exact": true,
+        "acceptable": true,
+        "ms": 1329.2984,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      },
+      "hybrid": {
+        "code": "AUTH",
+        "exact": true,
+        "acceptable": true,
+        "ms": 0.0441,
+        "path": "operational",
+        "status": "deterministic",
+        "rule": "EXPIRATION"
+      }
+    },
+    "g30": {
+      "group": "paraphrase",
+      "preferred": "CHANGE",
+      "hybrid": {
+        "code": "TRACE",
+        "exact": false,
+        "acceptable": false,
+        "ms": 1551.2824,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      },
+      "guarded": {
+        "code": "TRACE",
+        "exact": false,
+        "acceptable": false,
+        "ms": 838.3659,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      }
+    },
+    "g31": {
+      "group": "explicit",
+      "preferred": "CONTENTION",
+      "guarded": {
+        "code": "TRACE",
+        "exact": false,
+        "acceptable": false,
+        "ms": 1279.9884,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      },
+      "hybrid": {
+        "code": "CONTENTION",
+        "exact": true,
+        "acceptable": true,
+        "ms": 0.0439,
+        "path": "operational",
+        "status": "deterministic",
+        "rule": "DB_LOCK"
+      }
+    },
+    "g32": {
+      "group": "paraphrase",
+      "preferred": "CONNECTIONS",
+      "hybrid": {
+        "code": "HEALTH",
+        "exact": false,
+        "acceptable": false,
+        "ms": 1424.8182,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      },
+      "guarded": {
+        "code": "LATENCY",
+        "exact": false,
+        "acceptable": false,
+        "ms": 1512.4372,
+        "path": "model",
+        "status": "accepted",
+        "rule": null
+      }
+    }
+  }
+}

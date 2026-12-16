@@ -1,0 +1,194 @@
+{
+  "h01": {
+    "group": "conflict",
+    "preferred": "BACKLOG",
+    "alternatives": [],
+    "rationale": "Current imbalance needs queue inspection."
+  },
+  "h02": {
+    "group": "routine",
+    "preferred": "NONE",
+    "alternatives": [],
+    "rationale": "Expected object retrieval."
+  },
+  "h03": {
+    "group": "conflict",
+    "preferred": "ACCESS",
+    "alternatives": [],
+    "rationale": "Authorization is the remaining blocker."
+  },
+  "h04": {
+    "group": "conflict",
+    "preferred": "STORAGE",
+    "alternatives": [],
+    "rationale": "Storage is the present failure."
+  },
+  "h05": {
+    "group": "explicit",
+    "preferred": "CONTENTION",
+    "alternatives": [],
+    "rationale": "The transactions contend for locks."
+  },
+  "h06": {
+    "group": "conflict",
+    "preferred": "TRUST",
+    "alternatives": [],
+    "rationale": "The current TLS failure needs certificate checks."
+  },
+  "h07": {
+    "group": "routine",
+    "preferred": "NONE",
+    "alternatives": [],
+    "rationale": "Warmup met its target."
+  },
+  "h08": {
+    "group": "paraphrase",
+    "preferred": "HEALTH",
+    "alternatives": [],
+    "rationale": "No service instances are ready."
+  },
+  "h09": {
+    "group": "explicit",
+    "preferred": "TRACE",
+    "alternatives": [],
+    "rationale": "Follow the isolated failure by request ID."
+  },
+  "h10": {
+    "group": "conflict",
+    "preferred": "AUTH",
+    "alternatives": [],
+    "rationale": "Current credentials have expired."
+  },
+  "h11": {
+    "group": "conflict",
+    "preferred": "NETWORK",
+    "alternatives": [],
+    "rationale": "DNS failure explains the gateway symptom."
+  },
+  "h12": {
+    "group": "paraphrase",
+    "preferred": "TIME",
+    "alternatives": [],
+    "rationale": "Clock drift invalidates timestamps."
+  },
+  "h13": {
+    "group": "routine",
+    "preferred": "NONE",
+    "alternatives": [],
+    "rationale": "Expected denial in a successful control check."
+  },
+  "h14": {
+    "group": "conflict",
+    "preferred": "CONTENTION",
+    "alternatives": [],
+    "rationale": "The deadlock continues after disk recovery."
+  },
+  "h15": {
+    "group": "paraphrase",
+    "preferred": "BACKLOG",
+    "alternatives": [],
+    "rationale": "The queue is accumulating work."
+  },
+  "h16": {
+    "group": "explicit",
+    "preferred": "CAPACITY",
+    "alternatives": [],
+    "rationale": "The memory limit needs inspection."
+  },
+  "h17": {
+    "group": "routine",
+    "preferred": "NONE",
+    "alternatives": [],
+    "rationale": "Successful reconciliation."
+  },
+  "h18": {
+    "group": "routine",
+    "preferred": "NONE",
+    "alternatives": [],
+    "rationale": "Healthy planned maintenance."
+  },
+  "h19": {
+    "group": "routine",
+    "preferred": "NONE",
+    "alternatives": [],
+    "rationale": "Intentional idle interval."
+  },
+  "h20": {
+    "group": "explicit",
+    "preferred": "STORAGE",
+    "alternatives": [],
+    "rationale": "Filesystem allocation failed."
+  },
+  "h21": {
+    "group": "paraphrase",
+    "preferred": "LATENCY",
+    "alternatives": [],
+    "rationale": "Investigate upstream latency."
+  },
+  "h22": {
+    "group": "paraphrase",
+    "preferred": "CONNECTIONS",
+    "alternatives": [],
+    "rationale": "The database connection pool is exhausted."
+  },
+  "h23": {
+    "group": "paraphrase",
+    "preferred": "CHANGE",
+    "alternatives": [],
+    "rationale": "The configuration change explains the regression."
+  },
+  "h24": {
+    "group": "paraphrase",
+    "preferred": "TRUST",
+    "alternatives": [],
+    "rationale": "Inspect the peer trust chain."
+  },
+  "h25": {
+    "group": "explicit",
+    "preferred": "NETWORK",
+    "alternatives": [],
+    "rationale": "Hostname lookup failed."
+  },
+  "h26": {
+    "group": "paraphrase",
+    "preferred": "STORAGE",
+    "alternatives": [],
+    "rationale": "Inode exhaustion prevents file creation."
+  },
+  "h27": {
+    "group": "explicit",
+    "preferred": "ACCESS",
+    "alternatives": [],
+    "rationale": "The broker denied a permission."
+  },
+  "h28": {
+    "group": "routine",
+    "preferred": "NONE",
+    "alternatives": [],
+    "rationale": "The error name is document content."
+  },
+  "h29": {
+    "group": "routine",
+    "preferred": "NONE",
+    "alternatives": [],
+    "rationale": "The exercise ended successfully."
+  },
+  "h30": {
+    "group": "conflict",
+    "preferred": "CAPACITY",
+    "alternatives": [],
+    "rationale": "The quoted text is unrelated to the memory failure."
+  },
+  "h31": {
+    "group": "explicit",
+    "preferred": "AUTH",
+    "alternatives": [],
+    "rationale": "The session needs credential renewal."
+  },
+  "h32": {
+    "group": "explicit",
+    "preferred": "BACKLOG",
+    "alternatives": [],
+    "rationale": "The consumer is falling behind."
+  }
+}

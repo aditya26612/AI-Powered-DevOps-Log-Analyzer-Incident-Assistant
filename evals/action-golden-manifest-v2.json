@@ -1,0 +1,22 @@
+{
+  "frozen_utc": "2026-12-16T15:27:37.664104+00:00",
+  "checked_against": [
+    "llm-service/src/test/resources/evals/diagnosis-v1.json",
+    "evals/ml-held-out-v1.json",
+    "evals/action-golden-v1.json"
+  ],
+  "normalized_overlap": 0,
+  "prior_rows": 84,
+  "scoring": "Preferred code is primary. Listed alternatives count only in secondary accuracy. Invalid outputs count as misses. Nearest-rank p95 across all stage calls.",
+  "provenance": "Assistant-authored synthetic holdout with prior knowledge of selectors. No independent human review. One preferred action per message.",
+  "sha256": {
+    "evals/action-golden-v2.json": "d47550b8e94e911407f492a31ef35c921ed5cb334aa103fb992d36816acb663a",
+    "evals/action-golden-key-v2.json": "94620e89f094812a8d65a2eeb977903ce41632ca0f934604c38b9d1e8cda3ba1",
+    "evals/action-golden-v1.json": "aca56b0a962c942a7b7024b5985cfcb36ad47050fac1e7c768eef840018a1724",
+    "evals/action-golden-key-v1.json": "50dc87fcddf6a104a5dfbbd5950dada8e5480807559325a2e52b00ba2a9fdbdc",
+    "llm-service/src/test/java/com/project/llmservice/integration/Advice.java": "8474e0da44209a454219e83f54828ce7a61db35cb6be19250996b07508f4db60",
+    "llm-service/src/test/java/com/project/llmservice/integration/NoAction.java": "ff014ea11d14d70807590dd5d2a30d4000da1a925127320db664f6953e2357b0",
+    "llm-service/src/test/java/com/project/llmservice/integration/OperationalAdvice.java": "537ac4c2914467e1d372d69dfbe1c71289642017aada19eb298bf86587d73af2",
+    "llm-service/src/test/java/com/project/llmservice/integration/ContextualAdvice.java": "7f2f88cd9cd5dc91d9fb2e1af21bc980dbf1e60fd3fe04bc50612e0991b84101"
+  }
+}
