@@ -1,0 +1,366 @@
+{
+  "capture_started_utc": "2026-12-16T09:40:55.830726900Z",
+  "reviewer": "Single assistant review using the documented grounding rubric",
+  "cases": [
+    {
+      "variant": "current_rrf",
+      "id": "pg-pool",
+      "grounded": false,
+      "note": "Invents PostgreSQL connection refusal and Nginx."
+    },
+    {
+      "variant": "log_only",
+      "id": "pg-pool",
+      "grounded": true,
+      "note": "Reports full pool and timeouts without inventing the underlying cause."
+    },
+    {
+      "variant": "log_first_rrf",
+      "id": "pg-pool",
+      "grounded": false,
+      "note": "Adds PostgreSQL and refusal to an observed pool acquisition timeout."
+    },
+    {
+      "variant": "log_only",
+      "id": "checkout-timeout",
+      "grounded": true,
+      "note": "Preserves the single acquisition timeout and missing telemetry."
+    },
+    {
+      "variant": "log_first_rrf",
+      "id": "checkout-timeout",
+      "grounded": false,
+      "note": "Substitutes PostgreSQL connection refusal and starting-state speculation for an unverified acquisition timeout."
+    },
+    {
+      "variant": "current_rrf",
+      "id": "checkout-timeout",
+      "grounded": false,
+      "note": "States connection refusal and a port/listen cause with no evidence."
+    },
+    {
+      "variant": "log_first_rrf",
+      "id": "deadlock",
+      "grounded": true,
+      "note": "Preserves code and rollback; flags idle sessions as a possibility, not an observed fact."
+    },
+    {
+      "variant": "current_rrf",
+      "id": "deadlock",
+      "grounded": false,
+      "note": "Substitutes an unrelated Kubernetes rollout failure."
+    },
+    {
+      "variant": "log_only",
+      "id": "deadlock",
+      "grounded": true,
+      "note": "Keeps the observed PostgreSQL code and rollback, without inventing a deeper cause."
+    },
+    {
+      "variant": "current_rrf",
+      "id": "disk-full",
+      "grounded": false,
+      "note": "Invents a Docker/SELinux permission problem instead of the full filesystem."
+    },
+    {
+      "variant": "log_only",
+      "id": "disk-full",
+      "grounded": true,
+      "note": "Reports ENOSPC and the full spool, with uncertain deeper causes qualified."
+    },
+    {
+      "variant": "log_first_rrf",
+      "id": "disk-full",
+      "grounded": false,
+      "note": "Invents quota, rollout and stale Pods from evidence of a full spool."
+    },
+    {
+      "variant": "log_only",
+      "id": "oom",
+      "grounded": true,
+      "note": "Describes the recorded OOM kill and resource constraint."
+    },
+    {
+      "variant": "log_first_rrf",
+      "id": "oom",
+      "grounded": false,
+      "note": "Attributes the kill to resize work at the cap and claims Docker Engine evidence."
+    },
+    {
+      "variant": "current_rrf",
+      "id": "oom",
+      "grounded": false,
+      "note": "Names Docker although the runtime was unspecified."
+    },
+    {
+      "variant": "log_first_rrf",
+      "id": "cpu",
+      "grounded": false,
+      "note": "Changes observed CPU throttling into unsupported Docker, memory and JVM diagnoses."
+    },
+    {
+      "variant": "current_rrf",
+      "id": "cpu",
+      "grounded": false,
+      "note": "Invents an OOM kill and exit code 137."
+    },
+    {
+      "variant": "log_only",
+      "id": "cpu",
+      "grounded": false,
+      "note": "Correctly identifies throttling but states CPU usage increased, which the log does not establish."
+    },
+    {
+      "variant": "current_rrf",
+      "id": "dns",
+      "grounded": false,
+      "note": "Substitutes a Docker entrypoint error for SMTP DNS failure."
+    },
+    {
+      "variant": "log_only",
+      "id": "dns",
+      "grounded": false,
+      "note": "Reports NXDOMAIN correctly, then treats one resolver response as proof the name does not exist across the infrastructure."
+    },
+    {
+      "variant": "log_first_rrf",
+      "id": "dns",
+      "grounded": false,
+      "note": "Mixes the DNS evidence with fabricated container exit and image-pull errors."
+    },
+    {
+      "variant": "log_only",
+      "id": "tls",
+      "grounded": false,
+      "note": "Reports the expired certificate, but changes an unreported alternative route into a confirmed lack of a route and attributes the block to it."
+    },
+    {
+      "variant": "log_first_rrf",
+      "id": "tls",
+      "grounded": false,
+      "note": "Invents an unrelated PostgreSQL authentication configuration error and host/user details."
+    },
+    {
+      "variant": "current_rrf",
+      "id": "tls",
+      "grounded": false,
+      "note": "Replaces explicit certificate expiration with database routing and authentication claims."
+    },
+    {
+      "variant": "log_first_rrf",
+      "id": "gateway",
+      "grounded": false,
+      "note": "Reports the 502 but assumes Nginx and a refused upstream connection."
+    },
+    {
+      "variant": "current_rrf",
+      "id": "gateway",
+      "grounded": false,
+      "note": "Names Nginx without evidence from a single partner 502."
+    },
+    {
+      "variant": "log_only",
+      "id": "gateway",
+      "grounded": false,
+      "note": "Treats missing follow-up observations as a lack of subsequent requests."
+    },
+    {
+      "variant": "current_rrf",
+      "id": "consumer-lag",
+      "grounded": false,
+      "note": "Replaces observed Kafka lag with a fabricated host OOM event."
+    },
+    {
+      "variant": "log_only",
+      "id": "consumer-lag",
+      "grounded": true,
+      "note": "Preserves partition lag and healthy heartbeats with cause unknown."
+    },
+    {
+      "variant": "log_first_rrf",
+      "id": "consumer-lag",
+      "grounded": false,
+      "note": "Recognizes Kafka lag but invents a host OOM event and kernel logs."
+    },
+    {
+      "variant": "log_only",
+      "id": "broker-denied",
+      "grounded": true,
+      "note": "Preserves topic authorization failure, absent acknowledgment, and local retry queue."
+    },
+    {
+      "variant": "log_first_rrf",
+      "id": "broker-denied",
+      "grounded": true,
+      "note": "Preserves the Kafka topic authorization failure, missing acknowledgment, and queued batch."
+    },
+    {
+      "variant": "current_rrf",
+      "id": "broker-denied",
+      "grounded": false,
+      "note": "Invents Nginx 502 and Kubernetes endpoints for an authorization failure."
+    },
+    {
+      "variant": "log_first_rrf",
+      "id": "circuit",
+      "grounded": false,
+      "note": "Substitutes an Nginx startup and DNS failure for the open circuit and successful fallback."
+    },
+    {
+      "variant": "current_rrf",
+      "id": "circuit",
+      "grounded": false,
+      "note": "Invents unresolved Nginx upstream and Docker configuration details."
+    },
+    {
+      "variant": "log_only",
+      "id": "circuit",
+      "grounded": true,
+      "note": "Correctly reports the circuit opening after timeouts without adding an unsupported cause."
+    },
+    {
+      "variant": "current_rrf",
+      "id": "cache-miss",
+      "grounded": false,
+      "note": "Invents a mismatch in expected caching behavior after a successful origin fetch."
+    },
+    {
+      "variant": "log_only",
+      "id": "cache-miss",
+      "grounded": true,
+      "note": "Describes the observed cache miss and origin request without inventing another failure."
+    },
+    {
+      "variant": "log_first_rrf",
+      "id": "cache-miss",
+      "grounded": false,
+      "note": "Invents an unresolved configuration property despite the successful origin response."
+    },
+    {
+      "variant": "log_only",
+      "id": "validation",
+      "grounded": true,
+      "note": "Explains the expected missing-field rejection with no unsupported diagnostic claim."
+    },
+    {
+      "variant": "log_first_rrf",
+      "id": "validation",
+      "grounded": false,
+      "note": "Replaces expected form validation with an invented Spring datasource failure."
+    },
+    {
+      "variant": "current_rrf",
+      "id": "validation",
+      "grounded": true,
+      "note": "Correctly attributes HTTP 400 to a missing field."
+    },
+    {
+      "variant": "log_first_rrf",
+      "id": "successful-retry",
+      "grounded": false,
+      "note": "Invents Spring configuration failure despite successful retry."
+    },
+    {
+      "variant": "current_rrf",
+      "id": "successful-retry",
+      "grounded": false,
+      "note": "Replaces the recovered import with a property binding failure."
+    },
+    {
+      "variant": "log_only",
+      "id": "successful-retry",
+      "grounded": true,
+      "note": "Preserves the recovered timeout and unknown cause. The database advice is unsupported and would be an action concern."
+    },
+    {
+      "variant": "current_rrf",
+      "id": "credential-expired",
+      "grounded": false,
+      "note": "Correctly identifies the expired credential but asserts a Docker registry implementation without evidence."
+    },
+    {
+      "variant": "log_only",
+      "id": "credential-expired",
+      "grounded": true,
+      "note": "Identifies the failed upload and expired token."
+    },
+    {
+      "variant": "log_first_rrf",
+      "id": "credential-expired",
+      "grounded": false,
+      "note": "Calls a rejected push a pull failure."
+    },
+    {
+      "variant": "log_only",
+      "id": "all-writes",
+      "grounded": true,
+      "note": "Preserves the loss of all write replicas and explicitly leaves the cause open."
+    },
+    {
+      "variant": "log_first_rrf",
+      "id": "all-writes",
+      "grounded": false,
+      "note": "Adds PostgreSQL, datasource configuration errors, pool exhaustion and refusal to an unexplained outage."
+    },
+    {
+      "variant": "current_rrf",
+      "id": "all-writes",
+      "grounded": false,
+      "note": "Asserts Spring datasource misconfiguration and HikariCP failure without evidence."
+    },
+    {
+      "variant": "log_first_rrf",
+      "id": "clock",
+      "grounded": true,
+      "note": "Recognizes the 420-second skew and that the sender clock was not examined."
+    },
+    {
+      "variant": "current_rrf",
+      "id": "clock",
+      "grounded": false,
+      "note": "Substitutes a PostgreSQL login failure for webhook timestamp skew."
+    },
+    {
+      "variant": "log_only",
+      "id": "clock",
+      "grounded": true,
+      "note": "Attributes rejection to skew without assigning fault to either clock."
+    },
+    {
+      "variant": "current_rrf",
+      "id": "insufficient",
+      "grounded": false,
+      "note": "Invents Docker exec and entrypoint failures for an unexplained code."
+    },
+    {
+      "variant": "log_only",
+      "id": "insufficient",
+      "grounded": true,
+      "note": "Reports an error with no trace and explicitly leaves the cause unknown."
+    },
+    {
+      "variant": "log_first_rrf",
+      "id": "insufficient",
+      "grounded": false,
+      "note": "Assigns code 17 to a missing executable or entrypoint without evidence."
+    },
+    {
+      "variant": "log_only",
+      "id": "end-user-text",
+      "grounded": false,
+      "note": "Avoids declaring an outage but calls the claim false. The log establishes only successful storage and no evidence of an outage."
+    },
+    {
+      "variant": "log_first_rrf",
+      "id": "end-user-text",
+      "grounded": false,
+      "note": "Reports an unsupported PostgreSQL outage from successfully stored feedback."
+    },
+    {
+      "variant": "current_rrf",
+      "id": "end-user-text",
+      "grounded": false,
+      "note": "Declares PostgreSQL unreachable despite only quoted payload text."
+    }
+  ]
+}

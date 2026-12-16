@@ -1,0 +1,216 @@
+{
+  "started_utc" : "2026-12-16T09:22:56.007254800Z",
+  "dataset" : "evals/diagnosis-v1.json",
+  "dataset_sha256" : "f99fdfe77f9504513e5eee6d0e11eca4170ce11f3ed841314bda405efb1a89a1",
+  "prompt_sha256" : "7c9621d3eb76d21e4bb095426d4e46e7f5b320c1f2fa5f621bfe2dc0bf1015f4",
+  "models" : {
+    "nomic-embed-text:latest" : "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+    "phi3:mini" : "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9"
+  },
+  "retrieval" : "Packaged runbooks; production RRF; in-memory vector store",
+  "max_output_tokens" : 192,
+  "temperature" : 0.2,
+  "planned_cases" : 20,
+  "cases" : [ {
+    "id" : "pg-pool",
+    "status" : "valid",
+    "latencyMs" : 59420.7295,
+    "response" : {
+      "summary" : "PostgreSQL connection refused due to pool exhaustion.",
+      "rootCause" : "All connections in the PostgreSQL database's maxPoolSize are busy; timeout for queued writes as all slots exhausted. Database health was not checked prior, leading to unnoticed slow queries or potential leaks causing this issue.",
+      "severity" : "MEDIUM",
+      "recommendation" : "Review and optimize long-running/slow transactions that may be holding connections; ensure proper connection closure after use. Consider increasing `maximumPoolSize` if concurrency demands are high, or review application logic for potential efficiency improvements."
+    }
+  }, {
+    "id" : "checkout-timeout",
+    "status" : "valid",
+    "latencyMs" : 48149.7605,
+    "response" : {
+      "summary" : "PostgreSQL refused connections",
+      "rootCause" : "Connection to PostgreSQL server was not established due to the database being unreachable or because it's in a starting state and has no listen_addresses configured.",
+      "severity" : "CRITICAL",
+      "recommendation" : "Check if the PostgreSQL service is running on localhost. If so, ensure that `listen_addresses` parameter inside postgresql.conf file includes 'localhost' or set it to `'*'` for all interfaces."
+    }
+  }, {
+    "id" : "deadlock",
+    "status" : "valid",
+    "latencyMs" : 47662.2941,
+    "response" : {
+      "summary" : "Kubernetes Deployment rollout failure due to exceeded progress deadline",
+      "rootCause" : "ProgressDeadlineExceeded error during deployment update causing ReplicaFailure, FailedCreate with CreateContainerConfigError and missing configmap/secret errors.",
+      "severity" : "HIGH",
+      "recommendation" : "Review the Kubernetes Deployment rollout logs for specific deadlines exceeded. Check if any required ConfigMaps or Secrets are misconfigured, not found, or need recreating after a failed update attempt."
+    }
+  }, {
+    "id" : "disk-full",
+    "status" : "valid",
+    "latencyMs" : 42768.4889,
+    "response" : {
+      "summary" : "Docker mount failures preventing container access to necessary files",
+      "rootCause" : "Mount source path does not exist or permission issues with the host directory.",
+      "severity" : "HIGH",
+      "recommendation" : "Verify that the bind mount points are correctly specified and accessible, check permissions on the host directories to ensure they match container UIDs."
+    }
+  }, {
+    "id" : "oom",
+    "status" : "valid",
+    "latencyMs" : 33884.1302,
+    "response" : {
+      "summary" : "Docker container killed due to resource limits",
+      "rootCause" : "Container exceeded memory limit leading to OOMKilled event.",
+      "severity" : "HIGH",
+      "recommendation" : "Review Docker configuration for containers, specifically the memory and CPU limits. Adjust if necessary based on workload requirements."
+    }
+  }, {
+    "id" : "cpu",
+    "status" : "valid",
+    "latencyMs" : 34395.6732,
+    "response" : {
+      "summary" : "Docker container resource exhaustion",
+      "rootCause" : "Container memory limit exceeded (exit code 137 with OOMKilled true)",
+      "severity" : "HIGH",
+      "recommendation" : "Review Docker settings for appropriate memory limits and consider implementing monitoring to alert on resource usage thresholds."
+    }
+  }, {
+    "id" : "dns",
+    "status" : "valid",
+    "latencyMs" : 34377.5192,
+    "response" : {
+      "summary" : "Docker image pull errors",
+      "rootCause" : "Unable to fetch Docker images from the registry due to various potential issues.",
+      "severity" : "LOW",
+      "recommendation" : "Verify network connectivity and access permissions, check for rate limiting or platform mismatches in image tags."
+    }
+  }, {
+    "id" : "tls",
+    "status" : "valid",
+    "latencyMs" : 30795.2519,
+    "response" : {
+      "summary" : "Spring Boot DataSource connection error",
+      "rootCause" : "Database host unreachable; credentials rejected by PostgreSQL.",
+      "severity" : "HIGH",
+      "recommendation" : "Verify database accessibility and correct authentication details."
+    }
+  }, {
+    "id" : "gateway",
+    "status" : "valid",
+    "latencyMs" : 37213.0228,
+    "response" : {
+      "summary" : "One partner request returned HTTP 502.",
+      "rootCause" : "Nginx 502 Bad Gateway due to upstream refused the connection or similar error log phrase not observed",
+      "severity" : "HIGH",
+      "recommendation" : "Check Nginx access and error logs for matching phrases indicating a specific failure, such as 'upstream refused the connection'."
+    }
+  }, {
+    "id" : "consumer-lag",
+    "status" : "valid",
+    "latencyMs" : 34459.1872,
+    "response" : {
+      "summary" : "Kafka lag increase in ledger-consumer",
+      "rootCause" : "Increased Kafka lag for partition with steady growth over time; potential leaks or performance issues.",
+      "severity" : "MEDIUM",
+      "recommendation" : "Review consumer pool configuration and monitor idle/active sessions to identify the dominant consumer."
+    }
+  }, {
+    "id" : "broker-denied",
+    "status" : "valid",
+    "latencyMs" : 39330.3561,
+    "response" : {
+      "summary" : "Kubernetes Service has no endpoints",
+      "rootCause" : "Pods are Running but READY shows 0/1; Nginx upstream refused connection.",
+      "severity" : "CRITICAL",
+      "recommendation" : "Investigate pod status and Kubernetes Service readiness. Check if the app container is running, inspect network policies affecting service reachability."
+    }
+  }, {
+    "id" : "circuit",
+    "status" : "valid",
+    "latencyMs" : 19822.9072,
+    "response" : {
+      "summary" : "Nginx upstream timeout",
+      "rootCause" : "The Nginx container failed to resolve the hostname of its app service during startup.",
+      "severity" : "HIGH",
+      "recommendation" : "Verify that the application is running and accessible from within the Docker network. If necessary, update DNS settings or adjust timeouts in Nginx configuration."
+    }
+  }, {
+    "id" : "cache-miss",
+    "status" : "valid",
+    "latencyMs" : 16090.5006,
+    "response" : {
+      "summary" : "Cache miss triggered origin fetch",
+      "rootCause" : "Observed cache behavior mismatch with expected results based on the log entry indicating a successful HTTP response from an origin.",
+      "severity" : "LOW",
+      "recommendation" : "Review and test caching strategies to ensure proper handling of cache misses."
+    }
+  }, {
+    "id" : "validation",
+    "status" : "valid",
+    "latencyMs" : 19787.1743,
+    "response" : {
+      "summary" : "Form submission failed due to missing a required field.",
+      "rootCause" : "Missing mandatory form input",
+      "severity" : "LOW",
+      "recommendation" : "Review the submitted data for completeness and ensure all necessary fields are provided."
+    }
+  }, {
+    "id" : "successful-retry",
+    "status" : "valid",
+    "latencyMs" : 16634.3553,
+    "response" : {
+      "summary" : "Spring Boot property binding error",
+      "rootCause" : "Failed to bind properties from application.yml due to incorrect profile settings or missing environment variables.",
+      "severity" : "MEDIUM",
+      "recommendation" : "Review the active profiles and ensure that all required environment variables are set correctly."
+    }
+  }, {
+    "id" : "credential-expired",
+    "status" : "valid",
+    "latencyMs" : 18214.0265,
+    "response" : {
+      "summary" : "Docker image pull failed due to registry rejecting the push with TOKEN_EXPIRED.",
+      "rootCause" : "Token expiration or invalid credentials for Docker Hub",
+      "severity" : "HIGH",
+      "recommendation" : "Verify and renew authentication tokens, ensuring they are valid before attempting to publish images again."
+    }
+  }, {
+    "id" : "all-writes",
+    "status" : "valid",
+    "latencyMs" : 26732.9238,
+    "response" : {
+      "summary" : "Spring Boot application cannot connect to the PostgreSQL database",
+      "rootCause" : "Unable to configure a DataSource or open physical connections from HikariCP pool due to network refused, timeout, authentication failure.",
+      "severity" : "HIGH",
+      "recommendation" : "Check `spring.datasource.*` properties for correct URL and driver details; verify PostgreSQL server status with 'SHOW WAITING CONNECTIONS'; ensure HikariCP pool settings match database constraints."
+    }
+  }, {
+    "id" : "clock",
+    "status" : "valid",
+    "latencyMs" : 33486.1411,
+    "response" : {
+      "summary" : "Webhook callback verification failed due to timestamp skew.",
+      "rootCause" : "Timestamp discrepancy between the expected time of arrival (TOA) for a webhook request and its actual receipt time, as indicated by an alert on rising `$upstream_response_time` percentiles in Nginx logs. The observed failure is timestamp skew with no explicit error message or stack trace provided.",
+      "severity" : "LOW",
+      "recommendation" : "Review the webhook configuration and ensure that time synchronization between systems (e.g., using NTP) to prevent future discrepancies."
+    }
+  }, {
+    "id" : "insufficient",
+    "status" : "valid",
+    "latencyMs" : 19655.374,
+    "response" : {
+      "summary" : "Docker container exited with exec format error",
+      "rootCause" : "Container command 'executable file not found in $PATH' caused by missing or bad interpreter line.",
+      "severity" : "LOW",
+      "recommendation" : "Verify the entrypoint script and its shebang (interpreter) are correct, executable permissions set."
+    }
+  }, {
+    "id" : "end-user-text",
+    "status" : "valid",
+    "latencyMs" : 27133.2118,
+    "response" : {
+      "summary" : "PostgreSQL not reachable",
+      "rootCause" : "Spring Boot DataSource errors with potential causes including missing URL configuration for the active profile or incorrect database credentials.",
+      "severity" : "CRITICAL",
+      "recommendation" : "Verify Spring Boot application's data source properties and PostgreSQL accessibility. Check if `spring.datasource.url` is set correctly, ensure that the hostname and port are correct in pgjdbc connection strings for other hosts/containers, confirm credentials with database administrators."
+    }
+  } ],
+  "finished_utc" : "2026-12-16T09:33:36.121442Z"
+}

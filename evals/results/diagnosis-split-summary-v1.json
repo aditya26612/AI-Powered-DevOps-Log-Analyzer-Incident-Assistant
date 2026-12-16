@@ -1,0 +1,48 @@
+{
+  "baseline": {
+    "current_rrf": {
+      "cases": 20,
+      "statuses": {
+        "valid": 20
+      },
+      "grounded": 1,
+      "severity_matches": 5,
+      "p95_ms": 48798.984
+    },
+    "log_only": {
+      "cases": 20,
+      "statuses": {
+        "valid": 20
+      },
+      "grounded": 15,
+      "severity_matches": 13,
+      "p95_ms": 27473.6283
+    },
+    "log_first_rrf": {
+      "cases": 20,
+      "statuses": {
+        "valid": 20
+      },
+      "grounded": 3,
+      "severity_matches": 5,
+      "p95_ms": 50239.7396
+    },
+    "same_ordered_chunks": 20
+  },
+  "split": {
+    "cases": 20,
+    "statuses": {
+      "valid": 20
+    },
+    "diagnosis_grounded": 13,
+    "full_grounded": 5,
+    "json_object_advice": 20,
+    "usable_actions": 2,
+    "severity_matches": 11,
+    "p95_ms": 65172.7119,
+    "diagnosis_p95_ms": 35568.0515,
+    "recommendation_p95_ms": 29604.6488,
+    "frozen_diagnoses": 20,
+    "same_ordered_chunks_as_current_rrf": 20
+  }
+}

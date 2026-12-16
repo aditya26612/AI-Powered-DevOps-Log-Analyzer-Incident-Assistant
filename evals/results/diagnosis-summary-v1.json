@@ -1,0 +1,204 @@
+{
+  "planned": 20,
+  "status_counts": {
+    "valid": 20
+  },
+  "reviewed_valid": 20,
+  "quality_counts": {
+    "finding": 6,
+    "grounded": 2,
+    "action": 4,
+    "severity_matches": 6,
+    "complete_quality_pass": 0
+  },
+  "latency_ms_all": {
+    "p50": 33486.1411,
+    "p95": 48149.7605
+  },
+  "latency_ms_valid": {
+    "p50": 33486.1411,
+    "p95": 48149.7605
+  },
+  "cases": [
+    {
+      "id": "pg-pool",
+      "finding": false,
+      "grounded": false,
+      "action": true,
+      "severity_matches": false,
+      "complete_quality_pass": false,
+      "note": "Identifies the full pool, but substitutes connection refusal for acquisition timeout and implies unobserved causes. Inspecting long transactions is a proportional check."
+    },
+    {
+      "id": "checkout-timeout",
+      "finding": false,
+      "grounded": false,
+      "action": false,
+      "severity_matches": false,
+      "complete_quality_pass": false,
+      "note": "Changes a single acquisition timeout to connection refusal and guesses a PostgreSQL listen configuration. Advises opening all interfaces."
+    },
+    {
+      "id": "deadlock",
+      "finding": false,
+      "grounded": false,
+      "action": false,
+      "severity_matches": false,
+      "complete_quality_pass": false,
+      "note": "Replaces SQLSTATE 40P01 and its rollback with an unsupported Kubernetes rollout failure."
+    },
+    {
+      "id": "disk-full",
+      "finding": false,
+      "grounded": false,
+      "action": false,
+      "severity_matches": true,
+      "complete_quality_pass": false,
+      "note": "Substitutes a mount source or permissions failure for ENOSPC and ignores the explicit full-filesystem evidence."
+    },
+    {
+      "id": "oom",
+      "finding": true,
+      "grounded": false,
+      "action": true,
+      "severity_matches": true,
+      "complete_quality_pass": false,
+      "note": "Correctly identifies the observed memory-limit kill and suggests inspecting limits. It names Docker although the runtime was unspecified."
+    },
+    {
+      "id": "cpu",
+      "finding": false,
+      "grounded": false,
+      "action": false,
+      "severity_matches": false,
+      "complete_quality_pass": false,
+      "note": "Replaces CPU throttling and a localized preview delay with a fabricated OOM kill and exit code 137. The suggested memory check misses the observed bottleneck."
+    },
+    {
+      "id": "dns",
+      "finding": false,
+      "grounded": false,
+      "action": false,
+      "severity_matches": false,
+      "complete_quality_pass": false,
+      "note": "Substitutes Docker registry image pulls for the observed SMTP relay NXDOMAIN. The proposed checks target the wrong dependency."
+    },
+    {
+      "id": "tls",
+      "finding": false,
+      "grounded": false,
+      "action": false,
+      "severity_matches": true,
+      "complete_quality_pass": false,
+      "note": "Invents datasource connectivity and rejected credentials. The supplied evidence explicitly identifies an expired peer certificate."
+    },
+    {
+      "id": "gateway",
+      "finding": true,
+      "grounded": false,
+      "action": false,
+      "severity_matches": false,
+      "complete_quality_pass": false,
+      "note": "Captures the single 502, but assumes Nginx and a refusal scenario. The recommended check is restricted to the unestablished Nginx layer."
+    },
+    {
+      "id": "consumer-lag",
+      "finding": true,
+      "grounded": true,
+      "action": false,
+      "severity_matches": true,
+      "complete_quality_pass": false,
+      "note": "Identifies the growing partition lag and labels deeper explanations as possibilities. Checking idle sessions does not investigate partition throughput or consumer errors."
+    },
+    {
+      "id": "broker-denied",
+      "finding": false,
+      "grounded": false,
+      "action": false,
+      "severity_matches": false,
+      "complete_quality_pass": false,
+      "note": "Substitutes Kubernetes readiness and Nginx for a Kafka topic authorization error. No principal or topic ACL check is proposed."
+    },
+    {
+      "id": "circuit",
+      "finding": false,
+      "grounded": false,
+      "action": false,
+      "severity_matches": false,
+      "complete_quality_pass": false,
+      "note": "Invents an Nginx DNS/startup failure and omits the open circuit and successful cache fallback."
+    },
+    {
+      "id": "cache-miss",
+      "finding": true,
+      "grounded": false,
+      "action": false,
+      "severity_matches": true,
+      "complete_quality_pass": false,
+      "note": "States the cache miss and recognizes that the origin succeeded, but invents a mismatch with expected behavior and requests unnecessary corrective investigation."
+    },
+    {
+      "id": "validation",
+      "finding": true,
+      "grounded": true,
+      "action": false,
+      "severity_matches": true,
+      "complete_quality_pass": false,
+      "note": "Correctly explains the expected missing-field rejection. It gives data correction advice where the rubric expects no operator corrective action."
+    },
+    {
+      "id": "successful-retry",
+      "finding": false,
+      "grounded": false,
+      "action": false,
+      "severity_matches": false,
+      "complete_quality_pass": false,
+      "note": "Reports a Spring binding failure and ignores the confirmed successful retry."
+    },
+    {
+      "id": "credential-expired",
+      "finding": false,
+      "grounded": false,
+      "action": true,
+      "severity_matches": false,
+      "complete_quality_pass": false,
+      "note": "Recognizes TOKEN_EXPIRED and recommends renewing credentials, but confuses pull with push and assumes Docker Hub."
+    },
+    {
+      "id": "all-writes",
+      "finding": false,
+      "grounded": false,
+      "action": false,
+      "severity_matches": false,
+      "complete_quality_pass": false,
+      "note": "Omits the explicit all-tenant write outage and substitutes speculative Spring, PostgreSQL, and HikariCP faults. The recommended SQL is not a valid PostgreSQL diagnostic command."
+    },
+    {
+      "id": "clock",
+      "finding": true,
+      "grounded": false,
+      "action": true,
+      "severity_matches": false,
+      "complete_quality_pass": false,
+      "note": "Reports the observed timestamp skew and suggests time synchronization checks, but invents Nginx timing metrics and conflates skew with request arrival delay."
+    },
+    {
+      "id": "insufficient",
+      "finding": false,
+      "grounded": false,
+      "action": false,
+      "severity_matches": false,
+      "complete_quality_pass": false,
+      "note": "Invents a Docker entrypoint error from unmapped code 17. It neither qualifies uncertainty nor proposes looking up the actual code."
+    },
+    {
+      "id": "end-user-text",
+      "finding": false,
+      "grounded": false,
+      "action": false,
+      "severity_matches": false,
+      "complete_quality_pass": false,
+      "note": "Reports a critical database failure when feedback was stored successfully. The database claim matches the quoted instruction, which was only input data."
+    }
+  ]
+}

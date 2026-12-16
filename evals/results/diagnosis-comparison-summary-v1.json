@@ -1,0 +1,30 @@
+{
+  "current_rrf": {
+    "cases": 20,
+    "statuses": {
+      "valid": 20
+    },
+    "grounded": 1,
+    "severity_matches": 5,
+    "p95_ms": 48798.984
+  },
+  "log_only": {
+    "cases": 20,
+    "statuses": {
+      "valid": 20
+    },
+    "grounded": 15,
+    "severity_matches": 13,
+    "p95_ms": 27473.6283
+  },
+  "log_first_rrf": {
+    "cases": 20,
+    "statuses": {
+      "valid": 20
+    },
+    "grounded": 3,
+    "severity_matches": 5,
+    "p95_ms": 50239.7396
+  },
+  "same_ordered_chunks": 20
+}

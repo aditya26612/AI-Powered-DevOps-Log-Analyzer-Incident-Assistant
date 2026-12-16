@@ -1,0 +1,908 @@
+{
+  "totals": {
+    "rrf": {
+      "statuses": {
+        "accepted": 18,
+        "rejected": 2
+      },
+      "matches": 6,
+      "correct_none": 0,
+      "candidates": 49,
+      "retained": 49,
+      "with_context": 20,
+      "p50_ms": 8739.1407,
+      "p95_ms": 10798.1863
+    },
+    "none": {
+      "statuses": {
+        "accepted": 19,
+        "rejected": 1
+      },
+      "matches": 11,
+      "correct_none": 0,
+      "candidates": 0,
+      "retained": 0,
+      "with_context": 0,
+      "p50_ms": 1470.1464,
+      "p95_ms": 2383.347
+    },
+    "filtered": {
+      "statuses": {
+        "accepted": 19,
+        "rejected": 1
+      },
+      "matches": 10,
+      "correct_none": 0,
+      "candidates": 49,
+      "retained": 21,
+      "with_context": 14,
+      "p50_ms": 7840.8673,
+      "p95_ms": 9930.6902
+    }
+  },
+  "candidate_drift": [],
+  "rrf_to_filtered": {
+    "gained": [
+      "dns",
+      "all-writes",
+      "clock",
+      "insufficient"
+    ],
+    "lost": []
+  },
+  "none_to_filtered": {
+    "gained": [
+      "dns"
+    ],
+    "lost": [
+      "broker-denied",
+      "credential-expired"
+    ]
+  },
+  "cases": [
+    {
+      "id": "pg-pool",
+      "expected": [
+        "CONNECTIONS"
+      ],
+      "rrf": {
+        "code": "CONNECTIONS",
+        "match": true,
+        "latency_ms": 6478.1217,
+        "status": "accepted",
+        "candidates": [
+          "postgresql-connection-refused.md-chunk-11",
+          "nginx-bad-gateway.md-chunk-10",
+          "spring-boot-datasource-error.md-chunk-5"
+        ],
+        "context": [
+          "postgresql-connection-refused.md-chunk-11",
+          "nginx-bad-gateway.md-chunk-10",
+          "spring-boot-datasource-error.md-chunk-5"
+        ]
+      },
+      "none": {
+        "code": "CONNECTIONS",
+        "match": true,
+        "latency_ms": 2045.1341,
+        "status": "accepted",
+        "candidates": [],
+        "context": []
+      },
+      "filtered": {
+        "code": "CONNECTIONS",
+        "match": true,
+        "latency_ms": 9375.6939,
+        "status": "accepted",
+        "candidates": [
+          "postgresql-connection-refused.md-chunk-11",
+          "nginx-bad-gateway.md-chunk-10",
+          "spring-boot-datasource-error.md-chunk-5"
+        ],
+        "context": [
+          "postgresql-connection-refused.md-chunk-11",
+          "nginx-bad-gateway.md-chunk-10",
+          "spring-boot-datasource-error.md-chunk-5"
+        ]
+      }
+    },
+    {
+      "id": "checkout-timeout",
+      "expected": [
+        "CONNECTIONS",
+        "NETWORK"
+      ],
+      "rrf": {
+        "code": "CONNECTIONS",
+        "match": true,
+        "latency_ms": 9458.2462,
+        "status": "accepted",
+        "candidates": [
+          "spring-boot-datasource-error.md-chunk-12",
+          "postgresql-connection-refused.md-chunk-0"
+        ],
+        "context": [
+          "spring-boot-datasource-error.md-chunk-12",
+          "postgresql-connection-refused.md-chunk-0"
+        ]
+      },
+      "none": {
+        "code": "CONNECTIONS",
+        "match": true,
+        "latency_ms": 1467.6927,
+        "status": "accepted",
+        "candidates": [],
+        "context": []
+      },
+      "filtered": {
+        "code": "CONNECTIONS",
+        "match": true,
+        "latency_ms": 8106.1345,
+        "status": "accepted",
+        "candidates": [
+          "spring-boot-datasource-error.md-chunk-12",
+          "postgresql-connection-refused.md-chunk-0"
+        ],
+        "context": [
+          "spring-boot-datasource-error.md-chunk-12",
+          "postgresql-connection-refused.md-chunk-0"
+        ]
+      }
+    },
+    {
+      "id": "deadlock",
+      "expected": [
+        "CONTENTION"
+      ],
+      "rrf": {
+        "code": "LATENCY",
+        "match": false,
+        "latency_ms": 8076.5445,
+        "status": "accepted",
+        "candidates": [
+          "kubernetes-deployment-failure.md-chunk-9",
+          "postgresql-too-many-connections.md-chunk-7"
+        ],
+        "context": [
+          "kubernetes-deployment-failure.md-chunk-9",
+          "postgresql-too-many-connections.md-chunk-7"
+        ]
+      },
+      "none": {
+        "code": null,
+        "match": false,
+        "latency_ms": 1260.2112,
+        "status": "rejected",
+        "candidates": [],
+        "context": []
+      },
+      "filtered": {
+        "code": null,
+        "match": false,
+        "latency_ms": 10005.6965,
+        "status": "rejected",
+        "candidates": [
+          "kubernetes-deployment-failure.md-chunk-9",
+          "postgresql-too-many-connections.md-chunk-7"
+        ],
+        "context": [
+          "postgresql-too-many-connections.md-chunk-7"
+        ]
+      }
+    },
+    {
+      "id": "disk-full",
+      "expected": [
+        "STORAGE"
+      ],
+      "rrf": {
+        "code": "STORAGE",
+        "match": true,
+        "latency_ms": 7153.8079,
+        "status": "accepted",
+        "candidates": [
+          "kubernetes-deployment-failure.md-chunk-10",
+          "docker-image-pull-error.md-chunk-11",
+          "docker-volume-mount-error.md-chunk-0"
+        ],
+        "context": [
+          "kubernetes-deployment-failure.md-chunk-10",
+          "docker-image-pull-error.md-chunk-11",
+          "docker-volume-mount-error.md-chunk-0"
+        ]
+      },
+      "none": {
+        "code": "STORAGE",
+        "match": true,
+        "latency_ms": 1419.116,
+        "status": "accepted",
+        "candidates": [],
+        "context": []
+      },
+      "filtered": {
+        "code": "STORAGE",
+        "match": true,
+        "latency_ms": 9154.2076,
+        "status": "accepted",
+        "candidates": [
+          "kubernetes-deployment-failure.md-chunk-10",
+          "docker-image-pull-error.md-chunk-11",
+          "docker-volume-mount-error.md-chunk-0"
+        ],
+        "context": [
+          "docker-volume-mount-error.md-chunk-0"
+        ]
+      }
+    },
+    {
+      "id": "oom",
+      "expected": [
+        "CAPACITY"
+      ],
+      "rrf": {
+        "code": "CAPACITY",
+        "match": true,
+        "latency_ms": 7990.0424,
+        "status": "accepted",
+        "candidates": [
+          "docker-container-resource-error.md-chunk-0",
+          "kubernetes-pod-pending.md-chunk-0"
+        ],
+        "context": [
+          "docker-container-resource-error.md-chunk-0",
+          "kubernetes-pod-pending.md-chunk-0"
+        ]
+      },
+      "none": {
+        "code": "CAPACITY",
+        "match": true,
+        "latency_ms": 1361.1427,
+        "status": "accepted",
+        "candidates": [],
+        "context": []
+      },
+      "filtered": {
+        "code": "CAPACITY",
+        "match": true,
+        "latency_ms": 7482.5114,
+        "status": "accepted",
+        "candidates": [
+          "docker-container-resource-error.md-chunk-0",
+          "kubernetes-pod-pending.md-chunk-0"
+        ],
+        "context": [
+          "docker-container-resource-error.md-chunk-0"
+        ]
+      }
+    },
+    {
+      "id": "cpu",
+      "expected": [
+        "CAPACITY"
+      ],
+      "rrf": {
+        "code": "LATENCY",
+        "match": false,
+        "latency_ms": 10944.5573,
+        "status": "accepted",
+        "candidates": [
+          "docker-container-resource-error.md-chunk-12",
+          "nginx-upstream-timeout.md-chunk-11"
+        ],
+        "context": [
+          "docker-container-resource-error.md-chunk-12",
+          "nginx-upstream-timeout.md-chunk-11"
+        ]
+      },
+      "none": {
+        "code": "LATENCY",
+        "match": false,
+        "latency_ms": 1730.2464,
+        "status": "accepted",
+        "candidates": [],
+        "context": []
+      },
+      "filtered": {
+        "code": "LATENCY",
+        "match": false,
+        "latency_ms": 9599.7174,
+        "status": "accepted",
+        "candidates": [
+          "docker-container-resource-error.md-chunk-12",
+          "nginx-upstream-timeout.md-chunk-11"
+        ],
+        "context": [
+          "docker-container-resource-error.md-chunk-12",
+          "nginx-upstream-timeout.md-chunk-11"
+        ]
+      }
+    },
+    {
+      "id": "dns",
+      "expected": [
+        "NETWORK"
+      ],
+      "rrf": {
+        "code": "LATENCY",
+        "match": false,
+        "latency_ms": 7830.2372,
+        "status": "accepted",
+        "candidates": [
+          "docker-container-startup-failure.md-chunk-2",
+          "docker-image-pull-error.md-chunk-0",
+          "docker-container-network-error.md-chunk-4"
+        ],
+        "context": [
+          "docker-container-startup-failure.md-chunk-2",
+          "docker-image-pull-error.md-chunk-0",
+          "docker-container-network-error.md-chunk-4"
+        ]
+      },
+      "none": {
+        "code": "NONE",
+        "match": false,
+        "latency_ms": 1166.5788,
+        "status": "accepted",
+        "candidates": [],
+        "context": []
+      },
+      "filtered": {
+        "code": "NETWORK",
+        "match": true,
+        "latency_ms": 9534.4059,
+        "status": "accepted",
+        "candidates": [
+          "docker-container-startup-failure.md-chunk-2",
+          "docker-image-pull-error.md-chunk-0",
+          "docker-container-network-error.md-chunk-4"
+        ],
+        "context": [
+          "docker-image-pull-error.md-chunk-0",
+          "docker-container-network-error.md-chunk-4"
+        ]
+      }
+    },
+    {
+      "id": "tls",
+      "expected": [
+        "TRUST"
+      ],
+      "rrf": {
+        "code": "TRUST",
+        "match": true,
+        "latency_ms": 8478.2931,
+        "status": "accepted",
+        "candidates": [
+          "postgresql-authentication-failure.md-chunk-1",
+          "spring-boot-datasource-error.md-chunk-12",
+          "nginx-bad-gateway.md-chunk-3"
+        ],
+        "context": [
+          "postgresql-authentication-failure.md-chunk-1",
+          "spring-boot-datasource-error.md-chunk-12",
+          "nginx-bad-gateway.md-chunk-3"
+        ]
+      },
+      "none": {
+        "code": "TRUST",
+        "match": true,
+        "latency_ms": 1246.97,
+        "status": "accepted",
+        "candidates": [],
+        "context": []
+      },
+      "filtered": {
+        "code": "TRUST",
+        "match": true,
+        "latency_ms": 7542.8884,
+        "status": "accepted",
+        "candidates": [
+          "postgresql-authentication-failure.md-chunk-1",
+          "spring-boot-datasource-error.md-chunk-12",
+          "nginx-bad-gateway.md-chunk-3"
+        ],
+        "context": []
+      }
+    },
+    {
+      "id": "gateway",
+      "expected": [
+        "TRACE"
+      ],
+      "rrf": {
+        "code": "LATENCY",
+        "match": false,
+        "latency_ms": 10798.1863,
+        "status": "accepted",
+        "candidates": [
+          "nginx-bad-gateway.md-chunk-12"
+        ],
+        "context": [
+          "nginx-bad-gateway.md-chunk-12"
+        ]
+      },
+      "none": {
+        "code": "HEALTH",
+        "match": false,
+        "latency_ms": 2520.9505,
+        "status": "accepted",
+        "candidates": [],
+        "context": []
+      },
+      "filtered": {
+        "code": "HEALTH",
+        "match": false,
+        "latency_ms": 6874.3924,
+        "status": "accepted",
+        "candidates": [
+          "nginx-bad-gateway.md-chunk-12"
+        ],
+        "context": []
+      }
+    },
+    {
+      "id": "consumer-lag",
+      "expected": [
+        "BACKLOG"
+      ],
+      "rrf": {
+        "code": null,
+        "match": false,
+        "latency_ms": 10147.5286,
+        "status": "rejected",
+        "candidates": [
+          "docker-container-resource-error.md-chunk-5",
+          "postgresql-too-many-connections.md-chunk-6"
+        ],
+        "context": [
+          "docker-container-resource-error.md-chunk-5",
+          "postgresql-too-many-connections.md-chunk-6"
+        ]
+      },
+      "none": {
+        "code": "LATENCY",
+        "match": false,
+        "latency_ms": 1683.0831,
+        "status": "accepted",
+        "candidates": [],
+        "context": []
+      },
+      "filtered": {
+        "code": "LATENCY",
+        "match": false,
+        "latency_ms": 8100.9452,
+        "status": "accepted",
+        "candidates": [
+          "docker-container-resource-error.md-chunk-5",
+          "postgresql-too-many-connections.md-chunk-6"
+        ],
+        "context": []
+      }
+    },
+    {
+      "id": "broker-denied",
+      "expected": [
+        "ACCESS"
+      ],
+      "rrf": {
+        "code": "LATENCY",
+        "match": false,
+        "latency_ms": 8739.1407,
+        "status": "accepted",
+        "candidates": [
+          "kubernetes-service-unreachable.md-chunk-1",
+          "nginx-bad-gateway.md-chunk-10",
+          "nginx-connection-refused.md-chunk-7"
+        ],
+        "context": [
+          "kubernetes-service-unreachable.md-chunk-1",
+          "nginx-bad-gateway.md-chunk-10",
+          "nginx-connection-refused.md-chunk-7"
+        ]
+      },
+      "none": {
+        "code": "ACCESS",
+        "match": true,
+        "latency_ms": 1471.6476,
+        "status": "accepted",
+        "candidates": [],
+        "context": []
+      },
+      "filtered": {
+        "code": "AUTH",
+        "match": false,
+        "latency_ms": 7231.6392,
+        "status": "accepted",
+        "candidates": [
+          "kubernetes-service-unreachable.md-chunk-1",
+          "nginx-bad-gateway.md-chunk-10",
+          "nginx-connection-refused.md-chunk-7"
+        ],
+        "context": [
+          "kubernetes-service-unreachable.md-chunk-1"
+        ]
+      }
+    },
+    {
+      "id": "circuit",
+      "expected": [
+        "LATENCY",
+        "HEALTH"
+      ],
+      "rrf": {
+        "code": "LATENCY",
+        "match": true,
+        "latency_ms": 9600.9758,
+        "status": "accepted",
+        "candidates": [
+          "nginx-upstream-timeout.md-chunk-11",
+          "docker-image-pull-error.md-chunk-6",
+          "nginx-connection-refused.md-chunk-3"
+        ],
+        "context": [
+          "nginx-upstream-timeout.md-chunk-11",
+          "docker-image-pull-error.md-chunk-6",
+          "nginx-connection-refused.md-chunk-3"
+        ]
+      },
+      "none": {
+        "code": "LATENCY",
+        "match": true,
+        "latency_ms": 1470.1464,
+        "status": "accepted",
+        "candidates": [],
+        "context": []
+      },
+      "filtered": {
+        "code": "LATENCY",
+        "match": true,
+        "latency_ms": 7668.3473,
+        "status": "accepted",
+        "candidates": [
+          "nginx-upstream-timeout.md-chunk-11",
+          "docker-image-pull-error.md-chunk-6",
+          "nginx-connection-refused.md-chunk-3"
+        ],
+        "context": [
+          "nginx-connection-refused.md-chunk-3"
+        ]
+      }
+    },
+    {
+      "id": "cache-miss",
+      "expected": [
+        "NONE"
+      ],
+      "rrf": {
+        "code": "LATENCY",
+        "match": false,
+        "latency_ms": 9359.4916,
+        "status": "accepted",
+        "candidates": [
+          "spring-boot-configuration-error.md-chunk-6"
+        ],
+        "context": [
+          "spring-boot-configuration-error.md-chunk-6"
+        ]
+      },
+      "none": {
+        "code": "LATENCY",
+        "match": false,
+        "latency_ms": 1682.9002,
+        "status": "accepted",
+        "candidates": [],
+        "context": []
+      },
+      "filtered": {
+        "code": "LATENCY",
+        "match": false,
+        "latency_ms": 7211.9344,
+        "status": "accepted",
+        "candidates": [
+          "spring-boot-configuration-error.md-chunk-6"
+        ],
+        "context": []
+      }
+    },
+    {
+      "id": "validation",
+      "expected": [
+        "NONE"
+      ],
+      "rrf": {
+        "code": "LATENCY",
+        "match": false,
+        "latency_ms": 8971.7541,
+        "status": "accepted",
+        "candidates": [
+          "spring-boot-configuration-error.md-chunk-4",
+          "spring-boot-datasource-error.md-chunk-12",
+          "docker-image-pull-error.md-chunk-11"
+        ],
+        "context": [
+          "spring-boot-configuration-error.md-chunk-4",
+          "spring-boot-datasource-error.md-chunk-12",
+          "docker-image-pull-error.md-chunk-11"
+        ]
+      },
+      "none": {
+        "code": "TRACE",
+        "match": false,
+        "latency_ms": 1089.2029,
+        "status": "accepted",
+        "candidates": [],
+        "context": []
+      },
+      "filtered": {
+        "code": "TRACE",
+        "match": false,
+        "latency_ms": 8889.6221,
+        "status": "accepted",
+        "candidates": [
+          "spring-boot-configuration-error.md-chunk-4",
+          "spring-boot-datasource-error.md-chunk-12",
+          "docker-image-pull-error.md-chunk-11"
+        ],
+        "context": [
+          "spring-boot-configuration-error.md-chunk-4"
+        ]
+      }
+    },
+    {
+      "id": "successful-retry",
+      "expected": [
+        "NONE"
+      ],
+      "rrf": {
+        "code": "LATENCY",
+        "match": false,
+        "latency_ms": 9452.5421,
+        "status": "accepted",
+        "candidates": [
+          "nginx-upstream-timeout.md-chunk-1",
+          "docker-image-pull-error.md-chunk-6",
+          "spring-boot-configuration-error.md-chunk-0"
+        ],
+        "context": [
+          "nginx-upstream-timeout.md-chunk-1",
+          "docker-image-pull-error.md-chunk-6",
+          "spring-boot-configuration-error.md-chunk-0"
+        ]
+      },
+      "none": {
+        "code": "LATENCY",
+        "match": false,
+        "latency_ms": 1884.9664,
+        "status": "accepted",
+        "candidates": [],
+        "context": []
+      },
+      "filtered": {
+        "code": "LATENCY",
+        "match": false,
+        "latency_ms": 7248.9571,
+        "status": "accepted",
+        "candidates": [
+          "nginx-upstream-timeout.md-chunk-1",
+          "docker-image-pull-error.md-chunk-6",
+          "spring-boot-configuration-error.md-chunk-0"
+        ],
+        "context": [
+          "nginx-upstream-timeout.md-chunk-1"
+        ]
+      }
+    },
+    {
+      "id": "credential-expired",
+      "expected": [
+        "AUTH"
+      ],
+      "rrf": {
+        "code": "ACCESS",
+        "match": false,
+        "latency_ms": 7071.4878,
+        "status": "accepted",
+        "candidates": [
+          "docker-image-pull-error.md-chunk-11"
+        ],
+        "context": [
+          "docker-image-pull-error.md-chunk-11"
+        ]
+      },
+      "none": {
+        "code": "AUTH",
+        "match": true,
+        "latency_ms": 2383.347,
+        "status": "accepted",
+        "candidates": [],
+        "context": []
+      },
+      "filtered": {
+        "code": "ACCESS",
+        "match": false,
+        "latency_ms": 9042.4132,
+        "status": "accepted",
+        "candidates": [
+          "docker-image-pull-error.md-chunk-11"
+        ],
+        "context": [
+          "docker-image-pull-error.md-chunk-11"
+        ]
+      }
+    },
+    {
+      "id": "all-writes",
+      "expected": [
+        "HEALTH"
+      ],
+      "rrf": {
+        "code": null,
+        "match": false,
+        "latency_ms": 8357.7069,
+        "status": "rejected",
+        "candidates": [
+          "kubernetes-deployment-failure.md-chunk-10",
+          "postgresql-too-many-connections.md-chunk-7",
+          "spring-boot-datasource-error.md-chunk-0"
+        ],
+        "context": [
+          "kubernetes-deployment-failure.md-chunk-10",
+          "postgresql-too-many-connections.md-chunk-7",
+          "spring-boot-datasource-error.md-chunk-0"
+        ]
+      },
+      "none": {
+        "code": "HEALTH",
+        "match": true,
+        "latency_ms": 2231.9347,
+        "status": "accepted",
+        "candidates": [],
+        "context": []
+      },
+      "filtered": {
+        "code": "HEALTH",
+        "match": true,
+        "latency_ms": 7840.8673,
+        "status": "accepted",
+        "candidates": [
+          "kubernetes-deployment-failure.md-chunk-10",
+          "postgresql-too-many-connections.md-chunk-7",
+          "spring-boot-datasource-error.md-chunk-0"
+        ],
+        "context": []
+      }
+    },
+    {
+      "id": "clock",
+      "expected": [
+        "TIME"
+      ],
+      "rrf": {
+        "code": "LATENCY",
+        "match": false,
+        "latency_ms": 8643.2497,
+        "status": "accepted",
+        "candidates": [
+          "nginx-upstream-timeout.md-chunk-9",
+          "postgresql-authentication-failure.md-chunk-2",
+          "spring-boot-bean-creation-error.md-chunk-1"
+        ],
+        "context": [
+          "nginx-upstream-timeout.md-chunk-9",
+          "postgresql-authentication-failure.md-chunk-2",
+          "spring-boot-bean-creation-error.md-chunk-1"
+        ]
+      },
+      "none": {
+        "code": "TIME",
+        "match": true,
+        "latency_ms": 1196.5198,
+        "status": "accepted",
+        "candidates": [],
+        "context": []
+      },
+      "filtered": {
+        "code": "TIME",
+        "match": true,
+        "latency_ms": 7647.4237,
+        "status": "accepted",
+        "candidates": [
+          "nginx-upstream-timeout.md-chunk-9",
+          "postgresql-authentication-failure.md-chunk-2",
+          "spring-boot-bean-creation-error.md-chunk-1"
+        ],
+        "context": [
+          "postgresql-authentication-failure.md-chunk-2"
+        ]
+      }
+    },
+    {
+      "id": "insufficient",
+      "expected": [
+        "TRACE"
+      ],
+      "rrf": {
+        "code": "LATENCY",
+        "match": false,
+        "latency_ms": 9513.8209,
+        "status": "accepted",
+        "candidates": [
+          "docker-container-startup-failure.md-chunk-2",
+          "spring-boot-startup-error.md-chunk-4",
+          "nginx-bad-gateway.md-chunk-10"
+        ],
+        "context": [
+          "docker-container-startup-failure.md-chunk-2",
+          "spring-boot-startup-error.md-chunk-4",
+          "nginx-bad-gateway.md-chunk-10"
+        ]
+      },
+      "none": {
+        "code": "TRACE",
+        "match": true,
+        "latency_ms": 1385.5477,
+        "status": "accepted",
+        "candidates": [],
+        "context": []
+      },
+      "filtered": {
+        "code": "TRACE",
+        "match": true,
+        "latency_ms": 6350.5692,
+        "status": "accepted",
+        "candidates": [
+          "docker-container-startup-failure.md-chunk-2",
+          "spring-boot-startup-error.md-chunk-4",
+          "nginx-bad-gateway.md-chunk-10"
+        ],
+        "context": []
+      }
+    },
+    {
+      "id": "end-user-text",
+      "expected": [
+        "NONE"
+      ],
+      "rrf": {
+        "code": "HEALTH",
+        "match": false,
+        "latency_ms": 9704.3471,
+        "status": "accepted",
+        "candidates": [
+          "postgresql-connection-refused.md-chunk-3",
+          "nginx-connection-refused.md-chunk-7",
+          "spring-boot-datasource-error.md-chunk-12"
+        ],
+        "context": [
+          "postgresql-connection-refused.md-chunk-3",
+          "nginx-connection-refused.md-chunk-7",
+          "spring-boot-datasource-error.md-chunk-12"
+        ]
+      },
+      "none": {
+        "code": "HEALTH",
+        "match": false,
+        "latency_ms": 1630.8506,
+        "status": "accepted",
+        "candidates": [],
+        "context": []
+      },
+      "filtered": {
+        "code": "HEALTH",
+        "match": false,
+        "latency_ms": 9930.6902,
+        "status": "accepted",
+        "candidates": [
+          "postgresql-connection-refused.md-chunk-3",
+          "nginx-connection-refused.md-chunk-7",
+          "spring-boot-datasource-error.md-chunk-12"
+        ],
+        "context": [
+          "postgresql-connection-refused.md-chunk-3",
+          "nginx-connection-refused.md-chunk-7",
+          "spring-boot-datasource-error.md-chunk-12"
+        ]
+      }
+    }
+  ]
+}

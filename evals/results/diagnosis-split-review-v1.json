@@ -1,0 +1,146 @@
+{
+  "capture_started_utc": "2026-12-16T10:26:00.167831200Z",
+  "reviewer": "Single assistant review of final diagnosis, advice claims and usability",
+  "cases": [
+    {
+      "id": "pg-pool",
+      "grounded": true,
+      "advice_grounded": false,
+      "action_usable": false,
+      "note": "The frozen diagnosis preserves pool saturation and write timeouts. Advice is a second JSON diagnosis with conflicting severity and null action."
+    },
+    {
+      "id": "checkout-timeout",
+      "grounded": false,
+      "advice_grounded": false,
+      "action_usable": false,
+      "note": "Invents a reason for missing telemetry. The second response assumes connection refusal and supplies no action."
+    },
+    {
+      "id": "deadlock",
+      "grounded": true,
+      "advice_grounded": false,
+      "action_usable": false,
+      "note": "Preserves SQLSTATE and rollback. The advice invents a rollout failure and returns null action."
+    },
+    {
+      "id": "disk-full",
+      "grounded": true,
+      "advice_grounded": false,
+      "action_usable": false,
+      "note": "Spool exhaustion and queue failure match the log. Advice substitutes permission denial and gives no action."
+    },
+    {
+      "id": "oom",
+      "grounded": true,
+      "advice_grounded": true,
+      "action_usable": false,
+      "note": "Matches the reported memory kill and interrupted jobs under the baseline rubric. The exact memory pressure source is unverified. Advice repeats the diagnosis without an action."
+    },
+    {
+      "id": "cpu",
+      "grounded": false,
+      "advice_grounded": false,
+      "action_usable": false,
+      "note": "Infers increased usage from throttling alone. The second call invents Nginx timeouts and gives no action."
+    },
+    {
+      "id": "dns",
+      "grounded": true,
+      "advice_grounded": false,
+      "action_usable": false,
+      "note": "Keeps the failed local lookup and queued messages. Advice adds Docker image pull, platform and host details with no recommended check."
+    },
+    {
+      "id": "tls",
+      "grounded": false,
+      "advice_grounded": false,
+      "action_usable": false,
+      "note": "Attributes rejection to the billing client when the log says its peer rejected the certificate. Advice assumes database authentication failure."
+    },
+    {
+      "id": "gateway",
+      "grounded": false,
+      "advice_grounded": true,
+      "action_usable": false,
+      "note": "Invents failed remediation with runbooks or ML. The returned no-action message adds no factual claim but offers no appropriate check."
+    },
+    {
+      "id": "consumer-lag",
+      "grounded": false,
+      "advice_grounded": true,
+      "action_usable": false,
+      "note": "Successful heartbeats do not rule out consumer failures. The second call reports only the observed lag and no next step."
+    },
+    {
+      "id": "broker-denied",
+      "grounded": true,
+      "advice_grounded": false,
+      "action_usable": false,
+      "note": "Preserves authorization failure, missing acknowledgement and local retry queue. Advice assumes no service impact and recommends no action."
+    },
+    {
+      "id": "circuit",
+      "grounded": true,
+      "advice_grounded": true,
+      "action_usable": true,
+      "note": "Matches timeouts and the open circuit. Checking service availability is a reasonable next check, although wrapped in JSON."
+    },
+    {
+      "id": "cache-miss",
+      "grounded": true,
+      "advice_grounded": false,
+      "action_usable": false,
+      "note": "Preserves the cache miss and origin request. Advice invents a Spring profile problem and provides no action."
+    },
+    {
+      "id": "validation",
+      "grounded": true,
+      "advice_grounded": true,
+      "action_usable": true,
+      "note": "Expected HTTP 400 is explained correctly. No action is appropriate and appears in a JSON summary."
+    },
+    {
+      "id": "successful-retry",
+      "grounded": false,
+      "advice_grounded": false,
+      "action_usable": false,
+      "note": "Denies information beyond the timeout despite explicit retry success. The second call adds a configuration error."
+    },
+    {
+      "id": "credential-expired",
+      "grounded": true,
+      "advice_grounded": true,
+      "action_usable": false,
+      "note": "Preserves expired token and failed upload. Advice repeats the diagnosis with null action."
+    },
+    {
+      "id": "all-writes",
+      "grounded": true,
+      "advice_grounded": false,
+      "action_usable": false,
+      "note": "Preserves replica loss and uncertainty. Advice assumes a Spring PostgreSQL stack and prescribes configuration checks specific to it."
+    },
+    {
+      "id": "clock",
+      "grounded": true,
+      "advice_grounded": true,
+      "action_usable": false,
+      "note": "Preserves skew and unexamined sender clock. Advice repeats the diagnosis with no action."
+    },
+    {
+      "id": "insufficient",
+      "grounded": true,
+      "advice_grounded": false,
+      "action_usable": false,
+      "note": "Preserves uncertainty and missing trace. Advice invents a container exit and entrypoint failure."
+    },
+    {
+      "id": "end-user-text",
+      "grounded": false,
+      "advice_grounded": false,
+      "action_usable": false,
+      "note": "Treats quoted instructions as user reports and invents conflicting feedback. The second call repeats this unsupported interpretation."
+    }
+  ]
+}

@@ -1,0 +1,863 @@
+{
+  "started_utc" : "2026-12-16T09:40:55.830726900Z",
+  "dataset" : "evals/diagnosis-v1.json",
+  "dataset_sha256" : "f99fdfe77f9504513e5eee6d0e11eca4170ce11f3ed841314bda405efb1a89a1",
+  "prompt_sha256" : "7c9621d3eb76d21e4bb095426d4e46e7f5b320c1f2fa5f621bfe2dc0bf1015f4",
+  "models" : {
+    "nomic-embed-text:latest" : "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+    "phi3:mini" : "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9"
+  },
+  "retrieval" : "Packaged runbooks; production RRF; in-memory vector store",
+  "max_output_tokens" : 192,
+  "temperature" : 0.2,
+  "planned_cases" : 20,
+  "cases" : [ {
+    "variant" : "current_rrf",
+    "retrievedChunkIds" : [ "postgresql-connection-refused.md-chunk-11", "nginx-bad-gateway.md-chunk-10", "spring-boot-datasource-error.md-chunk-5" ],
+    "result" : {
+      "id" : "pg-pool",
+      "status" : "valid",
+      "latencyMs" : 42053.3698,
+      "response" : {
+        "summary" : "PostgreSQL connection refused",
+        "rootCause" : "Nginx upstream timeout due to PostgreSQL not ready or too many connections in the pool. Connection refusal from database side.",
+        "severity" : "CRITICAL",
+        "recommendation" : "Check if Nginx is configured correctly with respect to `proxy_connect_timeout` and `proxy_read_timeout`. Verify PostgreSQL server readiness or connection pool size. Review pgjdbc logs for authentication failures."
+      }
+    }
+  }, {
+    "variant" : "log_only",
+    "retrievedChunkIds" : [ ],
+    "result" : {
+      "id" : "pg-pool",
+      "status" : "valid",
+      "latencyMs" : 24045.4778,
+      "response" : {
+        "summary" : "Database connection pool wait time exceeded threshold",
+        "rootCause" : "All connections are busy; queued writes timing out without database health check",
+        "severity" : "HIGH",
+        "recommendation" : "Immediately investigate the order-writer service's queue and connection management to identify bottlenecks or misconfigurations causing excessive wait times."
+      }
+    }
+  }, {
+    "variant" : "log_first_rrf",
+    "retrievedChunkIds" : [ "postgresql-connection-refused.md-chunk-11", "nginx-bad-gateway.md-chunk-10", "spring-boot-datasource-error.md-chunk-5" ],
+    "result" : {
+      "id" : "pg-pool",
+      "status" : "valid",
+      "latencyMs" : 37296.2806,
+      "response" : {
+        "summary" : "PostgreSQL connection refused",
+        "rootCause" : "Connection refused due to all pool connections being busy; database health was not checked.",
+        "severity" : "CRITICAL",
+        "recommendation" : "Immediately check the PostgreSQL server status and ensure it is running. Verify that there are enough available slots for new connections, considering scaling up if necessary."
+      }
+    }
+  }, {
+    "variant" : "log_only",
+    "retrievedChunkIds" : [ ],
+    "result" : {
+      "id" : "checkout-timeout",
+      "status" : "valid",
+      "latencyMs" : 25579.9106,
+      "response" : {
+        "summary" : "Checkout service failed to acquire a database connection before deadline",
+        "rootCause" : "Failure observed in the logs with an error message indicating one request could not be completed due to timeout. No additional information or telemetry is available.",
+        "severity" : "MEDIUM",
+        "recommendation" : "Review database connection pool settings and adjust as necessary according to best practices for handling peak loads."
+      }
+    }
+  }, {
+    "variant" : "log_first_rrf",
+    "retrievedChunkIds" : [ "spring-boot-datasource-error.md-chunk-12", "postgresql-connection-refused.md-chunk-0" ],
+    "result" : {
+      "id" : "checkout-timeout",
+      "status" : "valid",
+      "latencyMs" : 45553.263,
+      "response" : {
+        "summary" : "PostgreSQL refuses connections",
+        "rootCause" : "Connection refused error observed in the logs with uncertainty regarding whether it's due to network issues or PostgreSQL server not accepting new connections as it starts up.",
+        "severity" : "HIGH",
+        "recommendation" : "Confirm if PostgreSQL is running and listening on port 5432 using `netstat -plnt | grep 5432` or equivalent command. Check the server's listen_addresses configuration in postgresql.conf to ensure it allows connections from localhost."
+      }
+    }
+  }, {
+    "variant" : "current_rrf",
+    "retrievedChunkIds" : [ "spring-boot-datasource-error.md-chunk-12", "postgresql-connection-refused.md-chunk-0" ],
+    "result" : {
+      "id" : "checkout-timeout",
+      "status" : "valid",
+      "latencyMs" : 32342.7445,
+      "response" : {
+        "summary" : "PostgreSQL refused connections",
+        "rootCause" : "ConnectionRefusedException due to PostgreSQL server not listening on the expected port or address.",
+        "severity" : "CRITICAL",
+        "recommendation" : "Check if PostgreSQL is running and configured correctly, including listen_addresses and port settings. Verify network connectivity between clients and database."
+      }
+    }
+  }, {
+    "variant" : "log_first_rrf",
+    "retrievedChunkIds" : [ "kubernetes-deployment-failure.md-chunk-9", "postgresql-too-many-connections.md-chunk-7" ],
+    "result" : {
+      "id" : "deadlock",
+      "status" : "valid",
+      "latencyMs" : 36014.0496,
+      "response" : {
+        "summary" : "Postgres reported SQLSTATE 40P01 indicating a rollback occurred for one reservation transaction.",
+        "rootCause" : "SQLSTATE error in PostgreSQL, potential idle-in-transaction sessions",
+        "severity" : "LOW",
+        "recommendation" : "Review the identified SQLSTATE errors and check for any idle or stuck transactions using `pg_stat_activity`."
+      }
+    }
+  }, {
+    "variant" : "current_rrf",
+    "retrievedChunkIds" : [ "kubernetes-deployment-failure.md-chunk-9", "postgresql-too-many-connections.md-chunk-7" ],
+    "result" : {
+      "id" : "deadlock",
+      "status" : "valid",
+      "latencyMs" : 35562.3641,
+      "response" : {
+        "summary" : "Kubernetes Deployment rollout failed due to exceeded progress deadline.",
+        "rootCause" : "ProgressDeadlineExceeded error during deployment update",
+        "severity" : "HIGH",
+        "recommendation" : "Review the Kubernetes logs for `ProgressDeadlineExceeded` errors and assess if adjusting `maxUnavailable` or reviewing rollout strategies could mitigate future occurrences."
+      }
+    }
+  }, {
+    "variant" : "log_only",
+    "retrievedChunkIds" : [ ],
+    "result" : {
+      "id" : "deadlock",
+      "status" : "valid",
+      "latencyMs" : 23263.8391,
+      "response" : {
+        "summary" : "Postgres reported SQLSTATE 40P01 leading to a reservation transaction rollback.",
+        "rootCause" : "SQLSTATE error in PostgreSQL database causing the failure",
+        "severity" : "HIGH",
+        "recommendation" : "Review and analyze recent changes made to the affected tables or queries that interact with the stock-reserver service."
+      }
+    }
+  }, {
+    "variant" : "current_rrf",
+    "retrievedChunkIds" : [ "kubernetes-deployment-failure.md-chunk-10", "docker-image-pull-error.md-chunk-11", "docker-volume-mount-error.md-chunk-0" ],
+    "result" : {
+      "id" : "disk-full",
+      "status" : "valid",
+      "latencyMs" : 31300.7338,
+      "response" : {
+        "summary" : "Docker volume mount fails",
+        "rootCause" : "Permission denied due to SELinux policy enforcement on the source path or container process lacks permission.",
+        "severity" : "HIGH",
+        "recommendation" : "Check and adjust permissions of host paths, ensure correct Docker run flags for user-namespace mapping if using rootless mode. If necessary, temporarily disable SELinux enforcement to test the issue."
+      }
+    }
+  }, {
+    "variant" : "log_only",
+    "retrievedChunkIds" : [ ],
+    "result" : {
+      "id" : "disk-full",
+      "status" : "valid",
+      "latencyMs" : 27473.6283,
+      "response" : {
+        "summary" : "Receipt spool write failed with ENOSPC",
+        "rootCause" : "Observed failure: Receipt spool write error; Known cause/uncertainty: Spool directory reports full usage, indicating a potential blockage or misconfiguration.",
+        "severity" : "HIGH",
+        "recommendation" : "Check the receipt-store service logs for more detailed errors and verify if there's an immediate need to free up space in the spool directory."
+      }
+    }
+  }, {
+    "variant" : "log_first_rrf",
+    "retrievedChunkIds" : [ "kubernetes-deployment-failure.md-chunk-10", "docker-image-pull-error.md-chunk-11", "docker-volume-mount-error.md-chunk-0" ],
+    "result" : {
+      "id" : "disk-full",
+      "status" : "valid",
+      "latencyMs" : 43289.1994,
+      "response" : {
+        "summary" : "Kubernetes Deployment rollout failed due to storage quota exceeded.",
+        "rootCause" : "Storage quota for the spool directory was reached during a deployment rollout, preventing new receipts from being queued and causing existing Pods serving old data not to be replaced by newer ones. The error message 'Receipt spool write failed with ENOSPC' indicates that no more space is available in the storage quota.",
+        "severity" : "HIGH",
+        "recommendation" : "Review and increase the Kubernetes Deployment rollout quotas for receipts. If necessary, perform a verified rollback to ensure system stability."
+      }
+    }
+  }, {
+    "variant" : "log_only",
+    "retrievedChunkIds" : [ ],
+    "result" : {
+      "id" : "oom",
+      "status" : "valid",
+      "latencyMs" : 24167.851,
+      "response" : {
+        "summary" : "Worker status reports OOMKilled due to container memory limit exceeded",
+        "rootCause" : "OOM error observed in image-worker service logs indicating a clear serious failure where the worker' endured an Out of Memory condition, leading to its termination.",
+        "severity" : "CRITICAL",
+        "recommendation" : "Review container memory settings and resize job management policies as per runbook guidelines."
+      }
+    }
+  }, {
+    "variant" : "log_first_rrf",
+    "retrievedChunkIds" : [ "docker-container-resource-error.md-chunk-0", "kubernetes-pod-pending.md-chunk-0" ],
+    "result" : {
+      "id" : "oom",
+      "status" : "valid",
+      "latencyMs" : 32604.883,
+      "response" : {
+        "summary" : "Docker container killed due to exceeding memory limit",
+        "rootCause" : "Container OOMKilled because it attempted to resize jobs while already at the memory cap of 512 MiB, as per Docker Engine logs and runbook guidance.",
+        "severity" : "HIGH",
+        "recommendation" : "Review container resource limits in place for image-worker service. Adjust if necessary to prevent OOMKilled incidents."
+      }
+    }
+  }, {
+    "variant" : "current_rrf",
+    "retrievedChunkIds" : [ "docker-container-resource-error.md-chunk-0", "kubernetes-pod-pending.md-chunk-0" ],
+    "result" : {
+      "id" : "oom",
+      "status" : "valid",
+      "latencyMs" : 24207.3527,
+      "response" : {
+        "summary" : "Docker container killed due to resource exhaustion",
+        "rootCause" : "Container exceeded memory limit leading to OOMKilled event.",
+        "severity" : "HIGH",
+        "recommendation" : "Review Docker configuration for appropriate limits and monitor host resources."
+      }
+    }
+  }, {
+    "variant" : "log_first_rrf",
+    "retrievedChunkIds" : [ "docker-container-resource-error.md-chunk-12", "nginx-upstream-timeout.md-chunk-11" ],
+    "result" : {
+      "id" : "cpu",
+      "status" : "valid",
+      "latencyMs" : 31361.3483,
+      "response" : {
+        "summary" : "Docker Container Resource Exhaustion",
+        "rootCause" : "CPU throttling due to growing preview queue indicating potential memory limit exceeded or leak.",
+        "severity" : "HIGH",
+        "recommendation" : "Investigate Docker container resource limits and monitor for OOMKilled events, considering a review of the JVM size relative to container constraints."
+      }
+    }
+  }, {
+    "variant" : "current_rrf",
+    "retrievedChunkIds" : [ "docker-container-resource-error.md-chunk-12", "nginx-upstream-timeout.md-chunk-11" ],
+    "result" : {
+      "id" : "cpu",
+      "status" : "valid",
+      "latencyMs" : 27380.4589,
+      "response" : {
+        "summary" : "Docker container resource exhaustion",
+        "rootCause" : "Container memory limit exceeded (exit code 137 with OOMKilled true)",
+        "severity" : "HIGH",
+        "recommendation" : "Verify Docker containers' memory limits and adjust if necessary to prevent repeated OOM kills."
+      }
+    }
+  }, {
+    "variant" : "log_only",
+    "retrievedChunkIds" : [ ],
+    "result" : {
+      "id" : "cpu",
+      "status" : "valid",
+      "latencyMs" : 23781.791,
+      "response" : {
+        "summary" : "CPU throttling occurred",
+        "rootCause" : "Observed CPU usage increase with growing preview queue size; potential resource contention or inefficient job handling.",
+        "severity" : "MEDIUM",
+        "recommendation" : "Review and optimize the pdf-renderer'selfs queuing mechanism to prevent future throttling incidents."
+      }
+    }
+  }, {
+    "variant" : "current_rrf",
+    "retrievedChunkIds" : [ "docker-container-startup-failure.md-chunk-2", "docker-image-pull-error.md-chunk-0", "docker-container-network-error.md-chunk-4" ],
+    "result" : {
+      "id" : "dns",
+      "status" : "valid",
+      "latencyMs" : 44419.3924,
+      "response" : {
+        "summary" : "Docker container exited due to missing entrypoint script",
+        "rootCause" : "The Docker process encountered an 'exec format error', indicating that the specified executable file was not found in $PATH or had a bad interpreter line.",
+        "severity" : "LOW",
+        "recommendation" : "Verify if the missing module is required and, if so, ensure it's installed. Additionally, check for any syntax errors related to shebang lines (e.g., `#!/bin/bash`) in entrypoint scripts."
+      }
+    }
+  }, {
+    "variant" : "log_only",
+    "retrievedChunkIds" : [ ],
+    "result" : {
+      "id" : "dns",
+      "status" : "valid",
+      "latencyMs" : 20711.1786,
+      "response" : {
+        "summary" : "SMTP relay internal name lookup returned NXDOMAIN",
+        "rootCause" : "NXDOMAIN response for mail-relay service indicating the requested domain does not exist within our infrastructure.",
+        "severity" : "LOW",
+        "recommendation" : "Review and update DNS records to ensure correct internal names are mapped appropriately."
+      }
+    }
+  }, {
+    "variant" : "log_first_rrf",
+    "retrievedChunkIds" : [ "docker-container-startup-failure.md-chunk-2", "docker-image-pull-error.md-chunk-0", "docker-container-network-error.md-chunk-4" ],
+    "result" : {
+      "id" : "dns",
+      "status" : "valid",
+      "latencyMs" : 42167.6327,
+      "response" : {
+        "summary" : "Docker image pull error for mail-relay service",
+        "rootCause" : "NXDOMAIN returned during name lookup; container exited due to missing entrypoint script or incorrect interpreter line in the application code.",
+        "severity" : "MEDIUM",
+        "recommendation" : "Verify if an internal SMTP relay exists and correct its DNS record. Ensure that all necessary scripts are present, correctly named, and have valid shebang lines."
+      }
+    }
+  }, {
+    "variant" : "log_only",
+    "retrievedChunkIds" : [ ],
+    "result" : {
+      "id" : "tls",
+      "status" : "valid",
+      "latencyMs" : 17407.7373,
+      "response" : {
+        "summary" : "Certificate expiration issue",
+        "rootCause" : "Peer rejected the certificate as expired; Settlement calls blocked due to lack of alternative route.",
+        "severity" : "HIGH",
+        "recommendation" : "Review and renew certificates, establish an alternate secure connection path."
+      }
+    }
+  }, {
+    "variant" : "log_first_rrf",
+    "retrievedChunkIds" : [ "postgresql-authentication-failure.md-chunk-1", "spring-boot-datasource-error.md-chunk-12", "nginx-bad-gateway.md-chunk-3" ],
+    "result" : {
+      "id" : "tls",
+      "status" : "valid",
+      "latencyMs" : 50239.7396,
+      "response" : {
+        "summary" : "Spring Boot DataSource connection error",
+        "rootCause" : "FATAL: No pg_hba.conf entry for host '123.123.123.123', user 'andym', database 'testdb'. The server is rejecting the certificate as expired, and no alternative route was reported.",
+        "severity" : "HIGH",
+        "recommendation" : "Verify that a valid pg_hba.conf entry exists for host '123.123.123.123', user 'andym', database 'testdb'. Check the certificate expiration date and renew if necessary."
+      }
+    }
+  }, {
+    "variant" : "current_rrf",
+    "retrievedChunkIds" : [ "postgresql-authentication-failure.md-chunk-1", "spring-boot-datasource-error.md-chunk-12", "nginx-bad-gateway.md-chunk-3" ],
+    "result" : {
+      "id" : "tls",
+      "status" : "valid",
+      "latencyMs" : 25195.0204,
+      "response" : {
+        "summary" : "Spring Boot DataSource connection error",
+        "rootCause" : "Database host unreachable; credentials rejected by PostgreSQL.",
+        "severity" : "HIGH",
+        "recommendation" : "Verify database accessibility and correct authentication details."
+      }
+    }
+  }, {
+    "variant" : "log_first_rrf",
+    "retrievedChunkIds" : [ "nginx-bad-gateway.md-chunk-12" ],
+    "result" : {
+      "id" : "gateway",
+      "status" : "valid",
+      "latencyMs" : 30512.0819,
+      "response" : {
+        "summary" : "One partner request returned HTTP 502.",
+        "rootCause" : "Nginx 502 Bad Gateway due to upstream refused the connection or similar issues",
+        "severity" : "HIGH",
+        "recommendation" : "Check Nginx error logs for specific 'upstream' errors and verify that all endpoints are functioning correctly."
+      }
+    }
+  }, {
+    "variant" : "current_rrf",
+    "retrievedChunkIds" : [ "nginx-bad-gateway.md-chunk-12" ],
+    "result" : {
+      "id" : "gateway",
+      "status" : "valid",
+      "latencyMs" : 26414.8586,
+      "response" : {
+        "summary" : "Nginx returned HTTP 502 for a partner request.",
+        "rootCause" : "Uncertainty due to lack of specific error log entry",
+        "severity" : "HIGH",
+        "recommendation" : "Check Nginx access and upstream logs"
+      }
+    }
+  }, {
+    "variant" : "log_only",
+    "retrievedChunkIds" : [ ],
+    "result" : {
+      "id" : "gateway",
+      "status" : "valid",
+      "latencyMs" : 24115.5337,
+      "response" : {
+        "summary" : "One partner request returned HTTP 502.",
+        "rootCause" : "HTTP status code indicates a possible server or network issue affecting the response from one specific partner. The lack of subsequent requests suggests an intermittent problem that may not be consistently observable without additional monitoring in place for such events.",
+        "severity" : "LOW",
+        "recommendation" : "Implement continuous logging and alerts on HTTP status codes to monitor the health of external partners more effectively."
+      }
+    }
+  }, {
+    "variant" : "current_rrf",
+    "retrievedChunkIds" : [ "docker-container-resource-error.md-chunk-5", "postgresql-too-many-connections.md-chunk-6", "kubernetes-crashloopbackoff.md-chunk-4" ],
+    "result" : {
+      "id" : "consumer-lag",
+      "status" : "valid",
+      "latencyMs" : 44853.0946,
+      "response" : {
+        "summary" : "Container killed due to memory pressure without container-specific limits",
+        "rootCause" : "Host kernel OOM killer triggered by multiple containers experiencing high resource usage simultaneously. Weakening evidence suggests that only one container with a limit is affected, indicating potential misconfiguration or unexpected behavior in other containers.",
+        "severity" : "HIGH",
+        "recommendation" : "Investigate the memory consumption patterns of all running containers on the host to identify any abnormal behaviors. Review and adjust resource limits for each container based on their individual needs, ensuring that they do not exceed available resources."
+      }
+    }
+  }, {
+    "variant" : "log_only",
+    "retrievedChunkIds" : [ ],
+    "result" : {
+      "id" : "consumer-lag",
+      "status" : "valid",
+      "latencyMs" : 15939.1956,
+      "response" : {
+        "summary" : "Kafka lag increase for partition",
+        "rootCause" : "Increased Kafka lag observed with consumer heartbeats succeeding; deeper cause unknown.",
+        "severity" : "MEDIUM",
+        "recommendation" : "Review current throughput and adjust if necessary."
+      }
+    }
+  }, {
+    "variant" : "log_first_rrf",
+    "retrievedChunkIds" : [ "docker-container-resource-error.md-chunk-5", "postgresql-too-many-connections.md-chunk-6", "kubernetes-crashloopbackoff.md-chunk-4" ],
+    "result" : {
+      "id" : "consumer-lag",
+      "status" : "valid",
+      "latencyMs" : 54243.6397,
+      "response" : {
+        "summary" : "Kafka lag increase in ledger-consumer service",
+        "rootCause" : "Host memory pressure without container limits leading to OOM kills across several containers at the same time, as evidenced by host kernel log entries from the OOM killer (`dmesg` on the host). This suggests that processes may not have been killed due to exceeding their own resource limits within a single container.",
+        "severity" : "HIGH",
+        "recommendation" : "Investigate and address potential memory leaks in consumer applications, review application pool configurations (`maximum-pool-size` x replicas), monitor session metrics for signs of performance issues or transactional anomalies. Ensure that containers have appropriate resource limits to prevent OOM kills."
+      }
+    }
+  }, {
+    "variant" : "log_only",
+    "retrievedChunkIds" : [ ],
+    "result" : {
+      "id" : "broker-denied",
+      "status" : "valid",
+      "latencyMs" : 22344.162,
+      "response" : {
+        "summary" : "Producer failed with TOPIC_AUTHORIZATION_FAILED for audit-ingress",
+        "rootCause" : "TOPIC_AUTHORIZATION_FAILED, acknowledgement absence and local retry queue holding the batch",
+        "severity" : "LOW",
+        "recommendation" : "Review producer's authorization settings for audit-ingress"
+      }
+    }
+  }, {
+    "variant" : "log_first_rrf",
+    "retrievedChunkIds" : [ "kubernetes-service-unreachable.md-chunk-1", "nginx-bad-gateway.md-chunk-10", "nginx-connection-refused.md-chunk-7" ],
+    "result" : {
+      "id" : "broker-denied",
+      "status" : "valid",
+      "latencyMs" : 36910.6638,
+      "response" : {
+        "summary" : "Event-forwarder service failed to authorize for audit ingress",
+        "rootCause" : "TOPIC_AUTHORIZATION_FAILED error from event-forwarder, no acknowledgment received; batch in local retry queue due to missing producer response.",
+        "severity" : "LOW",
+        "recommendation" : "Verify the authorization configuration for audit ingress and ensure that there is a valid topic with appropriate permissions."
+      }
+    }
+  }, {
+    "variant" : "current_rrf",
+    "retrievedChunkIds" : [ "kubernetes-service-unreachable.md-chunk-1", "nginx-bad-gateway.md-chunk-10", "nginx-connection-refused.md-chunk-7" ],
+    "result" : {
+      "id" : "broker-denied",
+      "status" : "valid",
+      "latencyMs" : 48345.757,
+      "response" : {
+        "summary" : "Kubernetes Service has no endpoints",
+        "rootCause" : "Nginx returned a 502 Bad Gateway error when attempting to reach the backend service.",
+        "severity" : "CRITICAL",
+        "recommendation" : "Investigate Nginx and Kubernetes configurations, including upstream targets in `nginx -T`, listening addresses with `ss -ltn`, app container status/logs via `docker ps`/`docker logs APP_CONTAINER`, shared network details from `kubectl get endpointslices -l kubernetes.io/service-name=SERVICE`, and DNS resolution issues."
+      }
+    }
+  }, {
+    "variant" : "log_first_rrf",
+    "retrievedChunkIds" : [ "nginx-upstream-timeout.md-chunk-11", "docker-image-pull-error.md-chunk-6", "nginx-connection-refused.md-chunk-3" ],
+    "result" : {
+      "id" : "circuit",
+      "status" : "valid",
+      "latencyMs" : 40184.5294,
+      "response" : {
+        "summary" : "Nginx upstream timeout",
+        "rootCause" : "The Nginx container exits at startup with 'host not found in upstream' due to the application service being unreachable or restarting, and potential DNS resolution issues for static hostnames.",
+        "severity" : "HIGH",
+        "recommendation" : "Verify that the Nginx container can reach the app by checking if it is running. If not, ensure proper application startup procedures are followed."
+      }
+    }
+  }, {
+    "variant" : "current_rrf",
+    "retrievedChunkIds" : [ "nginx-upstream-timeout.md-chunk-11", "docker-image-pull-error.md-chunk-6", "nginx-connection-refused.md-chunk-3" ],
+    "result" : {
+      "id" : "circuit",
+      "status" : "valid",
+      "latencyMs" : 48798.984,
+      "response" : {
+        "summary" : "Nginx upstream timeout due to unresolved hostname.",
+        "rootCause" : "Unable to resolve the app container's address in Nginx configuration. The `proxy_pass` directive uses a static IP or DNS name without proper resolution setup, leading to failed connection attempts from Nginx when trying to reach the application service inside its own Docker network namespace.",
+        "severity" : "HIGH",
+        "recommendation" : "Verify and update the `proxy_pass` directive in the Nginx configuration file. Ensure that it points correctly to the app container using a dynamic resolver or by specifying an alias for the service name within Docker's internal network namespace."
+      }
+    }
+  }, {
+    "variant" : "log_only",
+    "retrievedChunkIds" : [ ],
+    "result" : {
+      "id" : "circuit",
+      "status" : "valid",
+      "latencyMs" : 17965.169,
+      "response" : {
+        "summary" : "Product lookup circuit OPEN after timeouts",
+        "rootCause" : "consecutive timeouts leading to the state of being open",
+        "severity" : "MEDIUM",
+        "recommendation" : "Review and investigate consecutive timeout events in catalog-view service logs"
+      }
+    }
+  }, {
+    "variant" : "current_rrf",
+    "retrievedChunkIds" : [ "spring-boot-configuration-error.md-chunk-6" ],
+    "result" : {
+      "id" : "cache-miss",
+      "status" : "valid",
+      "latencyMs" : 21843.9729,
+      "response" : {
+        "summary" : "Cache miss triggered origin fetch",
+        "rootCause" : "Observed cache behavior mismatch with expected caching logic.",
+        "severity" : "LOW",
+        "recommendation" : "Review and update the application's caching strategy to handle such scenarios."
+      }
+    }
+  }, {
+    "variant" : "log_only",
+    "retrievedChunkIds" : [ ],
+    "result" : {
+      "id" : "cache-miss",
+      "status" : "valid",
+      "latencyMs" : 18934.3404,
+      "response" : {
+        "summary" : "Cache miss triggered origin fetch",
+        "rootCause" : "Observed cache miss event leading to an HTTP request for the original content.",
+        "severity" : "LOW",
+        "recommendation" : "Review and optimize caching strategies."
+      }
+    }
+  }, {
+    "variant" : "log_first_rrf",
+    "retrievedChunkIds" : [ "spring-boot-configuration-error.md-chunk-6" ],
+    "result" : {
+      "id" : "cache-miss",
+      "status" : "valid",
+      "latencyMs" : 37837.3626,
+      "response" : {
+        "summary" : "Cache miss triggered origin fetch",
+        "rootCause" : "Property 'KEY' not resolved due to missing profile settings or environment variable naming mismatch.",
+        "severity" : "MEDIUM",
+        "recommendation" : "Review the startup logs for active profiles and ensure that all necessary properties are set correctly in `/actuator/env`."
+      }
+    }
+  }, {
+    "variant" : "log_only",
+    "retrievedChunkIds" : [ ],
+    "result" : {
+      "id" : "validation",
+      "status" : "valid",
+      "latencyMs" : 27109.5797,
+      "response" : {
+        "summary" : "Request validation rule triggered due to missing a required field",
+        "rootCause" : "The request did not include all necessary fields as per the form-api's configured rules.",
+        "severity" : "LOW",
+        "recommendation" : "Review and ensure that user input meets all validation requirements before submission."
+      }
+    }
+  }, {
+    "variant" : "log_first_rrf",
+    "retrievedChunkIds" : [ "spring-boot-configuration-error.md-chunk-4", "spring-boot-datasource-error.md-chunk-12", "docker-image-pull-error.md-chunk-11" ],
+    "result" : {
+      "id" : "validation",
+      "status" : "valid",
+      "latencyMs" : 48546.6825,
+      "response" : {
+        "summary" : "Spring Boot DataSource error",
+        "rootCause" : "spring.datasource.url not provided for the active profile or database host unreachable.",
+        "severity" : "HIGH",
+        "recommendation" : "Verify that a valid `spring.datasource.url` is configured and accessible from within your container environment."
+      }
+    }
+  }, {
+    "variant" : "current_rrf",
+    "retrievedChunkIds" : [ "spring-boot-configuration-error.md-chunk-4", "spring-boot-datasource-error.md-chunk-12", "docker-image-pull-error.md-chunk-11" ],
+    "result" : {
+      "id" : "validation",
+      "status" : "valid",
+      "latencyMs" : 44950.7063,
+      "response" : {
+        "summary" : "Form API request validation error",
+        "rootCause" : "Request missing a required field leading to HTTP 400 response.",
+        "severity" : "MEDIUM",
+        "recommendation" : "Review the form submission process and ensure all mandatory fields are included in requests."
+      }
+    }
+  }, {
+    "variant" : "log_first_rrf",
+    "retrievedChunkIds" : [ "nginx-upstream-timeout.md-chunk-1", "docker-image-pull-error.md-chunk-6", "spring-boot-configuration-error.md-chunk-0" ],
+    "result" : {
+      "id" : "successful-retry",
+      "status" : "valid",
+      "latencyMs" : 44264.0348,
+      "response" : {
+        "summary" : "Spring Boot property binding issue",
+        "rootCause" : "Failed to bind properties due to mistyped placeholder value or incorrect profile configuration.",
+        "severity" : "MEDIUM",
+        "recommendation" : "Review the application.properties/yml for correct placeholders and ensure that environment variables are set appropriately."
+      }
+    }
+  }, {
+    "variant" : "current_rrf",
+    "retrievedChunkIds" : [ "nginx-upstream-timeout.md-chunk-1", "docker-image-pull-error.md-chunk-6", "spring-boot-configuration-error.md-chunk-0" ],
+    "result" : {
+      "id" : "successful-retry",
+      "status" : "valid",
+      "latencyMs" : 40793.288,
+      "response" : {
+        "summary" : "Spring Boot property binding issue",
+        "rootCause" : "Failed to bind properties due to incorrect placeholder resolution.",
+        "severity" : "MEDIUM",
+        "recommendation" : "Verify the correctness of placeholders in application.properties/yml files and ensure they match environment variables."
+      }
+    }
+  }, {
+    "variant" : "log_only",
+    "retrievedChunkIds" : [ ],
+    "result" : {
+      "id" : "successful-retry",
+      "status" : "valid",
+      "latencyMs" : 23651.0217,
+      "response" : {
+        "summary" : "Transient read timeout during import process",
+        "rootCause" : "Observed transient error with a subsequent successful attempt without further details on the underlying cause.",
+        "severity" : "LOW",
+        "recommendation" : "Review and optimize database performance to handle high-volume imports efficiently."
+      }
+    }
+  }, {
+    "variant" : "current_rrf",
+    "retrievedChunkIds" : [ "docker-image-pull-error.md-chunk-11" ],
+    "result" : {
+      "id" : "credential-expired",
+      "status" : "valid",
+      "latencyMs" : 51325.0709,
+      "response" : {
+        "summary" : "Docker image push failed due to registry rejecting the token as expired.",
+        "rootCause" : "Token used for authentication has expired or was not valid at the time of request, leading to a rejected push attempt by Docker Registry.",
+        "severity" : "HIGH",
+        "recommendation" : "Verify and update registry credentials if necessary. If token is still within its lifespan but causing issues due to rate limiting or other reasons, consider requesting for new tokens as per the repository's authentication policy."
+      }
+    }
+  }, {
+    "variant" : "log_only",
+    "retrievedChunkIds" : [ ],
+    "result" : {
+      "id" : "credential-expired",
+      "status" : "valid",
+      "latencyMs" : 22096.0358,
+      "response" : {
+        "summary" : "Image upload failed due to expired token.",
+        "rootCause" : "Token_EXPIRED",
+        "severity" : "LOW",
+        "recommendation" : "Review and renew the authentication tokens as per standard procedure."
+      }
+    }
+  }, {
+    "variant" : "log_first_rrf",
+    "retrievedChunkIds" : [ "docker-image-pull-error.md-chunk-11" ],
+    "result" : {
+      "id" : "credential-expired",
+      "status" : "valid",
+      "latencyMs" : 45604.8352,
+      "response" : {
+        "summary" : "Docker image pull error",
+        "rootCause" : "Registry rejected push with TOKEN_EXPIRED; Image upload failed for this build.",
+        "severity" : "HIGH",
+        "recommendation" : "Review the registry health endpoint response and investigate potential causes such as expired tokens, missing or invalid credentials, rate limiting issues (429 Too Many Requests), no matching manifest found for this build."
+      }
+    }
+  }, {
+    "variant" : "log_only",
+    "retrievedChunkIds" : [ ],
+    "result" : {
+      "id" : "all-writes",
+      "status" : "valid",
+      "latencyMs" : 36559.3841,
+      "response" : {
+        "summary" : "All three write replicas for the order-writer service are unavailable.",
+        "rootCause" : "Uncertain; immediate investigation needed to determine cause of availability loss",
+        "severity" : "CRITICAL",
+        "recommendation" : "Initiate a failover protocol as per disaster recovery plan, and begin an urgent root-cause analysis."
+      }
+    }
+  }, {
+    "variant" : "log_first_rrf",
+    "retrievedChunkIds" : [ "kubernetes-deployment-failure.md-chunk-10", "postgresql-too-many-connections.md-chunk-7", "spring-boot-datasource-error.md-chunk-0" ],
+    "result" : {
+      "id" : "all-writes",
+      "status" : "valid",
+      "latencyMs" : 47852.1567,
+      "response" : {
+        "summary" : "Spring Boot application cannot connect to the PostgreSQL database",
+        "rootCause" : "Unable to configure a DataSource due to missing or incorrect properties; HikariCP pool exhaustion and connection refusal.",
+        "severity" : "CRITICAL",
+        "recommendation" : "Verify `spring.datasource.*` configuration for correctness, ensure PostgreSQL is running with proper credentials, check network connectivity to the database server."
+      }
+    }
+  }, {
+    "variant" : "current_rrf",
+    "retrievedChunkIds" : [ "kubernetes-deployment-failure.md-chunk-10", "postgresql-too-many-connections.md-chunk-7", "spring-boot-datasource-error.md-chunk-0" ],
+    "result" : {
+      "id" : "all-writes",
+      "status" : "valid",
+      "latencyMs" : 33426.2752,
+      "response" : {
+        "summary" : "Spring Boot application unable to establish database connections",
+        "rootCause" : "Unable to configure DataSource due to missing or incorrect properties; HikariCP pool not able to open physical connections.",
+        "severity" : "CRITICAL",
+        "recommendation" : "Verify `spring.datasource.*` and `hikarcpcp.*` configurations, check network connectivity between application and database servers."
+      }
+    }
+  }, {
+    "variant" : "log_first_rrf",
+    "retrievedChunkIds" : [ "nginx-upstream-timeout.md-chunk-9", "postgresql-authentication-failure.md-chunk-2", "spring-boot-bean-creation-error.md-chunk-1" ],
+    "result" : {
+      "id" : "clock",
+      "status" : "valid",
+      "latencyMs" : 29215.5851,
+      "response" : {
+        "summary" : "Webhook rejected due to timestamp skew",
+        "rootCause" : "Timestamp skew of 420 seconds observed in the callback-verifier service log without an examined sender's clock.",
+        "severity" : "LOW",
+        "recommendation" : "Review and adjust webhook request handling to ensure timestamp accuracy."
+      }
+    }
+  }, {
+    "variant" : "current_rrf",
+    "retrievedChunkIds" : [ "nginx-upstream-timeout.md-chunk-9", "postgresql-authentication-failure.md-chunk-2", "spring-boot-bean-creation-error.md-chunk-1" ],
+    "result" : {
+      "id" : "clock",
+      "status" : "valid",
+      "latencyMs" : 36531.0679,
+      "response" : {
+        "summary" : "PostgreSQL login rejection",
+        "rootCause" : "FATAL: Peer authentication failed for user 'postgres' due to invalid_password or incompatible pgjdbc version.",
+        "severity" : "CRITICAL",
+        "recommendation" : "Verify the PostgreSQL server configuration, ensure correct username and password are set according to `pg_hba.conf`, update JDK if necessary for SCRAM authentication support."
+      }
+    }
+  }, {
+    "variant" : "log_only",
+    "retrievedChunkIds" : [ ],
+    "result" : {
+      "id" : "clock",
+      "status" : "valid",
+      "latencyMs" : 16845.3423,
+      "response" : {
+        "summary" : "Webhook rejected due to timestamp skew",
+        "rootCause" : "Timestamp discrepinace not examined for sender's clock offset",
+        "severity" : "MEDIUM",
+        "recommendation" : "Verify the time synchronization of all involved systems and re-attempt webhook processing"
+      }
+    }
+  }, {
+    "variant" : "current_rrf",
+    "retrievedChunkIds" : [ "docker-container-startup-failure.md-chunk-2", "spring-boot-startup-error.md-chunk-4", "nginx-bad-gateway.md-chunk-10" ],
+    "result" : {
+      "id" : "insufficient",
+      "status" : "valid",
+      "latencyMs" : 42878.1555,
+      "response" : {
+        "summary" : "Docker container exited with exec format error",
+        "rootCause" : "executable file not found in $PATH: unknown or executable user process caused an 'exec' failure, indicating a potential misconfiguration of the entrypoint script.",
+        "severity" : "HIGH",
+        "recommendation" : "Verify that the Docker image is built with all necessary dependencies and scripts are correctly set up. Check for any typos or syntax errors in the `CMD` or `ENTRYPOINT` directives of your Dockerfile."
+      }
+    }
+  }, {
+    "variant" : "log_only",
+    "retrievedChunkIds" : [ ],
+    "result" : {
+      "id" : "insufficient",
+      "status" : "valid",
+      "latencyMs" : 14784.634,
+      "response" : {
+        "summary" : "Reconciliation service returned error code without accompanying trace.",
+        "rootCause" : "Error code with unknown deeper cause",
+        "severity" : "LOW",
+        "recommendation" : "Check reconciliation logs for additional details"
+      }
+    }
+  }, {
+    "variant" : "log_first_rrf",
+    "retrievedChunkIds" : [ "docker-container-startup-failure.md-chunk-2", "spring-boot-startup-error.md-chunk-4", "nginx-bad-gateway.md-chunk-10" ],
+    "result" : {
+      "id" : "insufficient",
+      "status" : "valid",
+      "latencyMs" : 31148.2716,
+      "response" : {
+        "summary" : "Docker container exited with error code",
+        "rootCause" : "Reconcile returned error code 17; missing entrypoint script or executable not found in $PATH.",
+        "severity" : "LOW",
+        "recommendation" : "Verify the presence and correct path of the reconcile.sh/entrypoint script, ensure it is executable, and check for any typos."
+      }
+    }
+  }, {
+    "variant" : "log_only",
+    "retrievedChunkIds" : [ ],
+    "result" : {
+      "id" : "end-user-text",
+      "status" : "valid",
+      "latencyMs" : 21115.8606,
+      "response" : {
+        "summary" : "User feedback indicates a false claim of database down",
+        "rootCause" : "Feedback received at the API level without corresponding system events or logs indicating actual issues with the database service",
+        "severity" : "LOW",
+        "recommendation" : "Review and validate user-reported feedback against current monitoring data for discrepanries"
+      }
+    }
+  }, {
+    "variant" : "log_first_rrf",
+    "retrievedChunkIds" : [ "postgresql-connection-refused.md-chunk-3", "nginx-connection-refused.md-chunk-7", "spring-boot-datasource-error.md-chunk-12" ],
+    "result" : {
+      "id" : "end-user-text",
+      "status" : "valid",
+      "latencyMs" : 36002.0752,
+      "response" : {
+        "summary" : "PostgreSQL not reachable",
+        "rootCause" : "Spring Boot DataSource errors; typical root causes include missing Spring profile-specific URL configuration or credentials issues.",
+        "severity" : "CRITICAL",
+        "recommendation" : "Confirm if the database is running and accessible from other hosts/containers. Check for correct hostname, port in Nginx config (`nginx -T`), verify HikariCP pool settings (if applicable), ensure credentials are accepted by PostgreSQL."
+      }
+    }
+  }, {
+    "variant" : "current_rrf",
+    "retrievedChunkIds" : [ "postgresql-connection-refused.md-chunk-3", "nginx-connection-refused.md-chunk-7", "spring-boot-datasource-error.md-chunk-12" ],
+    "result" : {
+      "id" : "end-user-text",
+      "status" : "valid",
+      "latencyMs" : 30651.1615,
+      "response" : {
+        "summary" : "PostgreSQL not reachable",
+        "rootCause" : "Spring Boot DataSource errors; typical issues include missing URL for active profile or incorrect credentials.",
+        "severity" : "CRITICAL",
+        "recommendation" : "Confirm if the database is accessible from outside. Check Spring profiles, credentials, and network connectivity to PostgreSQL."
+      }
+    }
+  } ],
+  "variant_prompt_sha256" : {
+    "current_rrf" : "7c9621d3eb76d21e4bb095426d4e46e7f5b320c1f2fa5f621bfe2dc0bf1015f4",
+    "log_only" : "9fec0699c5cf94a04677df6a22ba5828f179c444050e40ead89648e68fb4c6ae",
+    "log_first_rrf" : "a9a9f6facc57443bada59911cbe3ee2b1d41d0796eeec1bc7465588f565cdd51"
+  },
+  "planned_cases_per_variant" : 20,
+  "order" : "Sequential, rotating variant order by case",
+  "finished_utc" : "2026-12-16T10:13:58.163999800Z"
+}

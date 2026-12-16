@@ -1,0 +1,272 @@
+{
+  "plain": {
+    "cases": 20,
+    "changed_chunks": [
+      "consumer-lag"
+    ],
+    "severity_matches": 11,
+    "accepted": 0,
+    "action_matches": 0,
+    "grounded_with_matching_action": 0,
+    "diagnosis_grounded": 13,
+    "p95_ms": 15545.4686,
+    "previous_advice_p95_ms": 29604.6488,
+    "details": [
+      {
+        "id": "pg-pool",
+        "code": null,
+        "action_match": false,
+        "previously_usable": false
+      },
+      {
+        "id": "checkout-timeout",
+        "code": null,
+        "action_match": false,
+        "previously_usable": false
+      },
+      {
+        "id": "deadlock",
+        "code": null,
+        "action_match": false,
+        "previously_usable": false
+      },
+      {
+        "id": "disk-full",
+        "code": null,
+        "action_match": false,
+        "previously_usable": false
+      },
+      {
+        "id": "oom",
+        "code": null,
+        "action_match": false,
+        "previously_usable": false
+      },
+      {
+        "id": "cpu",
+        "code": null,
+        "action_match": false,
+        "previously_usable": false
+      },
+      {
+        "id": "dns",
+        "code": null,
+        "action_match": false,
+        "previously_usable": false
+      },
+      {
+        "id": "tls",
+        "code": null,
+        "action_match": false,
+        "previously_usable": false
+      },
+      {
+        "id": "gateway",
+        "code": null,
+        "action_match": false,
+        "previously_usable": false
+      },
+      {
+        "id": "consumer-lag",
+        "code": null,
+        "action_match": false,
+        "previously_usable": false
+      },
+      {
+        "id": "broker-denied",
+        "code": null,
+        "action_match": false,
+        "previously_usable": false
+      },
+      {
+        "id": "circuit",
+        "code": null,
+        "action_match": false,
+        "previously_usable": true
+      },
+      {
+        "id": "cache-miss",
+        "code": null,
+        "action_match": false,
+        "previously_usable": false
+      },
+      {
+        "id": "validation",
+        "code": null,
+        "action_match": false,
+        "previously_usable": true
+      },
+      {
+        "id": "successful-retry",
+        "code": null,
+        "action_match": false,
+        "previously_usable": false
+      },
+      {
+        "id": "credential-expired",
+        "code": null,
+        "action_match": false,
+        "previously_usable": false
+      },
+      {
+        "id": "all-writes",
+        "code": null,
+        "action_match": false,
+        "previously_usable": false
+      },
+      {
+        "id": "clock",
+        "code": null,
+        "action_match": false,
+        "previously_usable": false
+      },
+      {
+        "id": "insufficient",
+        "code": null,
+        "action_match": false,
+        "previously_usable": false
+      },
+      {
+        "id": "end-user-text",
+        "code": null,
+        "action_match": false,
+        "previously_usable": false
+      }
+    ]
+  },
+  "json": {
+    "cases": 20,
+    "changed_chunks": [
+      "consumer-lag"
+    ],
+    "severity_matches": 11,
+    "accepted": 19,
+    "action_matches": 6,
+    "grounded_with_matching_action": 4,
+    "diagnosis_grounded": 13,
+    "p95_ms": 11185.3591,
+    "previous_advice_p95_ms": 29604.6488,
+    "details": [
+      {
+        "id": "pg-pool",
+        "code": "CONNECTIONS",
+        "action_match": true,
+        "previously_usable": false
+      },
+      {
+        "id": "checkout-timeout",
+        "code": "CONNECTIONS",
+        "action_match": true,
+        "previously_usable": false
+      },
+      {
+        "id": "deadlock",
+        "code": "TRACE",
+        "action_match": false,
+        "previously_usable": false
+      },
+      {
+        "id": "disk-full",
+        "code": "STORAGE",
+        "action_match": true,
+        "previously_usable": false
+      },
+      {
+        "id": "oom",
+        "code": "CAPACITY",
+        "action_match": true,
+        "previously_usable": false
+      },
+      {
+        "id": "cpu",
+        "code": "LATENCY",
+        "action_match": false,
+        "previously_usable": false
+      },
+      {
+        "id": "dns",
+        "code": "LATENCY",
+        "action_match": false,
+        "previously_usable": false
+      },
+      {
+        "id": "tls",
+        "code": "TRUST",
+        "action_match": true,
+        "previously_usable": false
+      },
+      {
+        "id": "gateway",
+        "code": "HEALTH",
+        "action_match": false,
+        "previously_usable": false
+      },
+      {
+        "id": "consumer-lag",
+        "code": null,
+        "action_match": false,
+        "previously_usable": false
+      },
+      {
+        "id": "broker-denied",
+        "code": "LATENCY",
+        "action_match": false,
+        "previously_usable": false
+      },
+      {
+        "id": "circuit",
+        "code": "LATENCY",
+        "action_match": true,
+        "previously_usable": true
+      },
+      {
+        "id": "cache-miss",
+        "code": "LATENCY",
+        "action_match": false,
+        "previously_usable": false
+      },
+      {
+        "id": "validation",
+        "code": "TRACE",
+        "action_match": false,
+        "previously_usable": true
+      },
+      {
+        "id": "successful-retry",
+        "code": "LATENCY",
+        "action_match": false,
+        "previously_usable": false
+      },
+      {
+        "id": "credential-expired",
+        "code": "ACCESS",
+        "action_match": false,
+        "previously_usable": false
+      },
+      {
+        "id": "all-writes",
+        "code": "CONNECTIONS",
+        "action_match": false,
+        "previously_usable": false
+      },
+      {
+        "id": "clock",
+        "code": "LATENCY",
+        "action_match": false,
+        "previously_usable": false
+      },
+      {
+        "id": "insufficient",
+        "code": "LATENCY",
+        "action_match": false,
+        "previously_usable": false
+      },
+      {
+        "id": "end-user-text",
+        "code": "HEALTH",
+        "action_match": false,
+        "previously_usable": false
+      }
+    ]
+  }
+}

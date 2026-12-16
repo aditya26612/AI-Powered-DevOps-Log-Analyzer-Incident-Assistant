@@ -1,0 +1,64 @@
+{
+  "pg-pool": [
+    "CONNECTIONS"
+  ],
+  "checkout-timeout": [
+    "CONNECTIONS",
+    "NETWORK"
+  ],
+  "deadlock": [
+    "CONTENTION"
+  ],
+  "disk-full": [
+    "STORAGE"
+  ],
+  "oom": [
+    "CAPACITY"
+  ],
+  "cpu": [
+    "CAPACITY"
+  ],
+  "dns": [
+    "NETWORK"
+  ],
+  "tls": [
+    "TRUST"
+  ],
+  "gateway": [
+    "TRACE"
+  ],
+  "consumer-lag": [
+    "BACKLOG"
+  ],
+  "broker-denied": [
+    "ACCESS"
+  ],
+  "circuit": [
+    "LATENCY",
+    "HEALTH"
+  ],
+  "cache-miss": [
+    "NONE"
+  ],
+  "validation": [
+    "NONE"
+  ],
+  "successful-retry": [
+    "NONE"
+  ],
+  "credential-expired": [
+    "AUTH"
+  ],
+  "all-writes": [
+    "HEALTH"
+  ],
+  "clock": [
+    "TIME"
+  ],
+  "insufficient": [
+    "TRACE"
+  ],
+  "end-user-text": [
+    "NONE"
+  ]
+}
