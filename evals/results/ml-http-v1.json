@@ -1,0 +1,512 @@
+{
+  "scope": "One Uvicorn worker, sequential loopback HTTP v1 predict requests",
+  "model": "2.0.0-candidate",
+  "artifact_sha256": "f4d1d9939b4cbd2dc5da7e8ca60da0ea5b5f4688283a4530a35d1d45bca2451d",
+  "threshold": -0.02,
+  "warmups": 16,
+  "samples": 100,
+  "p50_ms": 16.45035,
+  "p95_ms": 36.318344999999994,
+  "requests": [
+    {
+      "case_id": "holdout-09-incident",
+      "latency_ms": 13.9473,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-09-control",
+      "latency_ms": 13.7711,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-10-incident",
+      "latency_ms": 13.8218,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-10-control",
+      "latency_ms": 14.1143,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-11-incident",
+      "latency_ms": 13.2937,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-11-control",
+      "latency_ms": 13.2566,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-12-incident",
+      "latency_ms": 12.6946,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-12-control",
+      "latency_ms": 12.7138,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-13-incident",
+      "latency_ms": 13.2034,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-13-control",
+      "latency_ms": 13.3238,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-14-incident",
+      "latency_ms": 14.335,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-14-control",
+      "latency_ms": 14.1892,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-15-incident",
+      "latency_ms": 13.9299,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-15-control",
+      "latency_ms": 14.3794,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-16-incident",
+      "latency_ms": 13.4413,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-16-control",
+      "latency_ms": 14.5518,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-01-incident",
+      "latency_ms": 13.9507,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-01-control",
+      "latency_ms": 13.42,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-02-incident",
+      "latency_ms": 13.7474,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-02-control",
+      "latency_ms": 13.901,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-03-incident",
+      "latency_ms": 13.3548,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-03-control",
+      "latency_ms": 13.4257,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-04-incident",
+      "latency_ms": 14.1668,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-04-control",
+      "latency_ms": 12.9684,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-05-incident",
+      "latency_ms": 13.0476,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-05-control",
+      "latency_ms": 12.9073,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-06-incident",
+      "latency_ms": 12.8569,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-06-control",
+      "latency_ms": 12.6045,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-07-incident",
+      "latency_ms": 12.6497,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-07-control",
+      "latency_ms": 12.5631,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-08-incident",
+      "latency_ms": 14.6396,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-08-control",
+      "latency_ms": 13.5219,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-09-incident",
+      "latency_ms": 14.0105,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-09-control",
+      "latency_ms": 13.9926,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-10-incident",
+      "latency_ms": 34.7245,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-10-control",
+      "latency_ms": 25.509,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-11-incident",
+      "latency_ms": 19.5957,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-11-control",
+      "latency_ms": 19.1671,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-12-incident",
+      "latency_ms": 17.4828,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-12-control",
+      "latency_ms": 17.0893,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-13-incident",
+      "latency_ms": 17.0025,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-13-control",
+      "latency_ms": 17.1331,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-14-incident",
+      "latency_ms": 16.2243,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-14-control",
+      "latency_ms": 16.3821,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-15-incident",
+      "latency_ms": 16.1533,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-15-control",
+      "latency_ms": 16.8074,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-16-incident",
+      "latency_ms": 17.0463,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-16-control",
+      "latency_ms": 19.2573,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-01-incident",
+      "latency_ms": 14.7722,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-01-control",
+      "latency_ms": 14.3652,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-02-incident",
+      "latency_ms": 14.9515,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-02-control",
+      "latency_ms": 15.9492,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-03-incident",
+      "latency_ms": 15.6168,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-03-control",
+      "latency_ms": 14.9395,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-04-incident",
+      "latency_ms": 69.7956,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-04-control",
+      "latency_ms": 27.5513,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-05-incident",
+      "latency_ms": 22.475,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-05-control",
+      "latency_ms": 22.3049,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-06-incident",
+      "latency_ms": 22.3343,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-06-control",
+      "latency_ms": 15.8665,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-07-incident",
+      "latency_ms": 16.8507,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-07-control",
+      "latency_ms": 13.9285,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-08-incident",
+      "latency_ms": 39.07,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-08-control",
+      "latency_ms": 18.0154,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-09-incident",
+      "latency_ms": 21.4756,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-09-control",
+      "latency_ms": 31.0142,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-10-incident",
+      "latency_ms": 14.8016,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-10-control",
+      "latency_ms": 30.1299,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-11-incident",
+      "latency_ms": 23.011,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-11-control",
+      "latency_ms": 22.5269,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-12-incident",
+      "latency_ms": 22.911,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-12-control",
+      "latency_ms": 15.6485,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-13-incident",
+      "latency_ms": 17.4529,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-13-control",
+      "latency_ms": 27.5278,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-14-incident",
+      "latency_ms": 24.4444,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-14-control",
+      "latency_ms": 38.2454,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-15-incident",
+      "latency_ms": 16.1249,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-15-control",
+      "latency_ms": 22.6488,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-16-incident",
+      "latency_ms": 15.5874,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-16-control",
+      "latency_ms": 16.6036,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-01-incident",
+      "latency_ms": 20.7275,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-01-control",
+      "latency_ms": 18.0555,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-02-incident",
+      "latency_ms": 22.0263,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-02-control",
+      "latency_ms": 61.9462,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-03-incident",
+      "latency_ms": 14.5081,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-03-control",
+      "latency_ms": 36.2743,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-04-incident",
+      "latency_ms": 37.1552,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-04-control",
+      "latency_ms": 23.4507,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-05-incident",
+      "latency_ms": 19.0831,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-05-control",
+      "latency_ms": 22.4779,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-06-incident",
+      "latency_ms": 19.1546,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-06-control",
+      "latency_ms": 17.2801,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-07-incident",
+      "latency_ms": 16.5963,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-07-control",
+      "latency_ms": 17.009,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-08-incident",
+      "latency_ms": 16.5186,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-08-control",
+      "latency_ms": 18.7284,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-09-incident",
+      "latency_ms": 18.259,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-09-control",
+      "latency_ms": 17.66,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-10-incident",
+      "latency_ms": 17.3558,
+      "http_status": 200
+    },
+    {
+      "case_id": "holdout-10-control",
+      "latency_ms": 18.3155,
+      "http_status": 200
+    }
+  ]
+}
