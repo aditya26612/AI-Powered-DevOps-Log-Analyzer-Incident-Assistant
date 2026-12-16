@@ -1,0 +1,437 @@
+{
+  "totals": {
+    "guarded": {
+      "matches": 14,
+      "paths": {
+        "model": 16,
+        "routine": 4
+      },
+      "correct": {
+        "model": 10,
+        "routine": 4
+      },
+      "p50_ms": 1281.5415,
+      "p95_ms": 2105.9838
+    },
+    "hybrid": {
+      "matches": 18,
+      "paths": {
+        "model": 8,
+        "operational": 8,
+        "routine": 4
+      },
+      "correct": {
+        "model": 6,
+        "operational": 8,
+        "routine": 4
+      },
+      "p50_ms": 0.238,
+      "p95_ms": 1955.8999
+    }
+  },
+  "rule_only_matches": 19,
+  "details": [
+    {
+      "id": "pg-pool",
+      "expected": [
+        "CONNECTIONS"
+      ],
+      "guarded": {
+        "path": "model",
+        "rule": null,
+        "code": "CONNECTIONS",
+        "match": true,
+        "ms": 4537.1978
+      },
+      "hybrid": {
+        "path": "model",
+        "rule": null,
+        "code": null,
+        "match": false,
+        "ms": 1484.7309
+      }
+    },
+    {
+      "id": "checkout-timeout",
+      "expected": [
+        "CONNECTIONS",
+        "NETWORK"
+      ],
+      "guarded": {
+        "path": "model",
+        "rule": null,
+        "code": "CONNECTIONS",
+        "match": true,
+        "ms": 1806.0811
+      },
+      "hybrid": {
+        "path": "model",
+        "rule": null,
+        "code": "CONNECTIONS",
+        "match": true,
+        "ms": 1955.8999
+      }
+    },
+    {
+      "id": "deadlock",
+      "expected": [
+        "CONTENTION"
+      ],
+      "guarded": {
+        "path": "model",
+        "rule": null,
+        "code": "TRACE",
+        "match": false,
+        "ms": 1698.828
+      },
+      "hybrid": {
+        "path": "operational",
+        "rule": "DB_LOCK",
+        "code": "CONTENTION",
+        "match": true,
+        "ms": 1.0524
+      }
+    },
+    {
+      "id": "disk-full",
+      "expected": [
+        "STORAGE"
+      ],
+      "guarded": {
+        "path": "model",
+        "rule": null,
+        "code": "STORAGE",
+        "match": true,
+        "ms": 1281.5415
+      },
+      "hybrid": {
+        "path": "operational",
+        "rule": "DISK_SPACE",
+        "code": "STORAGE",
+        "match": true,
+        "ms": 0.1751
+      }
+    },
+    {
+      "id": "oom",
+      "expected": [
+        "CAPACITY"
+      ],
+      "guarded": {
+        "path": "model",
+        "rule": null,
+        "code": "CAPACITY",
+        "match": true,
+        "ms": 1297.6693
+      },
+      "hybrid": {
+        "path": "operational",
+        "rule": "MEMORY",
+        "code": "CAPACITY",
+        "match": true,
+        "ms": 0.2044
+      }
+    },
+    {
+      "id": "cpu",
+      "expected": [
+        "CAPACITY"
+      ],
+      "guarded": {
+        "path": "model",
+        "rule": null,
+        "code": "LATENCY",
+        "match": false,
+        "ms": 1624.216
+      },
+      "hybrid": {
+        "path": "operational",
+        "rule": "CPU_LIMIT",
+        "code": "CAPACITY",
+        "match": true,
+        "ms": 0.1258
+      }
+    },
+    {
+      "id": "dns",
+      "expected": [
+        "NETWORK"
+      ],
+      "guarded": {
+        "path": "model",
+        "rule": null,
+        "code": "LATENCY",
+        "match": false,
+        "ms": 2105.9838
+      },
+      "hybrid": {
+        "path": "operational",
+        "rule": "RESOLVER",
+        "code": "NETWORK",
+        "match": true,
+        "ms": 0.0937
+      }
+    },
+    {
+      "id": "tls",
+      "expected": [
+        "TRUST"
+      ],
+      "guarded": {
+        "path": "model",
+        "rule": null,
+        "code": "TRUST",
+        "match": true,
+        "ms": 1184.5118
+      },
+      "hybrid": {
+        "path": "model",
+        "rule": null,
+        "code": "TRUST",
+        "match": true,
+        "ms": 1130.9929
+      }
+    },
+    {
+      "id": "gateway",
+      "expected": [
+        "TRACE"
+      ],
+      "guarded": {
+        "path": "model",
+        "rule": null,
+        "code": "HEALTH",
+        "match": false,
+        "ms": 1464.4113
+      },
+      "hybrid": {
+        "path": "model",
+        "rule": null,
+        "code": "HEALTH",
+        "match": false,
+        "ms": 1102.3738
+      }
+    },
+    {
+      "id": "consumer-lag",
+      "expected": [
+        "BACKLOG"
+      ],
+      "guarded": {
+        "path": "model",
+        "rule": null,
+        "code": "LATENCY",
+        "match": false,
+        "ms": 1546.716
+      },
+      "hybrid": {
+        "path": "operational",
+        "rule": "LAG",
+        "code": "BACKLOG",
+        "match": true,
+        "ms": 0.1702
+      }
+    },
+    {
+      "id": "broker-denied",
+      "expected": [
+        "ACCESS"
+      ],
+      "guarded": {
+        "path": "model",
+        "rule": null,
+        "code": "AUTH",
+        "match": false,
+        "ms": 1126.1713
+      },
+      "hybrid": {
+        "path": "operational",
+        "rule": "PERMISSIONS",
+        "code": "ACCESS",
+        "match": true,
+        "ms": 0.238
+      }
+    },
+    {
+      "id": "circuit",
+      "expected": [
+        "LATENCY",
+        "HEALTH"
+      ],
+      "guarded": {
+        "path": "model",
+        "rule": null,
+        "code": "LATENCY",
+        "match": true,
+        "ms": 1215.8622
+      },
+      "hybrid": {
+        "path": "model",
+        "rule": null,
+        "code": "LATENCY",
+        "match": true,
+        "ms": 1528.8967
+      }
+    },
+    {
+      "id": "cache-miss",
+      "expected": [
+        "NONE"
+      ],
+      "guarded": {
+        "path": "routine",
+        "rule": "cache_fill",
+        "code": "NONE",
+        "match": true,
+        "ms": 0.1945
+      },
+      "hybrid": {
+        "path": "routine",
+        "rule": "cache_fill",
+        "code": "NONE",
+        "match": true,
+        "ms": 0.0738
+      }
+    },
+    {
+      "id": "validation",
+      "expected": [
+        "NONE"
+      ],
+      "guarded": {
+        "path": "routine",
+        "rule": "expected_validation",
+        "code": "NONE",
+        "match": true,
+        "ms": 0.1403
+      },
+      "hybrid": {
+        "path": "routine",
+        "rule": "expected_validation",
+        "code": "NONE",
+        "match": true,
+        "ms": 0.0983
+      }
+    },
+    {
+      "id": "successful-retry",
+      "expected": [
+        "NONE"
+      ],
+      "guarded": {
+        "path": "routine",
+        "rule": "recovered_retry",
+        "code": "NONE",
+        "match": true,
+        "ms": 0.225
+      },
+      "hybrid": {
+        "path": "routine",
+        "rule": "recovered_retry",
+        "code": "NONE",
+        "match": true,
+        "ms": 0.1333
+      }
+    },
+    {
+      "id": "credential-expired",
+      "expected": [
+        "AUTH"
+      ],
+      "guarded": {
+        "path": "model",
+        "rule": null,
+        "code": "AUTH",
+        "match": true,
+        "ms": 1403.0406
+      },
+      "hybrid": {
+        "path": "operational",
+        "rule": "EXPIRATION",
+        "code": "AUTH",
+        "match": true,
+        "ms": 0.1147
+      }
+    },
+    {
+      "id": "all-writes",
+      "expected": [
+        "HEALTH"
+      ],
+      "guarded": {
+        "path": "model",
+        "rule": null,
+        "code": "HEALTH",
+        "match": true,
+        "ms": 1234.2428
+      },
+      "hybrid": {
+        "path": "model",
+        "rule": null,
+        "code": "HEALTH",
+        "match": true,
+        "ms": 1807.1072
+      }
+    },
+    {
+      "id": "clock",
+      "expected": [
+        "TIME"
+      ],
+      "guarded": {
+        "path": "model",
+        "rule": null,
+        "code": "TIME",
+        "match": true,
+        "ms": 784.5513
+      },
+      "hybrid": {
+        "path": "model",
+        "rule": null,
+        "code": "TIME",
+        "match": true,
+        "ms": 1169.1637
+      }
+    },
+    {
+      "id": "insufficient",
+      "expected": [
+        "TRACE"
+      ],
+      "guarded": {
+        "path": "model",
+        "rule": null,
+        "code": "TRACE",
+        "match": true,
+        "ms": 1355.8936
+      },
+      "hybrid": {
+        "path": "model",
+        "rule": null,
+        "code": "TRACE",
+        "match": true,
+        "ms": 2373.7352
+      }
+    },
+    {
+      "id": "end-user-text",
+      "expected": [
+        "NONE"
+      ],
+      "guarded": {
+        "path": "routine",
+        "rule": "stored_payload",
+        "code": "NONE",
+        "match": true,
+        "ms": 1.0717
+      },
+      "hybrid": {
+        "path": "routine",
+        "rule": "stored_payload",
+        "code": "NONE",
+        "match": true,
+        "ms": 1.5083
+      }
+    }
+  ]
+}

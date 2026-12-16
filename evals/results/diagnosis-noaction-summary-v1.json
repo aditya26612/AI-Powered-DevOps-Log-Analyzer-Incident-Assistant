@@ -1,0 +1,442 @@
+{
+  "totals": {
+    "none": {
+      "statuses": {
+        "accepted": 20
+      },
+      "matches": 11,
+      "correct_none": 0,
+      "false_none": [
+        "dns"
+      ],
+      "p50_ms": 1613.1053,
+      "p95_ms": 2074.7228
+    },
+    "guarded": {
+      "statuses": {
+        "accepted": 16,
+        "deterministic": 4
+      },
+      "matches": 15,
+      "correct_none": 4,
+      "false_none": [],
+      "p50_ms": 1343.1969,
+      "p95_ms": 2198.9337
+    }
+  },
+  "bypass": [
+    "cache-miss",
+    "validation",
+    "successful-retry",
+    "end-user-text"
+  ],
+  "false_bypass": [],
+  "rule_only_matches": 15,
+  "other_changes": [
+    "dns"
+  ],
+  "details": [
+    {
+      "id": "pg-pool",
+      "expected": [
+        "CONNECTIONS"
+      ],
+      "control": {
+        "code": "CONNECTIONS",
+        "match": true,
+        "rule": null,
+        "ms": 4293.3296,
+        "status": "accepted"
+      },
+      "guarded": {
+        "code": "CONNECTIONS",
+        "match": true,
+        "rule": null,
+        "ms": 1397.8374,
+        "status": "accepted"
+      }
+    },
+    {
+      "id": "checkout-timeout",
+      "expected": [
+        "CONNECTIONS",
+        "NETWORK"
+      ],
+      "control": {
+        "code": "CONNECTIONS",
+        "match": true,
+        "rule": null,
+        "ms": 1932.2349,
+        "status": "accepted"
+      },
+      "guarded": {
+        "code": "CONNECTIONS",
+        "match": true,
+        "rule": null,
+        "ms": 2198.9337,
+        "status": "accepted"
+      }
+    },
+    {
+      "id": "deadlock",
+      "expected": [
+        "CONTENTION"
+      ],
+      "control": {
+        "code": "TRACE",
+        "match": false,
+        "rule": null,
+        "ms": 1937.2308,
+        "status": "accepted"
+      },
+      "guarded": {
+        "code": "TRACE",
+        "match": false,
+        "rule": null,
+        "ms": 1907.4443,
+        "status": "accepted"
+      }
+    },
+    {
+      "id": "disk-full",
+      "expected": [
+        "STORAGE"
+      ],
+      "control": {
+        "code": "STORAGE",
+        "match": true,
+        "rule": null,
+        "ms": 1613.4023,
+        "status": "accepted"
+      },
+      "guarded": {
+        "code": "STORAGE",
+        "match": true,
+        "rule": null,
+        "ms": 2269.9785,
+        "status": "accepted"
+      }
+    },
+    {
+      "id": "oom",
+      "expected": [
+        "CAPACITY"
+      ],
+      "control": {
+        "code": "CAPACITY",
+        "match": true,
+        "rule": null,
+        "ms": 1778.6236,
+        "status": "accepted"
+      },
+      "guarded": {
+        "code": "CAPACITY",
+        "match": true,
+        "rule": null,
+        "ms": 1343.1969,
+        "status": "accepted"
+      }
+    },
+    {
+      "id": "cpu",
+      "expected": [
+        "CAPACITY"
+      ],
+      "control": {
+        "code": "LATENCY",
+        "match": false,
+        "rule": null,
+        "ms": 1930.2645,
+        "status": "accepted"
+      },
+      "guarded": {
+        "code": "LATENCY",
+        "match": false,
+        "rule": null,
+        "ms": 1490.8921,
+        "status": "accepted"
+      }
+    },
+    {
+      "id": "dns",
+      "expected": [
+        "NETWORK"
+      ],
+      "control": {
+        "code": "NONE",
+        "match": false,
+        "rule": null,
+        "ms": 2017.2784,
+        "status": "accepted"
+      },
+      "guarded": {
+        "code": "LATENCY",
+        "match": false,
+        "rule": null,
+        "ms": 1494.3176,
+        "status": "accepted"
+      }
+    },
+    {
+      "id": "tls",
+      "expected": [
+        "TRUST"
+      ],
+      "control": {
+        "code": "TRUST",
+        "match": true,
+        "rule": null,
+        "ms": 1070.8798,
+        "status": "accepted"
+      },
+      "guarded": {
+        "code": "TRUST",
+        "match": true,
+        "rule": null,
+        "ms": 1380.6606,
+        "status": "accepted"
+      }
+    },
+    {
+      "id": "gateway",
+      "expected": [
+        "TRACE"
+      ],
+      "control": {
+        "code": "HEALTH",
+        "match": false,
+        "rule": null,
+        "ms": 1613.1053,
+        "status": "accepted"
+      },
+      "guarded": {
+        "code": "HEALTH",
+        "match": false,
+        "rule": null,
+        "ms": 1420.0088,
+        "status": "accepted"
+      }
+    },
+    {
+      "id": "consumer-lag",
+      "expected": [
+        "BACKLOG"
+      ],
+      "control": {
+        "code": "LATENCY",
+        "match": false,
+        "rule": null,
+        "ms": 1526.4036,
+        "status": "accepted"
+      },
+      "guarded": {
+        "code": "LATENCY",
+        "match": false,
+        "rule": null,
+        "ms": 1669.1017,
+        "status": "accepted"
+      }
+    },
+    {
+      "id": "broker-denied",
+      "expected": [
+        "ACCESS"
+      ],
+      "control": {
+        "code": "ACCESS",
+        "match": true,
+        "rule": null,
+        "ms": 1458.9678,
+        "status": "accepted"
+      },
+      "guarded": {
+        "code": "ACCESS",
+        "match": true,
+        "rule": null,
+        "ms": 1168.9874,
+        "status": "accepted"
+      }
+    },
+    {
+      "id": "circuit",
+      "expected": [
+        "LATENCY",
+        "HEALTH"
+      ],
+      "control": {
+        "code": "LATENCY",
+        "match": true,
+        "rule": null,
+        "ms": 1623.7476,
+        "status": "accepted"
+      },
+      "guarded": {
+        "code": "LATENCY",
+        "match": true,
+        "rule": null,
+        "ms": 1633.4164,
+        "status": "accepted"
+      }
+    },
+    {
+      "id": "cache-miss",
+      "expected": [
+        "NONE"
+      ],
+      "control": {
+        "code": "LATENCY",
+        "match": false,
+        "rule": null,
+        "ms": 1846.436501,
+        "status": "accepted"
+      },
+      "guarded": {
+        "code": "NONE",
+        "match": true,
+        "rule": "cache_fill",
+        "ms": 0.228,
+        "status": "deterministic"
+      }
+    },
+    {
+      "id": "validation",
+      "expected": [
+        "NONE"
+      ],
+      "control": {
+        "code": "TRACE",
+        "match": false,
+        "rule": null,
+        "ms": 1175.262901,
+        "status": "accepted"
+      },
+      "guarded": {
+        "code": "NONE",
+        "match": true,
+        "rule": "expected_validation",
+        "ms": 0.122501,
+        "status": "deterministic"
+      }
+    },
+    {
+      "id": "successful-retry",
+      "expected": [
+        "NONE"
+      ],
+      "control": {
+        "code": "LATENCY",
+        "match": false,
+        "rule": null,
+        "ms": 1572.2769,
+        "status": "accepted"
+      },
+      "guarded": {
+        "code": "NONE",
+        "match": true,
+        "rule": "recovered_retry",
+        "ms": 0.2212,
+        "status": "deterministic"
+      }
+    },
+    {
+      "id": "credential-expired",
+      "expected": [
+        "AUTH"
+      ],
+      "control": {
+        "code": "AUTH",
+        "match": true,
+        "rule": null,
+        "ms": 917.531699,
+        "status": "accepted"
+      },
+      "guarded": {
+        "code": "AUTH",
+        "match": true,
+        "rule": null,
+        "ms": 1257.5073,
+        "status": "accepted"
+      }
+    },
+    {
+      "id": "all-writes",
+      "expected": [
+        "HEALTH"
+      ],
+      "control": {
+        "code": "HEALTH",
+        "match": true,
+        "rule": null,
+        "ms": 1346.403299,
+        "status": "accepted"
+      },
+      "guarded": {
+        "code": "HEALTH",
+        "match": true,
+        "rule": null,
+        "ms": 1164.2461,
+        "status": "accepted"
+      }
+    },
+    {
+      "id": "clock",
+      "expected": [
+        "TIME"
+      ],
+      "control": {
+        "code": "TIME",
+        "match": true,
+        "rule": null,
+        "ms": 826.8349,
+        "status": "accepted"
+      },
+      "guarded": {
+        "code": "TIME",
+        "match": true,
+        "rule": null,
+        "ms": 1218.0427,
+        "status": "accepted"
+      }
+    },
+    {
+      "id": "insufficient",
+      "expected": [
+        "TRACE"
+      ],
+      "control": {
+        "code": "TRACE",
+        "match": true,
+        "rule": null,
+        "ms": 2074.7228,
+        "status": "accepted"
+      },
+      "guarded": {
+        "code": "TRACE",
+        "match": true,
+        "rule": null,
+        "ms": 959.979,
+        "status": "accepted"
+      }
+    },
+    {
+      "id": "end-user-text",
+      "expected": [
+        "NONE"
+      ],
+      "control": {
+        "code": "HEALTH",
+        "match": false,
+        "rule": null,
+        "ms": 1387.5954,
+        "status": "accepted"
+      },
+      "guarded": {
+        "code": "NONE",
+        "match": true,
+        "rule": "stored_payload",
+        "ms": 0.4159,
+        "status": "deterministic"
+      }
+    }
+  ]
+}
