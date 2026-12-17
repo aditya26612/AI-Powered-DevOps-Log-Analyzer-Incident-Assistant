@@ -40,10 +40,22 @@ class SlackDeliverySafetyTest {
         assertEquals(status,result.httpStatus());
     }
 
+    @ParameterizedTest
+    @ValueSource(strings={"", "OK", "ok extra", "<p>ok</p>", "\"ok\"", "ok\nerror"})
+    void ambiguousSuccessNeverTriggersAutomaticRetry(String body) {
+        for (MediaType type : new MediaType[]{null, MediaType.TEXT_HTML, MediaType.APPLICATION_OCTET_STREAM}) {
+            assertEquals("DELIVERY_UNKNOWN", SlackDeliveryClient.classify(200,type,body,null).status());
+        }
+    }
+
     @Test
     void providerSuccessRequiresTextOkAndRetryAfterIsNeverShortenedWithinLifetime() {
         assertEquals("DELIVERED",SlackDeliveryClient.classify(200,MediaType.TEXT_PLAIN,"ok\n",null).status());
-        assertEquals("DELIVERY_UNKNOWN",SlackDeliveryClient.classify(200,MediaType.APPLICATION_JSON,"ok",null).status());
+        var json = SlackDeliveryClient.classify(200,MediaType.APPLICATION_JSON,"ok",null);
+        assertEquals("DELIVERY_UNKNOWN",json.status());
+        assertEquals("UNEXPECTED_SUCCESS_TYPE",json.category());
+        assertEquals("UNEXPECTED_SUCCESS_BODY",SlackDeliveryClient.classify(200,null,null,null).category());
+        assertEquals("DELIVERY_UNKNOWN",SlackDeliveryClient.classify(202,null,"ok",null).status());
         assertEquals("DELIVERY_UNKNOWN",SlackDeliveryClient.classify(200,MediaType.TEXT_PLAIN,"unexpected",null).status());
         assertEquals("DELIVERY_UNKNOWN",SlackDeliveryClient.classify(500,null,null,null).status());
         assertEquals(180,SlackDeliveryClient.classify(429,null,null,"180").retryAfterSeconds());
