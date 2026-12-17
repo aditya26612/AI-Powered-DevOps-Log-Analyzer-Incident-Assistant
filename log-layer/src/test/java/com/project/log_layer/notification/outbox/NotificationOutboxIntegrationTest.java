@@ -85,9 +85,23 @@ class NotificationOutboxIntegrationTest {
                 };
                 if (status==429) exchange.getResponseHeaders().set("Retry-After","3");
                 if (status==307) exchange.getResponseHeaders().set("Location","/forbidden");
-                exchange.getResponseHeaders().set("Content-Type","text/plain; charset=utf-8");
-                byte[] body=("malformed".equals(mode) ? "accepted" : "oversized".equals(mode) ? "x".repeat(2048)
-                        : status==200 ? "ok" : "fixture")
+                if (!"missing-type".equals(mode)) {
+                    exchange.getResponseHeaders().set("Content-Type", switch (mode) {
+                        case "html-ok", "html-page" -> "text/html; charset=utf-8";
+                        case "binary-ok" -> "application/octet-stream";
+                        case "wrong-charset" -> "text/plain; charset=utf-16";
+                        case "json" -> "application/json";
+                        default -> "text/plain; charset=utf-8";
+                    });
+                }
+                byte[] body=(switch (mode) {
+                    case "html-page" -> "<html>ok</html>";
+                    case "json" -> "{\"ok\":true}";
+                    case "empty" -> "";
+                    case "malformed" -> "accepted";
+                    case "oversized" -> "x".repeat(2048);
+                    default -> status==200 ? "ok" : "fixture";
+                })
                         .getBytes(StandardCharsets.UTF_8);
                 exchange.sendResponseHeaders(status,body.length);
                 exchange.getResponseBody().write(body);
@@ -142,8 +156,10 @@ class NotificationOutboxIntegrationTest {
         assertEquals(1,count(app.org()));
     }
 
-    @Test
-    void realHttpDeliveryUsesScopedHistoryAndRedactsPayload() throws Exception {
+    @ParameterizedTest
+    @ValueSource(strings={"ok","missing-type","html-ok","binary-ok","wrong-charset"})
+    void realHttpDeliveryUsesScopedHistoryAndRedactsPayload(String mode) throws Exception {
+        MODE.set(mode);
         var app=application(8802,true);
         var claim=complete(app);
         worker.deliver(requireClaim(app));
@@ -239,7 +255,7 @@ class NotificationOutboxIntegrationTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings={"invalid","forbidden","archived","malformed","oversized"})
+    @ValueSource(strings={"invalid","forbidden","archived","malformed","oversized","html-page","empty","json"})
     void providerOutcomesRemainDistinctForPermanentAndUnconfirmedResponses(String response) throws Exception {
         var app=application(8863,true);
         var diagnosis=complete(app);
@@ -247,7 +263,7 @@ class NotificationOutboxIntegrationTest {
         worker.deliver(requireClaim(app));
         var result=delivery(app,diagnosis);
         String status=switch(response) {
-            case "malformed","oversized" -> "DELIVERY_UNKNOWN";
+            case "malformed","oversized","html-page","empty","json" -> "DELIVERY_UNKNOWN";
             default -> "FAILED_TERMINAL";
         };
         assertEquals(status,result.status());
