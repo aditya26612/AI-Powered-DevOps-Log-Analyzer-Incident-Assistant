@@ -21,6 +21,7 @@ import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.URI;
 import java.net.UnknownHostException;
+import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.ZonedDateTime;
@@ -79,8 +80,9 @@ class SlackDeliveryClient {
                             return Mono.just(classify(status,null,null,wait));
                         }
                         var media = reply.headers().contentType().orElse(null);
-                        return reply.bodyToMono(String.class).defaultIfEmpty("")
-                                .map(body -> classify(status,media,body,wait));
+                        // Read the bounded wire token without letting a mislabeled charset reinterpret it.
+                        return reply.bodyToMono(byte[].class).defaultIfEmpty(new byte[0])
+                                .map(bytes -> classify(status,media,new String(bytes, StandardCharsets.US_ASCII),wait));
                     }).block(settings.httpTimeout());
             return response == null ? result("DELIVERY_UNKNOWN","RESPONSE_MISSING",null,0) : response;
         } catch (RuntimeException ex) {
@@ -135,9 +137,15 @@ class SlackDeliveryClient {
             return result("DELIVERY_UNKNOWN","INVALID_PROVIDER_STATUS",null,0);
         }
         if (status == 200) {
-            return type != null && MediaType.TEXT_PLAIN.includes(type) && body != null && body.strip().equals("ok")
-                    ? result("DELIVERED",null,200,0)
-                    : result("DELIVERY_UNKNOWN","UNEXPECTED_SUCCESS_BODY",200,0);
+            if (body == null || !"ok".equals(body.strip())) {
+                return result("DELIVERY_UNKNOWN","UNEXPECTED_SUCCESS_BODY",200,0);
+            }
+            // An untyped or generically labeled acknowledgement must still be the entire token.
+            if (type == null || MediaType.TEXT_PLAIN.includes(type) || MediaType.TEXT_HTML.includes(type)
+                    || MediaType.APPLICATION_OCTET_STREAM.includes(type)) {
+                return result("DELIVERED",null,200,0);
+            }
+            return result("DELIVERY_UNKNOWN","UNEXPECTED_SUCCESS_TYPE",200,0);
         }
         if (status == 429) {
             return result("RETRY_WAIT","RATE_LIMITED",status,retryAfterSeconds(retryAfter));
