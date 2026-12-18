@@ -18,6 +18,20 @@ The baseline has 64 positive and 149 normal examples. It excludes two ambiguous 
 V2 detected one input failure and missed 15 incidents. Its 100% held-out precision comes from one predicted positive. The report uses false positives divided by the number of normal cases, multiplied by 1,000. It also includes ranking metrics and per-category error counts. [ML runner](../evals/ml_eval.py) · [Held-out cases](../evals/ml-held-out-v1.json) · [Per-case ML evidence](../evals/results/ml-v1.json)
 
 
+### V2 threshold trade-offs
+
+Serving flags an anomaly when `decision_function(X) < cutoff`. Equality is normal. The historical experiment used `s = -decision_function(X)` and `s > T`, so its `T = +0.02` means **raw cutoff -0.02**. The [evaluation runner](../evals/ml_eval.py) also negates scores for ranking. Use the saved `decision_score` directly for classification.
+
+The rows below apply the [threshold sweep](../ml-pipeline/tools/validate_threshold_tradeoffs.py) rule to the same 213 labeled baseline scores. Only the first row describes the packaged V2 release. The denominators are 149 normal logs and 213 total labeled logs.
+
+| Raw cutoff | TP / FP / TN / FN | Precision | Recall | F1 | FP per 1,000 normal | FP per 1,000 total |
+|---:|---|---:|---:|---:|---:|---:|
+| `-0.02` | 29 / 8 / 141 / 35 | 78.38% | 45.31% | 0.5743 | 53.69 | 37.56 |
+| `0.00` | 37 / 23 / 126 / 27 | 61.67% | 57.81% | 0.5968 | 154.36 | 107.98 |
+| `0.02` | 44 / 24 / 125 / 20 | 64.71% | 68.75% | 0.6667 | 161.07 | 112.68 |
+
+At the serving cutoff, 8 false positives exceed a budget of 50 per 1,000 normal logs. Using all labeled logs as the denominator would incorrectly suggest the budget was met. These are model flags on a synthetic development set. Production paging volume is unknown. The 32 held-out cases were excluded from this comparison.
+
 ### FastAPI scoring latency
 
 On December 16, one isolated Uvicorn worker served **100 of 100 HTTP 200** sequential requests to `POST /api/v1/predict` after 16 warmup requests. The runner cycled through the held-out cases and timed from sending the request through reading its response. V2 measured **16.45 ms p50** and **36.32 ms p95** on loopback. This timing covers ML scoring only. [HTTP runner](../evals/ml_http.py) · [Timed requests](../evals/results/ml-http-v1.json)

@@ -96,9 +96,8 @@ The 2 ambiguous records identified in Dataset B are:
 
 ## 5. Prevalence and Operational Limitations
 
-A critical data science principle must be maintained: **Dataset B is an artificially balanced development benchmark (30.0% anomaly prevalence), not a representative production distribution.**
+Dataset B contains 64 positives and 149 normal logs after excluding two uncertain labels. Its 30.0% positive share reflects the synthetic benchmark design.
 
-- In real enterprise microservices, anomaly prevalence is typically **0.01% to 0.1%** (1 in 1,000 to 1 in 10,000 logs).
-- On Dataset B, V2 produces 24 false positives out of 149 normal logs, giving a **False Positive Rate (FPR) of 16.11%** (161 false alerts per 1,000 normal logs).
-- **Operational Reality**: If deployed naively into a system processing 100,000 logs per hour, a 16.1% FPR would generate **16,100 false alarms per hour**, overwhelming SRE on-call engineers.
-- Therefore, threshold calibration and shadow-mode staging are strictly required before any candidate model can be considered for production promotion.
+At the packaged V2 raw cutoff of `-0.02`, 8 of 149 normal logs were flagged (5.37%). That gives 53.69 false positives per 1,000 normal logs or 37.56 per 1,000 labeled logs. The historical 24 of 149 (16.11%) came from raw `+0.02`, equivalent to `-0.02` on the negated score.
+
+Estimating production alert volume requires representative traffic and incident routing data. See [V2 threshold trade-offs](../../docs/evals.md#v2-threshold-trade-offs).
