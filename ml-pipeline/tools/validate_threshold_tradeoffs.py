@@ -15,6 +15,7 @@ if str(_root) not in sys.path:
 
 from app.bootstrap.prediction import PredictionBootstrap
 from app.domain.log_entry import LogEntry
+from app.services.binary_metrics import binary_metrics
 
 
 def run_threshold_validation():
@@ -38,7 +39,7 @@ def run_threshold_validation():
                 records.append(json.loads(line))
 
     # Exclude ambiguous labels (is_anomaly is None)
-    eval_records = [r for r in records if r.get("is_anomaly") is not None]
+    eval_records = [r for r in records if type(r.get("is_anomaly")) is bool]
     n_pos = sum(1 for r in eval_records if r["is_anomaly"] is True)
     n_neg = sum(1 for r in eval_records if r["is_anomaly"] is False)
 
@@ -58,42 +59,17 @@ def run_threshold_validation():
     thresholds = [-0.06, -0.05, -0.04, -0.03, -0.02, -0.01, 0.00, 0.01, 0.02, 0.03, 0.04, 0.05]
     metrics = []
 
+    labels = [row["is_anomaly"] for row in eval_records]
     for t in thresholds:
-        tp = fp = tn = fn = 0
-        for r, sc in zip(eval_records, scores):
-            actual = r["is_anomaly"] is True
-            # In IsolationForest, lower decision score = more anomalous.
-            # Anomaly predicted if score < threshold
-            pred = float(sc) < t
-
-            if pred and actual:
-                tp += 1
-            elif pred and not actual:
-                fp += 1
-            elif not pred and not actual:
-                tn += 1
-            else:
-                fn += 1
-
-        prec = tp / (tp + fp) if (tp + fp) > 0 else 1.0
-        rec = tp / (tp + fn) if (tp + fn) > 0 else 0.0
-        f1 = (2 * prec * rec / (prec + rec)) if (prec + rec) > 0 else 0.0
-        fpr = fp / (fp + tn) if (fp + tn) > 0 else 0.0
-        fp_1k_norm = fpr * 1000.0
-        fp_1k_tot = (fp / len(eval_records)) * 1000.0
-
+        # Lower Isolation Forest scores are more anomalous.
+        row = binary_metrics(labels, scores < t)
+        # Preserve the original JSON keys for historical report readers.
         metrics.append({
             "threshold": t,
-            "tp": tp,
-            "fp": fp,
-            "tn": tn,
-            "fn": fn,
-            "precision": round(prec, 4),
-            "recall": round(rec, 4),
-            "f1": round(f1, 4),
-            "fpr": round(fpr, 4),
-            "fp_per_1000_normal": round(fp_1k_norm, 1),
-            "fp_per_1000_total": round(fp_1k_tot, 1),
+            **{key: value for key, value in row.items() if key not in ("average_precision", "roc_auc")},
+            "fpr": row["false_positive_rate"],
+            "fp_per_1000_normal": row["false_alerts_per_1000_normal"],
+            "fp_per_1000_total": row["false_alerts_per_1000_total"],
         })
 
     output = {

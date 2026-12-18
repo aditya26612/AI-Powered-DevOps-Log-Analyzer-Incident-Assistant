@@ -11,7 +11,6 @@ from unittest.mock import patch
 
 import numpy as np
 from sklearn import __version__ as sklearn_version
-from sklearn.metrics import average_precision_score, confusion_matrix, roc_auc_score
 
 ROOT = Path(__file__).resolve().parents[1]
 ML = ROOT / "ml-pipeline"
@@ -20,6 +19,7 @@ sys.path.insert(0, str(ML))
 from app.bootstrap.prediction import PredictionBootstrap
 from app.core.config import Settings
 from app.domain.log_entry import LogEntry
+from app.services.binary_metrics import binary_metrics
 
 MODELS = {
     "v1": (ML / "artifacts/model.pkl", 0.0),
@@ -39,16 +39,7 @@ def metrics(rows):
     labels = [row["expected"] for row in rows]
     predictions = [row["predicted"] for row in rows]
     scores = [-row["decision_score"] for row in rows]
-    tn, fp, fn, tp = map(int, confusion_matrix(labels, predictions, labels=[False, True]).ravel())
-    return {
-        "tp": tp, "fp": fp, "tn": tn, "fn": fn,
-        "precision": tp / (tp + fp) if tp + fp else 0.0,
-        "recall": tp / (tp + fn) if tp + fn else 0.0,
-        "f1": 2 * tp / (2 * tp + fp + fn) if (tp + fp + fn) else 0.0,
-        "false_alerts_per_1000_normal": 1000 * fp / (tn + fp) if tn + fp else None,
-        "average_precision": average_precision_score(labels, scores),
-        "roc_auc": roc_auc_score(labels, scores),
-    }
+    return binary_metrics(labels, predictions, scores)
 
 
 def load_datasets():
