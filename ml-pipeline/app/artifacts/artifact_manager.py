@@ -11,7 +11,6 @@ import json
 from pathlib import Path
 
 import joblib
-from datetime import datetime
 
 from app.artifacts.artifact_validator import ArtifactValidator
 from app.artifacts.paths import (
@@ -19,7 +18,7 @@ from app.artifacts.paths import (
 )
 
 from app.domain.model_metadata import ModelMetadata
-from dataclasses import asdict, fields
+from dataclasses import asdict
 
 class ArtifactManager:
 
@@ -138,27 +137,9 @@ class ArtifactManager:
                 indent=4,
             )
 
-    def load_metadata(self):
-
-        ArtifactValidator.validate(
-            self._metadata_file
-        )
-
-        with open(
-            self._metadata_file,
-            encoding="utf-8",
-        ) as fp:
-
-            payload = json.load(fp)
-
-            if isinstance(payload.get("trained_at"), str):
-                payload["trained_at"] = datetime.fromisoformat(
-                    payload["trained_at"]
-                )
-
-            valid_fields = {f.name for f in fields(ModelMetadata)}
-            filtered = {k: v for k, v in payload.items() if k in valid_fields}
-            return ModelMetadata(**filtered)
+    def load_metadata(self) -> ModelMetadata:
+        ArtifactValidator.validate(self._metadata_file)
+        return ArtifactValidator.parse_metadata(self._metadata_file.read_bytes())
 
     # ==========================================================
     # Validation
