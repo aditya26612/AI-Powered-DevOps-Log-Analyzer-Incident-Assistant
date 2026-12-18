@@ -25,7 +25,7 @@ from __future__ import annotations
 import logging
 import uuid
 from concurrent.futures import ThreadPoolExecutor
-from threading import BoundedSemaphore
+from threading import BoundedSemaphore, Lock
 from datetime import datetime, timezone
 from typing import Any
 import numpy as np
@@ -41,6 +41,15 @@ from app.domain.model_metadata import ModelMetadata
 
 
 logger = logging.getLogger(__name__)
+
+
+def _validated_scores(values, size):
+    scores = np.asarray(values)
+    if (scores.shape != (size,) or scores.dtype.kind not in "iuf"
+            or not np.isfinite(scores).all()
+            or (scores < -1).any() or (scores > 1).any()):
+        raise ValueError("Invalid model decision scores")
+    return scores
 
 
 class PredictionService:
@@ -118,6 +127,22 @@ class PredictionService:
         self._shadow_threshold = shadow_threshold
         self._shadow_metadata = shadow_metadata
         self._shadow_recorder = shadow_recorder
+        self._stats_lock = Lock()
+        self._stats = dict(completed=0, dropped_busy=0, dropped_oversize=0,
+                           dropped_submission=0, invalid_scores=0, inference_errors=0,
+                           audit_errors=0)
+
+    def _count(self, key, rows):
+        with self._stats_lock:
+            self._stats[key] += rows
+
+    def shadow_stats(self):
+        """Process-local row counts. Audit errors are a subset of completed comparisons."""
+        with self._stats_lock:
+            stats = self._stats.copy()
+        stats["enabled"] = self._shadow_model is not None and self._shadow_feature_builder is not None
+        stats["dropped"] = sum(stats[key] for key in ("dropped_busy", "dropped_oversize", "dropped_submission"))
+        return stats
 
     def predict(
             self,
@@ -169,13 +194,7 @@ class PredictionService:
         # Model Prediction
         # ---------------------------------------------------------
 
-        decision_scores = np.asarray(self._model.decision_function(
-            transformed
-        ))
-        if (decision_scores.shape != (len(logs),)
-                or not np.isfinite(decision_scores).all()
-                or (np.abs(decision_scores) > 1.0).any()):
-            raise ValueError("Invalid model decision scores")
+        decision_scores = _validated_scores(self._model.decision_function(transformed), len(logs))
 
         predictions = [
             -1 if float(sc) < self._threshold else 1
@@ -187,19 +206,29 @@ class PredictionService:
         # ---------------------------------------------------------
         if self._executor is not None:
             # At most one audit batch in flight per process. Drop comparisons under load.
-            if len(logs) <= 256 and self._slot.acquire(blocking=False):
+            if len(logs) > 256:
+                self._count("dropped_oversize", len(logs))
+            elif not self._slot.acquire(blocking=False):
+                self._count("dropped_busy", len(logs))
+            else:
                 try:
                     future = self._executor.submit(self._compare, logs, predictions, decision_scores)
-                    future.add_done_callback(lambda _: self._slot.release())
+                    future.add_done_callback(self._release_shadow_slot)
                 except RuntimeError:
                     self._slot.release()
+                    self._count("dropped_submission", len(logs))
             return [PredictionResult(prediction=p, is_anomaly=p == -1, decision_score=float(s))
                     for p, s in zip(predictions, decision_scores)]
         return self._compare(logs, predictions, decision_scores)
 
+    def _release_shadow_slot(self, future):
+        self._slot.release()
+        if future.exception() is not None:
+            logger.warning("Unexpected shadow comparison failure")
+
     def close(self):
         if self._executor is not None:
-            self._executor.shutdown(wait=True, cancel_futures=True)
+            self._executor.shutdown(wait=True)
 
     def _compare(self, logs, predictions, decision_scores):
         shadow_preds = [None] * len(logs)
@@ -207,13 +236,19 @@ class PredictionService:
         if self._shadow_model is not None and self._shadow_feature_builder is not None:
             try:
                 sh_mat = self._shadow_feature_builder.build(logs)
-                sh_sc = self._shadow_model.decision_function(sh_mat)
-                for i_s, sc in enumerate(sh_sc):
-                    sc_fl = float(sc)
-                    shadow_scores[i_s] = sc_fl
-                    shadow_preds[i_s] = -1 if sc_fl < self._shadow_threshold else 1
+                raw = self._shadow_model.decision_function(sh_mat)
             except Exception:
-                pass
+                self._count("inference_errors", len(logs))
+            else:
+                try:
+                    # Reject the entire batch before exposing any partial comparisons.
+                    scores = _validated_scores(raw, len(logs))
+                except (ValueError, TypeError, OverflowError):
+                    self._count("invalid_scores", len(logs))
+                else:
+                    shadow_scores = scores.tolist()
+                    shadow_preds = [-1 if score < self._shadow_threshold else 1 for score in shadow_scores]
+                    self._count("completed", len(logs))
 
         # ---------------------------------------------------------
         # Build Results
@@ -250,7 +285,7 @@ class PredictionService:
                         ev_ts = logs[idx].timestamp.isoformat() if logs[idx].timestamp else datetime.now(timezone.utc).isoformat()
                         p_ver = self._metadata.model_version if self._metadata else "1.0.0"
                         s_ver = self._shadow_metadata.model_version if self._shadow_metadata else "2.0.0-candidate"
-                        self._shadow_recorder.record(
+                        saved = self._shadow_recorder.record(
                             event_id=ev_id,
                             timestamp=ev_ts,
                             service_name="redacted" if self._executor else (logs[idx].service_name or "unknown"),
@@ -264,8 +299,10 @@ class PredictionService:
                             is_disagreement=(sh_pred != prediction),
                             review_status="pending_review",
                         )
-                    except Exception as s_rec_err:
-                        logger.debug("Failed to record shadow audit: %s", s_rec_err)
+                    except Exception:
+                        saved = False
+                    if saved is False:
+                        self._count("audit_errors", 1)
 
             results.append(
                 PredictionResult(

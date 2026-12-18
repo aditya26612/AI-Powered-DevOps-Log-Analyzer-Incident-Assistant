@@ -1,17 +1,4 @@
-"""
-===============================================================================
-DevInsight AI - Thread-Safe Shadow Mode Audit Recorder
-===============================================================================
-Records candidate model shadow inferences alongside primary authoritative
-predictions without side-effects on production inference.
-
-Guarantees:
-- Never persists raw log messages, passwords, tokens, or PII.
-- Thread-safe file append using process-local threading.Lock.
-- Bounded execution with complete exception trapping.
-- Structured schema supporting automated disagreement analysis and SRE review.
-===============================================================================
-"""
+"""Size-bounded JSONL shadow audit for one writer per output path."""
 
 from __future__ import annotations
 
@@ -26,11 +13,14 @@ logger = logging.getLogger(__name__)
 
 
 class ShadowAuditRecorder:
-    """
-    Thread-safe append-only audit recorder for shadow mode predictions and disagreements.
-    """
+    """Rotate within a recorder lock. Use a separate file per worker."""
 
-    def __init__(self, output_path: str | Path | None = None) -> None:
+    def __init__(self, output_path: str | Path | None = None, *,
+                 max_bytes: int = 5 * 1024 * 1024, backups: int = 3) -> None:
+        if max_bytes <= 0 or backups < 1:
+            raise ValueError("Audit size and backup count must be positive")
+        self._max_bytes = max_bytes
+        self._backups = backups
         self._output_path = Path(output_path) if output_path else Path("artifacts/shadow_audit.jsonl")
         self._lock = threading.Lock()
         if self._output_path.parent:
@@ -39,6 +29,24 @@ class ShadowAuditRecorder:
     @property
     def output_path(self) -> Path:
         return self._output_path
+
+    def _file(self, index: int) -> Path:
+        if index == 0:
+            return self._output_path
+        return self._output_path.with_name(f"{self._output_path.name}.{index}")
+
+    def _append(self, line: bytes) -> None:
+        if len(line) > self._max_bytes:
+            raise ValueError("Audit row exceeds file budget")
+        with self._lock:
+            path = self._output_path
+            if path.exists() and path.stat().st_size + len(line) > self._max_bytes:
+                for index in reversed(range(self._backups)):
+                    source = self._file(index)
+                    if source.exists():
+                        source.replace(self._file(index + 1))
+            with path.open("ab") as stream:
+                stream.write(line)
 
     def record(
         self,
@@ -54,10 +62,8 @@ class ShadowAuditRecorder:
         shadow_threshold: float,
         is_disagreement: bool,
         review_status: str = "pending_review",
-    ) -> None:
-        """
-        Record a shadow mode evaluation. Thread-safe and non-raising.
-        """
+    ) -> bool:
+        """Return False on a failed append so the caller can count lost audit rows."""
         record: dict[str, Any] = {
             "event_id": str(event_id),
             "timestamp": str(timestamp),
@@ -75,24 +81,22 @@ class ShadowAuditRecorder:
         }
 
         try:
-            line = json.dumps(record) + "\n"
-            with self._lock:
-                with open(self._output_path, "a", encoding="utf-8") as f:
-                    f.write(line)
-        except Exception as exc:
-            logger.warning("ShadowAuditRecorder: Failed to append shadow record: %s", exc)
+            line = json.dumps(record, allow_nan=False).encode("utf-8") + b"\n"
+            self._append(line)
+            return True
+        except (OSError, ValueError, TypeError):
+            logger.warning("Shadow audit write failed")
+            return False
 
     def read_all(self) -> list[dict[str, Any]]:
-        """Read all recorded shadow evaluations."""
-        if not self._output_path.exists():
-            return []
+        """Read only retained rows, oldest first, including rotated files."""
         records = []
         with self._lock:
-            with open(self._output_path, "r", encoding="utf-8") as f:
-                for line in f:
-                    line = line.strip()
-                    if line:
-                        records.append(json.loads(line))
+            for index in reversed(range(self._backups + 1)):
+                path = self._file(index)
+                if path.exists():
+                    with path.open(encoding="utf-8") as stream:
+                        records.extend(json.loads(line) for line in stream if line.strip())
         return records
 
     def read_disagreements(self) -> list[dict[str, Any]]:

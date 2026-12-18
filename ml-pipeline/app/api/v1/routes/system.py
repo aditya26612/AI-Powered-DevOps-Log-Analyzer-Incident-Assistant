@@ -6,6 +6,7 @@ DevInsight AI - System Routes
 
 from fastapi import APIRouter, Depends, Request, Response, status
 
+from app.api.v1.dependencies import get_prediction_service, verify_internal_api_key
 from app.bootstrap.system import SystemBootstrap
 from app.services.system_service import SystemService
 
@@ -18,6 +19,12 @@ router = APIRouter(
     prefix="/api/v1/system",
     tags=["System"],
 )
+
+
+@router.get("/shadow", dependencies=[Depends(verify_internal_api_key)])
+def shadow_metrics(service=Depends(get_prediction_service)):
+    """Comparison counts in log rows since this worker started."""
+    return service.shadow_stats()
 
 
 def get_system_service() -> SystemService:
