@@ -24,6 +24,8 @@ Version: 1.0.0
 
 from __future__ import annotations
 
+import warnings
+
 import numpy as np
 
 from app.artifacts.artifact_manager import ArtifactManager
@@ -97,9 +99,8 @@ class TrainingPipeline:
 
         X = self._feature_builder.build(logs)
 
-        # Extract targets if available
-        has_labels = any(log.is_anomaly is not None for log in logs)
-        y_all = np.array([1 if log.is_anomaly else 0 for log in logs]) if has_labels else None
+        # Keep unknown targets distinct from normal logs through every split.
+        y_all = np.array([log.is_anomaly for log in logs], dtype=float)  # None -> NaN
 
         # ==============================================================
         # Data Splitting & Preprocessing
@@ -113,23 +114,24 @@ class TrainingPipeline:
                 templates = [TemplateExtractor.extract_template(l.message) for l in logs]
                 gss = GroupShuffleSplit(n_splits=1, test_size=self._config.test_size, random_state=self._config.random_state)
                 train_idx, test_idx = next(gss.split(X, y_all, groups=templates))
-                X_train, X_test = X[train_idx], X[test_idx]
-                y_train = y_all[train_idx] if y_all is not None else None
-                y_test = y_all[test_idx] if y_all is not None else None
-            elif self._config.split_strategy == "stratified" and y_all is not None:
-                X_train, X_test, y_train, y_test = train_test_split(
-                    X, y_all, test_size=self._config.test_size, random_state=self._config.random_state, stratify=y_all
-                )
             else:
-                if y_all is not None:
-                    X_train, X_test, y_train, y_test = train_test_split(
-                        X, y_all, test_size=self._config.test_size, random_state=self._config.random_state
-                    )
-                else:
-                    X_train, X_test = train_test_split(
-                        X, test_size=self._config.test_size, random_state=self._config.random_state
-                    )
-                    y_train, y_test = None, None
+                strata = None
+                if self._config.split_strategy == "stratified" and np.isfinite(y_all).any():
+                    # Unknown is a separate sampling group, never a negative label.
+                    strata = np.where(np.isnan(y_all), 2, y_all)
+                    if np.isnan(y_all).any():
+                        _, counts = np.unique(strata, return_counts=True)
+                        n_test = int(np.ceil(len(logs) * self._config.test_size))
+                        if counts.min() < 2 or min(n_test, len(logs) - n_test) < len(counts):
+                            warnings.warn("Too few rows to stratify uncertain labels; using a random split",
+                                          UserWarning, stacklevel=2)
+                            strata = None
+                train_idx, test_idx = train_test_split(
+                    np.arange(len(logs)), test_size=self._config.test_size,
+                    random_state=self._config.random_state, stratify=strata,
+                )
+            X_train, X_test = X[train_idx], X[test_idx]
+            y_test = y_all[test_idx]
 
             # Fit preprocessor ONLY on training set
             if self._config.enable_scaling and self._preprocessor.scaler is not None:

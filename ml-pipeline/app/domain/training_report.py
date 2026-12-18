@@ -45,12 +45,24 @@ class TrainingReport:
 
     roc_auc: float | None = None
 
-    pr_auc: float | None = None
+    average_precision: float | None = None
 
     false_positive_rate: float | None = None
 
-    false_alerts_per_1000: float | None = None
+    false_alerts_per_1000_total: float | None = None
 
     test_sample_count: int | None = None
 
     confusion_matrix: dict[str, int] | None = None
+
+    false_alerts_per_1000_normal: float | None = None
+
+    @property
+    def false_alerts_per_1000(self):
+        """Compatibility alias for the historical total-labeled denominator."""
+        return self.false_alerts_per_1000_total
+
+    @property
+    def pr_auc(self):
+        """The historical field measured average precision."""
+        return self.average_precision

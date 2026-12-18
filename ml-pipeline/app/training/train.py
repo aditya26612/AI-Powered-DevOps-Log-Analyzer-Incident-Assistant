@@ -77,12 +77,18 @@ def train(
     print(f"Anomalies Flagged      : {report.anomaly_count} ({report.anomaly_ratio * 100:.2f}%)")
     print(f"Training Time          : {report.training_time_seconds:.4f}s")
     if report.test_sample_count is not None:
-        print(f"Test Partition Samples : {report.test_sample_count}")
+        print(f"Labeled Eval Samples   : {report.test_sample_count}")
         print(f"Test Precision         : {report.precision:.4f}" if report.precision is not None else "")
         print(f"Test Recall            : {report.recall:.4f}" if report.recall is not None else "")
         print(f"Test F1 Score          : {report.f1_score:.4f}" if report.f1_score is not None else "")
-        print(f"Test PR-AUC            : {report.pr_auc:.4f}" if report.pr_auc is not None else "")
-        print(f"False Alerts / 1k Logs : {report.false_alerts_per_1000}" if report.false_alerts_per_1000 is not None else "")
+        if report.average_precision is not None:
+            print(f"Average precision      : {report.average_precision:.4f}")
+        for group, rate in (
+            ("normal logs", report.false_alerts_per_1000_normal),
+            ("total labeled logs", report.false_alerts_per_1000_total),
+        ):
+            display = f"{rate:.2f}" if rate is not None else "N/A"
+            print(f"False alerts per 1,000 {group}: {display}")
         print(f"Confusion Matrix       : {report.confusion_matrix}")
     print(f"Artifacts Persisted    : {report.artifacts_saved}")
     print("=" * 80)
