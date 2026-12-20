@@ -29,13 +29,6 @@ class LlmAnalysisOllamaIntegrationTest {
         LlmAnalysisResponse response =
                 llmAnalysisService.analyze(request);
 
-        System.out.println("===== REAL LLM RESPONSE =====");
-        System.out.println("Response : " + response);
-        System.out.println("Summary  : [" + response.getSummary() + "]");
-        System.out.println("RootCause: [" + response.getRootCause() + "]");
-        System.out.println("Severity : [" + response.getSeverity() + "]");
-        System.out.println("=============================");
-
         assertNotNull(response);
 
         assertFalse(
