@@ -12,8 +12,10 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@WebMvcTest(TestController.class)
+@WebMvcTest(controllers = TestController.class, properties = "INTERNAL_API_KEY=" + TestControllerTest.FIXTURE)
 class TestControllerTest {
+    static final String FIXTURE = "local-mvc-fixture-only";
+    private static final String HEADER = "X-Internal-Api-Key";
 
     @Autowired
     private MockMvc mockMvc;
@@ -28,7 +30,7 @@ class TestControllerTest {
                 .thenReturn("READY");
 
         mockMvc.perform(
-                        get("/test")
+                        get("/test").header(HEADER, FIXTURE)
                 )
                 .andExpect(status().isOk())
                 .andExpect(content().string("READY"));

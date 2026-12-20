@@ -1,5 +1,7 @@
 package com.project.llmservice.security;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.project.llmservice.dto.response.ErrorResponse;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -16,8 +18,10 @@ import java.util.Collections;
 @Component
 public class InternalAnalysisFilter extends OncePerRequestFilter {
     private final byte[] internalKey;
+    private final ObjectMapper mapper;
 
-    public InternalAnalysisFilter(@Value("${INTERNAL_API_KEY:}") String configured) {
+    public InternalAnalysisFilter(@Value("${INTERNAL_API_KEY:}") String configured, ObjectMapper mapper) {
+        this.mapper = mapper;
         this.internalKey = configured.getBytes(StandardCharsets.UTF_8);
     }
 
@@ -25,7 +29,7 @@ public class InternalAnalysisFilter extends OncePerRequestFilter {
     protected boolean shouldNotFilter(HttpServletRequest request) {
         String path = request.getRequestURI().substring(request.getContextPath().length());
         return "GET".equals(request.getMethod())
-                && (path.equals("/actuator/health") || path.equals("/api/v1/system/health") || path.equals("/test"));
+                && (path.equals("/actuator/health") || path.equals("/api/v1/system/health"));
     }
 
     @Override
@@ -34,7 +38,10 @@ public class InternalAnalysisFilter extends OncePerRequestFilter {
         var provided = Collections.list(request.getHeaders("X-Internal-Api-Key"));
         if (internalKey.length < 16 || provided.size() != 1
                 || !MessageDigest.isEqual(internalKey, provided.getFirst().getBytes(StandardCharsets.UTF_8))) {
-            response.sendError(HttpServletResponse.SC_UNAUTHORIZED);
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            response.setContentType("application/json");
+            mapper.writeValue(response.getOutputStream(),
+                    ErrorResponse.of("UNAUTHORIZED", "Internal authentication required."));
             return;
         }
         chain.doFilter(request, response);
