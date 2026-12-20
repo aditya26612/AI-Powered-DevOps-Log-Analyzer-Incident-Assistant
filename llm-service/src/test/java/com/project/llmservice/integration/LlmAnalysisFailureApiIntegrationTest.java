@@ -50,7 +50,7 @@ class LlmAnalysisFailureApiIntegrationTest {
                 .andExpect(jsonPath("$.code")
                         .value("LLM_PROVIDER_ERROR"))
                 .andExpect(jsonPath("$.message")
-                        .value("LLM provider unavailable"))
+                        .value("Analysis provider unavailable."))
                 .andExpect(jsonPath("$.timestamp")
                         .isNotEmpty());
     }

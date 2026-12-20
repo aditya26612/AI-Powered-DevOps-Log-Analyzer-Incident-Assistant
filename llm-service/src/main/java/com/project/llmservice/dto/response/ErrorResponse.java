@@ -14,4 +14,12 @@ public class ErrorResponse {
     private final String message;
 
     private final LocalDateTime timestamp;
+
+    public static ErrorResponse of(String code, String message) {
+        return ErrorResponse.builder()
+                .code(code)
+                .message(message)
+                .timestamp(LocalDateTime.now())
+                .build();
+    }
 }

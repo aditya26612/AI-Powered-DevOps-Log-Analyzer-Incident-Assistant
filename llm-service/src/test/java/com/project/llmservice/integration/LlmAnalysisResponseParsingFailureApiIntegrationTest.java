@@ -63,7 +63,7 @@ class LlmAnalysisResponseParsingFailureApiIntegrationTest {
                 .andExpect(jsonPath("$.code")
                         .value("RESPONSE_PARSING_ERROR"))
                 .andExpect(jsonPath("$.message")
-                        .value("Failed to parse LLM response"))
+                        .value("Invalid analysis response."))
                 .andExpect(jsonPath("$.timestamp")
                         .isNotEmpty());
     }

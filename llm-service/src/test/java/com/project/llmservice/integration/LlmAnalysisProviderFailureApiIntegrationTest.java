@@ -56,7 +56,7 @@ class LlmAnalysisProviderFailureApiIntegrationTest {
                 .andExpect(jsonPath("$.code")
                         .value("LLM_PROVIDER_ERROR"))
                 .andExpect(jsonPath("$.message")
-                        .value("Failed to communicate with Ollama provider"))
+                        .value("Analysis provider unavailable."))
                 .andExpect(jsonPath("$.timestamp")
                         .isNotEmpty());
     }

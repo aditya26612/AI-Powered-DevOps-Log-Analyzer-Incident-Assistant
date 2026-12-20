@@ -10,10 +10,10 @@ import com.project.llmservice.exception.RetrievalException;
 import com.project.llmservice.exception.ValidationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-
-import java.time.LocalDateTime;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -24,7 +24,7 @@ public class GlobalExceptionHandler {
 
         return buildResponse(
                 "PROMPT_TEMPLATE_NOT_FOUND",
-                exception.getMessage(),
+                "Analysis template unavailable.",
                 HttpStatus.INTERNAL_SERVER_ERROR
         );
     }
@@ -35,7 +35,7 @@ public class GlobalExceptionHandler {
 
         return buildResponse(
                 "PROMPT_ERROR",
-                exception.getMessage(),
+                "Could not prepare the analysis.",
                 HttpStatus.INTERNAL_SERVER_ERROR
         );
     }
@@ -46,7 +46,7 @@ public class GlobalExceptionHandler {
 
         return buildResponse(
                 "LLM_PROVIDER_ERROR",
-                exception.getMessage(),
+                "Analysis provider unavailable.",
                 HttpStatus.BAD_GATEWAY
         );
     }
@@ -57,7 +57,7 @@ public class GlobalExceptionHandler {
 
         return buildResponse(
                 "RESPONSE_PARSING_ERROR",
-                exception.getMessage(),
+                "Invalid analysis response.",
                 HttpStatus.INTERNAL_SERVER_ERROR
         );
     }
@@ -68,7 +68,7 @@ public class GlobalExceptionHandler {
 
         return buildResponse(
                 "RETRIEVAL_ERROR",
-                exception.getMessage(),
+                "Knowledge retrieval failed.",
                 HttpStatus.INTERNAL_SERVER_ERROR
         );
     }
@@ -79,7 +79,7 @@ public class GlobalExceptionHandler {
 
         return buildResponse(
                 "VALIDATION_ERROR",
-                exception.getMessage(),
+                "Invalid analysis request.",
                 HttpStatus.BAD_REQUEST
         );
     }
@@ -90,24 +90,28 @@ public class GlobalExceptionHandler {
 
         return buildResponse(
                 "LLM_ERROR",
-                exception.getMessage(),
+                "Analysis failed.",
                 HttpStatus.INTERNAL_SERVER_ERROR
         );
     }
 
-    private ResponseEntity<ErrorResponse> buildResponse(
-            String code,
-            String message,
-            HttpStatus status) {
+    @ExceptionHandler({MethodArgumentNotValidException.class, HttpMessageNotReadableException.class})
+    public ResponseEntity<ErrorResponse> handleInvalidRequest() {
+        return buildResponse("VALIDATION_ERROR", "Invalid analysis request.", HttpStatus.BAD_REQUEST);
+    }
 
-        ErrorResponse response = ErrorResponse.builder()
-                .code(code)
-                .message(message)
-                .timestamp(LocalDateTime.now())
-                .build();
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ErrorResponse> handleUnexpected(Exception exception) {
+        // Preserve Spring's HTTP semantics (e.g. 405 Allow) without exposing its error detail.
+        if (exception instanceof org.springframework.web.ErrorResponse webError) {
+            return ResponseEntity.status(webError.getStatusCode())
+                    .headers(webError.getHeaders())
+                    .body(ErrorResponse.of("REQUEST_ERROR", "Request could not be processed."));
+        }
+        return buildResponse("INTERNAL_ERROR", "Request could not be processed.", HttpStatus.INTERNAL_SERVER_ERROR);
+    }
 
-        return ResponseEntity
-                .status(status)
-                .body(response);
+    private ResponseEntity<ErrorResponse> buildResponse(String code, String message, HttpStatus status) {
+        return ResponseEntity.status(status).body(ErrorResponse.of(code, message));
     }
 }

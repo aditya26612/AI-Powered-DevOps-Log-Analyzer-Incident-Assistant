@@ -57,7 +57,7 @@ class LlmAnalysisRetrievalFailureApiIntegrationTest {
                 .andExpect(jsonPath("$.code")
                         .value("RETRIEVAL_ERROR"))
                 .andExpect(jsonPath("$.message")
-                        .value("Knowledge retrieval failed"))
+                        .value("Knowledge retrieval failed."))
                 .andExpect(jsonPath("$.timestamp")
                         .isNotEmpty());
     }
