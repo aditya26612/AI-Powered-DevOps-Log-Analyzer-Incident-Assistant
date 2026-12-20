@@ -83,6 +83,20 @@ class LlmAnalysisControllerTest {
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content(request)
                 )
-                .andExpect(status().isBadRequest());
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("VALIDATION_ERROR"))
+                .andExpect(jsonPath("$.message").value("Invalid analysis request."));
+    }
+
+    @Test
+    void malformedJsonDoesNotExposeRequestDetails() throws Exception {
+        mockMvc.perform(post("/api/v1/llm/analyze")
+                        .header("X-Internal-Api-Key", "stage02-llm-internal-test-fixture")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{private-malformed-input"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("VALIDATION_ERROR"))
+                .andExpect(jsonPath("$.message").value("Invalid analysis request."))
+                .andExpect(jsonPath("$.trace").doesNotExist());
     }
 }
