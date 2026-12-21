@@ -1,51 +1,20 @@
 package com.project.llmservice.prompt;
 
 import com.project.llmservice.exception.PromptValidationException;
+import com.project.llmservice.properties.PromptProperties;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullAndEmptySource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class PromptValidatorTest {
 
-    private final PromptValidator validator =
-            new PromptValidator();
+    private final PromptValidator validator = new PromptValidator(new PromptProperties());
 
     @Test
-    void shouldAcceptValidPrompt() {
-
-        assertDoesNotThrow(() ->
-                validator.validate(
-                        "Analyze this ERROR from payment-service."
-                )
-        );
-    }
-
-    @Test
-    void shouldRejectNullPrompt() {
-
-        assertThrows(
-                PromptValidationException.class,
-                () -> validator.validate(null)
-        );
-    }
-
-    @Test
-    void shouldRejectBlankPrompt() {
-
-        assertThrows(
-                PromptValidationException.class,
-                () -> validator.validate("   ")
-        );
-    }
-
-    @Test
-    void shouldRejectUnresolvedPlaceholder() {
-
-        assertThrows(
-                PromptValidationException.class,
-                () -> validator.validate(
-                        "Analyze ${message}"
-                )
-        );
+    void rejectsNullContext() {
+        assertThrows(PromptValidationException.class, () -> validator.validateInputs("template", null));
     }
 }

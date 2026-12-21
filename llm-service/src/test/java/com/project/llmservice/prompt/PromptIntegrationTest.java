@@ -1,5 +1,6 @@
 package com.project.llmservice.prompt;
 
+import com.project.llmservice.properties.PromptProperties;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -10,7 +11,7 @@ class PromptIntegrationTest {
             new PromptTemplateLoader();
 
     private final PromptValidator validator =
-            new PromptValidator();
+            new PromptValidator(new PromptProperties());
 
     private final PromptBuilder builder =
             new PromptBuilder(loader, validator);
@@ -48,8 +49,7 @@ class PromptIntegrationTest {
                 "Database connection failed"
         ));
 
-        // Most important validation:
-        // no ${...} placeholders should remain.
+        // This fixture contains no literal placeholders in its input data.
         assertFalse(prompt.matches("(?s).*\\$\\{[^}]+}.*"));
     }
 }
