@@ -1,72 +1,68 @@
-
 package com.project.llmservice.parser;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.json.JsonReadFeature;
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.ObjectReader;
+import com.project.llmservice.core.enums.Severity;
 import com.project.llmservice.dto.response.LlmAnalysisResponse;
 import com.project.llmservice.exception.ResponseParsingException;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 @Component
-@RequiredArgsConstructor
 public class JsonResponseParser implements ResponseParser {
 
-    private final ObjectMapper objectMapper;
+    private final ObjectReader reader;
+
+    public JsonResponseParser(ObjectMapper mapper) {
+        // Keep strict model-output rules local to this reader.
+        reader = mapper.readerFor(JsonNode.class)
+                .withoutFeatures(JsonReadFeature.values())
+                .with(DeserializationFeature.FAIL_ON_READING_DUP_TREE_KEY)
+                .with(DeserializationFeature.FAIL_ON_TRAILING_TOKENS);
+    }
 
     @Override
     public LlmAnalysisResponse parse(String response) {
-
         if (response == null || response.isBlank()) {
-            throw new ResponseParsingException(
-                    "LLM response is null or empty"
-            );
+            throw new ResponseParsingException("Missing LLM response.");
         }
 
+        JsonNode object;
         try {
-
-            String cleanedResponse = removeMarkdownCodeFences(response);
-
-            return objectMapper.readValue(
-                    cleanedResponse,
-                    LlmAnalysisResponse.class
-            );
-
+            object = reader.readValue(response);
         } catch (JsonProcessingException e) {
-
-            throw new ResponseParsingException(
-                    "Failed to parse LLM response as JSON",
-                    e
-            );
+            // Jackson diagnostics can include fragments of sensitive model output.
+            throw new ResponseParsingException("Invalid LLM response JSON.");
         }
+
+        // Four distinct keys plus the required lookups exclude unexpected fields.
+        if (object == null || !object.isObject() || object.size() != 4) {
+            throw new ResponseParsingException("Invalid LLM response structure.");
+        }
+
+        String severity = requiredText(object, "severity");
+        try {
+            Severity.valueOf(severity);
+        } catch (IllegalArgumentException e) {
+            throw new ResponseParsingException("Invalid LLM response severity.");
+        }
+
+        return LlmAnalysisResponse.builder()
+                .summary(requiredText(object, "summary"))
+                .rootCause(requiredText(object, "rootCause"))
+                .severity(severity)
+                .recommendation(requiredText(object, "recommendation"))
+                .build();
     }
 
-    private String removeMarkdownCodeFences(String response) {
-
-        String cleaned = response.trim();
-
-        // Remove opening Markdown code fence.
-        if (cleaned.startsWith("```")) {
-
-            int firstNewLine = cleaned.indexOf('\n');
-
-            if (firstNewLine == -1) {
-                throw new ResponseParsingException(
-                        "Invalid Markdown code fence in LLM response"
-                );
-            }
-
-            cleaned = cleaned.substring(firstNewLine + 1).trim();
-
-            // Remove closing Markdown code fence.
-            if (cleaned.endsWith("```")) {
-                cleaned = cleaned.substring(
-                        0,
-                        cleaned.length() - 3
-                ).trim();
-            }
+    private static String requiredText(JsonNode object, String field) {
+        String value = object.path(field).textValue();
+        if (value == null || value.isBlank()) {
+            throw new ResponseParsingException("Expected a nonblank string for " + field + ".");
         }
-
-        return cleaned;
+        return value;
     }
 }
