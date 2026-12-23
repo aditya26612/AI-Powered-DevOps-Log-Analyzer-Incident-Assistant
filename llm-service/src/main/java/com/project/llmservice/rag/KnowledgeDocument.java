@@ -6,7 +6,6 @@ import lombok.Getter;
 import java.util.Map;
 
 @Getter
-@Builder
 public class KnowledgeDocument {
 
     private final String id;
@@ -14,4 +13,25 @@ public class KnowledgeDocument {
     private final String content;
 
     private final Map<String, String> metadata;
+
+    @Builder
+    private KnowledgeDocument(String id, String content, Map<String, String> metadata) {
+        this.id = id;
+        this.content = content;
+        this.metadata = metadata == null ? Map.of() : Map.copyOf(metadata);
+    }
+
+    // This type also represents chunks. Validate whole documents at the source boundary.
+    static void validateSourceId(String id) {
+        if (id == null || id.isBlank() || !id.equals(id.strip())) {
+            throw new IllegalArgumentException("Invalid knowledge document ID");
+        }
+    }
+
+    void validateSource() {
+        validateSourceId(id);
+        if (content == null || content.isBlank() || content.indexOf('\0') >= 0) {
+            throw new IllegalArgumentException("Invalid knowledge document content: " + id);
+        }
+    }
 }
