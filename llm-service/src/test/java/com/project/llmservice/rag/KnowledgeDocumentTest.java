@@ -2,9 +2,11 @@ package com.project.llmservice.rag;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.HashMap;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class KnowledgeDocumentTest {
 
@@ -29,5 +31,14 @@ class KnowledgeDocumentTest {
                 document.getContent()
         );
         assertEquals(metadata, document.getMetadata());
+    }
+
+    @Test
+    void snapshotsMetadataAndPreventsMutation() {
+        var metadata = new HashMap<>(Map.of("source", "first.md"));
+        var doc = KnowledgeDocument.builder().id("first.md").content("text").metadata(metadata).build();
+        metadata.clear();
+        assertEquals("first.md", doc.getMetadata().get("source"));
+        assertThrows(UnsupportedOperationException.class, () -> doc.getMetadata().clear());
     }
 }
