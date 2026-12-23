@@ -46,4 +46,16 @@ class LlmHealthActuatorTest {
                 .andExpect(jsonPath("$.components").doesNotExist())
                 .andExpect(jsonPath("$.details").doesNotExist());
     }
+
+    @Test
+    void customHealthTracksReadinessAndRecovery() throws Exception {
+        when(providerHealthChecker.isHealthy()).thenReturn(false, true);
+        mockMvc.perform(get("/api/v1/system/health"))
+                .andExpect(status().isServiceUnavailable())
+                .andExpect(jsonPath("$.status").value("DOWN"));
+        mockMvc.perform(get("/api/v1/system/health"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("UP"))
+                .andExpect(jsonPath("$.modelLoaded").value(false));
+    }
 }
