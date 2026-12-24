@@ -1,6 +1,9 @@
 package com.project.llmservice.embeddings.impl;
 
 import com.project.llmservice.exception.ProviderException;
+import com.project.llmservice.embeddings.EmbeddingIdentity;
+import java.time.Duration;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.ai.embedding.EmbeddingModel;
@@ -16,7 +19,12 @@ class OllamaEmbeddingModelProviderTest {
     @BeforeEach
     void setUp() {
         embeddingModel = mock(EmbeddingModel.class);
-        provider = new OllamaEmbeddingModelProvider(embeddingModel);
+        provider = new OllamaEmbeddingModelProvider(embeddingModel, mock(EmbeddingIdentity.class), Duration.ofSeconds(5));
+    }
+
+    @AfterEach
+    void close() {
+        provider.shutdown();
     }
 
     @Test
