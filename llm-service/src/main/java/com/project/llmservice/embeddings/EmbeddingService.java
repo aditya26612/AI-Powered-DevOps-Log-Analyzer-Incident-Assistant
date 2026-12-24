@@ -17,6 +17,8 @@ public class EmbeddingService {
             );
         }
 
-        return embeddingModelProvider.embed(text);
+        float[] vector = embeddingModelProvider.embed(text);
+        EmbeddingChecks.requireUsable(vector);
+        return vector;
     }
 }
