@@ -1,5 +1,6 @@
 package com.project.llmservice.rag.reranker;
 
+import com.project.llmservice.rag.RetrievalLimits;
 import com.project.llmservice.rag.KnowledgeDocument;
 import com.project.llmservice.rag.RetrievalResult;
 import org.springframework.stereotype.Component;
@@ -23,6 +24,7 @@ public class LexicalReranker implements Reranker {
             int topK
     ) {
 
+        RetrievalLimits.checkTopK(topK);
         if (query == null
                 || query.isBlank()
                 || candidates == null

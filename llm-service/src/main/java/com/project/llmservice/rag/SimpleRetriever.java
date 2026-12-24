@@ -21,6 +21,7 @@ public class SimpleRetriever implements Retriever {
     @Override
     public List<RetrievalResult> retrieve(String query, int topK) {
 
+        RetrievalLimits.checkTopK(topK);
         if (query == null || query.isBlank()) {
             return List.of();
         }
