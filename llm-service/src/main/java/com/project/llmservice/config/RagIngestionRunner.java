@@ -15,7 +15,7 @@ public class RagIngestionRunner implements ApplicationRunner {
 
     private final RagIngestionService ragIngestionService;
 
-    @Value("${rag.synchronize-on-start:true}")
+    @Value("${rag.synchronize-on-start:false}")
     private boolean synchronizeStorage;
 
     @Override
