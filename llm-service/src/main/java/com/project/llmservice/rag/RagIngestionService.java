@@ -56,14 +56,10 @@ public class RagIngestionService {
 
         for (KnowledgeDocument document : documents) {
 
-            if (document == null
-                    || document.getId() == null
-                    || document.getId().isBlank()) {
-
-                throw new IllegalArgumentException(
-                        "Loaded document or its ID is invalid"
-                );
+            if (document == null) {
+                throw new IllegalArgumentException("Missing knowledge document");
             }
+            document.validateSource();
 
             if (!managedSourceDocumentIds.add(document.getId())) {
 

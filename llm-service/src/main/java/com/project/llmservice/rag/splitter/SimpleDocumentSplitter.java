@@ -2,6 +2,8 @@
 package com.project.llmservice.rag.splitter;
 
 import com.project.llmservice.rag.KnowledgeDocument;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -16,6 +18,27 @@ public class SimpleDocumentSplitter implements DocumentSplitter {
 
     private static final int DEFAULT_CHUNK_SIZE = 1000;
     private static final int DEFAULT_CHUNK_OVERLAP = 200;
+
+    private final int chunkSize;
+    private final int overlap;
+
+    public SimpleDocumentSplitter() {
+        this(DEFAULT_CHUNK_SIZE, DEFAULT_CHUNK_OVERLAP);
+    }
+
+    @Autowired
+    public SimpleDocumentSplitter(
+            @Value("${rag.chunking.size:" + DEFAULT_CHUNK_SIZE + "}") int chunkSize,
+            @Value("${rag.chunking.overlap:" + DEFAULT_CHUNK_OVERLAP + "}") int overlap) {
+        if (chunkSize <= 0) {
+            throw new IllegalArgumentException("rag.chunking.size must be positive");
+        }
+        if (overlap < 0 || overlap >= chunkSize) {
+            throw new IllegalArgumentException("rag.chunking.overlap must be nonnegative and smaller than size");
+        }
+        this.chunkSize = chunkSize;
+        this.overlap = overlap;
+    }
 
     /*
      * Boundary priority:
@@ -56,10 +79,7 @@ public class SimpleDocumentSplitter implements DocumentSplitter {
 
         while (start < content.length()) {
 
-            int targetEnd = Math.min(
-                    start + DEFAULT_CHUNK_SIZE,
-                    content.length()
-            );
+            int targetEnd = start + Math.min(chunkSize, content.length() - start);
 
             int end;
 
@@ -95,16 +115,7 @@ public class SimpleDocumentSplitter implements DocumentSplitter {
              * The next chunk starts before the previous chunk ends.
              * This preserves context between consecutive chunks.
              */
-            int nextStart = end - DEFAULT_CHUNK_OVERLAP;
-
-            /*
-             * Safety check: guarantee forward progress.
-             */
-            if (nextStart <= start) {
-                nextStart = end;
-            }
-
-            start = nextStart;
+            start = end - overlap;
             chunkIndex++;
         }
 
@@ -124,10 +135,9 @@ public class SimpleDocumentSplitter implements DocumentSplitter {
          * At least half of the target chunk size should be used
          * before considering an earlier natural boundary.
          */
-        int minimumEnd = Math.min(
-                start + (DEFAULT_CHUNK_SIZE / 2),
-                targetEnd
-        );
+        // All boundary patterns consume at least one character. Starting the
+        // search at or beyond the overlap guarantees forward progress.
+        int minimumEnd = start + Math.max(chunkSize / 2, overlap);
 
         /*
          * Priority 1: paragraph boundary.

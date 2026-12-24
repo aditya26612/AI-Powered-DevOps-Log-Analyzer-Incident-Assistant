@@ -219,6 +219,15 @@ class RagIngestionServiceTest {
     }
 
     @Test
+    void invalidSourceFromAnotherLoaderStopsBothRebuildPathsBeforeSplitting() {
+        var invalid = KnowledgeDocument.builder().id("bad.md").content(" \n").build();
+        when(documentLoader.load()).thenReturn(List.of(createSourceDocument("ok.md"), invalid));
+        assertThrows(IllegalArgumentException.class, ragIngestionService::ingest);
+        assertThrows(IllegalArgumentException.class, ragIngestionService::loadSharedIndex);
+        verifyNoInteractions(documentSplitter, vectorStoreService, bm25Retriever);
+    }
+
+    @Test
     void shouldRejectDuplicateSourceDocumentIds() {
 
         KnowledgeDocument document1 =
