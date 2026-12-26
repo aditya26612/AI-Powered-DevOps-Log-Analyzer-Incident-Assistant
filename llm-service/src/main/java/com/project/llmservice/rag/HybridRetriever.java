@@ -6,6 +6,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
+import com.project.llmservice.rag.DiagnosisRetrieval.Branch;
+import java.util.EnumSet;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -29,7 +31,7 @@ public class HybridRetriever implements Retriever {
     private final BM25Retriever bm25Retriever;
 
     private List<RetrievalResult> retrieveSafely(
-            String retrieverName,
+            Branch branch, Set<Branch> failed,
             Supplier<List<RetrievalResult>> retrievalOperation
     ) {
         try {
@@ -37,11 +39,8 @@ public class HybridRetriever implements Retriever {
 
         } catch (RuntimeException exception) {
 
-            log.warn(
-                    "{} retrieval failed. Continuing with available retrieval results.",
-                    retrieverName,
-                    exception
-            );
+            failed.add(branch);
+            log.warn("{} retrieval unavailable ({})", branch, exception.getClass().getSimpleName());
 
             return List.of();
         }
@@ -323,6 +322,18 @@ public class HybridRetriever implements Retriever {
             int topK
     ) {
 
+        return retrieveWithDiagnostics(query, topK, EnumSet.noneOf(Branch.class));
+    }
+
+    @Override
+    public DiagnosisRetrieval retrieveForDiagnosis(String query, int topK) {
+        var failed = EnumSet.noneOf(Branch.class);
+        var ranked = retrieveWithDiagnostics(query, topK, failed);
+        return new DiagnosisRetrieval(ranked.results(), failed, 0);
+    }
+
+    private HybridRetrievalDiagnostics retrieveWithDiagnostics(String query, int topK, Set<Branch> failed) {
+        RetrievalLimits.checkTopK(topK);
         if (query == null || query.isBlank() || topK <= 0) {
 
             return new HybridRetrievalDiagnostics(
@@ -341,13 +352,13 @@ public class HybridRetriever implements Retriever {
 
         List<RetrievalResult> denseResults =
                 retrieveSafely(
-                        "Dense",
+                        Branch.DENSE, failed,
                         () -> vectorRetriever.retrieve(query, candidateK)
                 );
 
         List<RetrievalResult> bm25Results =
                 retrieveSafely(
-                        "BM25",
+                        Branch.BM25, failed,
                         () -> bm25Retriever.retrieve(query, candidateK)
                 );
 

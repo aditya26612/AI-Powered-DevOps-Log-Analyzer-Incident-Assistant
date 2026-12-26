@@ -14,6 +14,7 @@ public class VectorRetriever implements Retriever {
 
     private final VectorStoreService vectorStoreService;
     private final RagProperties ragProperties;
+    private final PackagedRunbooks runbooks;
 
     @Override
     public List<RetrievalResult> retrieve(
@@ -25,7 +26,7 @@ public class VectorRetriever implements Retriever {
             return List.of();
         }
 
-        return vectorStoreService.search(query, topK)
+        return vectorStoreService.searchPackaged(query, topK, runbooks)
                 .stream()
                 .filter(result ->
                         result.getScore()
