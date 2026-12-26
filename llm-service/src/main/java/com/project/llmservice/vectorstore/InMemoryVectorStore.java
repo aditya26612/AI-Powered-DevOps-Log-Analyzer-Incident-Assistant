@@ -1,7 +1,10 @@
 
 package com.project.llmservice.vectorstore;
 
+import com.project.llmservice.embeddings.EmbeddingChecks;
+import com.project.llmservice.rag.RetrievalLimits;
 import com.project.llmservice.rag.KnowledgeDocument;
+import com.project.llmservice.rag.PackagedRunbooks;
 import com.project.llmservice.rag.RetrievalResult;
 
 import java.util.ArrayList;
@@ -263,6 +266,22 @@ public class InMemoryVectorStore implements VectorStore {
             int topK
     ) {
 
+        return rank(queryEmbedding, topK, entries, doc -> doc);
+    }
+
+    @Override
+    public List<RetrievalResult> searchPackaged(float[] queryEmbedding, int topK, PackagedRunbooks runbooks) {
+        RetrievalLimits.checkTopK(topK);
+        // Use the release source ID for fusion, never source metadata supplied by a stored row.
+        var eligible = entries.stream()
+                .filter(entry -> runbooks.matches(entry.document()))
+                .toList();
+        return rank(queryEmbedding, topK, eligible, doc -> runbooks.chunk(doc.getId()));
+    }
+
+    private List<RetrievalResult> rank(float[] queryEmbedding, int topK, List<VectorEntry> snapshot,
+                                       java.util.function.UnaryOperator<KnowledgeDocument> canonical) {
+        RetrievalLimits.checkTopK(topK);
         if (queryEmbedding == null
                 || queryEmbedding.length == 0
                 || topK <= 0) {
@@ -270,12 +289,7 @@ public class InMemoryVectorStore implements VectorStore {
             return List.of();
         }
 
-        validateQueryEmbedding(queryEmbedding);
-
-        /*
-         * Read one consistent snapshot for this search.
-         */
-        List<VectorEntry> snapshot = entries;
+        EmbeddingChecks.requireUsable(queryEmbedding);
 
         if (snapshot.isEmpty()) {
             return List.of();
@@ -303,7 +317,7 @@ public class InMemoryVectorStore implements VectorStore {
                             );
 
                     return RetrievalResult.builder()
-                            .document(entry.document())
+                            .document(canonical.apply(entry.document()))
                             .score(score)
                             .build();
                 })
@@ -345,36 +359,7 @@ public class InMemoryVectorStore implements VectorStore {
             );
         }
 
-        if (embedding == null || embedding.length == 0) {
-            throw new IllegalArgumentException(
-                    "Embedding must not be null or empty"
-            );
-        }
-
-        for (float value : embedding) {
-
-            if (!Float.isFinite(value)) {
-                throw new IllegalArgumentException(
-                        "Embedding contains a non-finite value"
-                );
-            }
-        }
-    }
-
-    /*
-     * Validate query vectors separately because
-     * search has its own input-validation rules.
-     */
-    private void validateQueryEmbedding(float[] embedding) {
-
-        for (float value : embedding) {
-
-            if (!Float.isFinite(value)) {
-                throw new IllegalArgumentException(
-                        "Query embedding contains a non-finite value"
-                );
-            }
-        }
+        EmbeddingChecks.requireUsable(embedding);
     }
 
     /*

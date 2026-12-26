@@ -1,11 +1,16 @@
 
 package com.project.llmservice.vectorstore;
 
+import com.project.llmservice.embeddings.EmbeddingChecks;
+import com.project.llmservice.embeddings.EmbeddingIdentity;
+import com.project.llmservice.rag.RetrievalLimits;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.project.llmservice.rag.KnowledgeDocument;
+import com.project.llmservice.rag.PackagedRunbooks;
 import com.project.llmservice.rag.RetrievalResult;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -28,13 +33,32 @@ import java.util.Map;
         matchIfMissing = true
 )
 @Repository
+@Slf4j
 @RequiredArgsConstructor
 public class PostgresVectorStore implements VectorStore {
 
     private static final int EMBEDDING_DIMENSION = 768;
 
+    // A document ID cannot be reassigned between sources, including unowned rows.
+    private static final String UPSERT = """
+            INSERT INTO knowledge_chunks AS existing
+                (document_id, content, metadata, embedding)
+            VALUES (?, ?, ?::jsonb, ?::vector)
+            ON CONFLICT (document_id) DO UPDATE SET
+                content = EXCLUDED.content,
+                metadata = EXCLUDED.metadata,
+                embedding = EXCLUDED.embedding,
+                updated_at = CASE WHEN existing.content IS DISTINCT FROM EXCLUDED.content
+                                    OR existing.metadata IS DISTINCT FROM EXCLUDED.metadata
+                                    OR existing.embedding IS DISTINCT FROM EXCLUDED.embedding
+                                  THEN clock_timestamp() ELSE existing.updated_at END
+            WHERE (existing.metadata->'sourceDocumentId')
+                  IS NOT DISTINCT FROM (EXCLUDED.metadata->'sourceDocumentId')
+            """;
+
     private final JdbcTemplate jdbcTemplate;
     private final ObjectMapper objectMapper;
+    private final EmbeddingIdentity identity;
 
     @Override
     @Transactional
@@ -42,24 +66,20 @@ public class PostgresVectorStore implements VectorStore {
 
         validate(document, embedding);
 
-        String sql = """
-                INSERT INTO knowledge_chunks
-                    (document_id, content, metadata, embedding)
-                VALUES (?, ?, ?::jsonb, ?::vector)
-                ON CONFLICT (document_id)
-                DO UPDATE SET
-                    content = EXCLUDED.content,
-                    metadata = EXCLUDED.metadata,
-                    embedding = EXCLUDED.embedding
-                """;
-
-        jdbcTemplate.update(
-                sql,
+        int affected = jdbcTemplate.update(
+                UPSERT,
                 document.getId(),
                 document.getContent(),
-                serializeMetadata(document.getMetadata()),
+                serializeMetadata(identity.stamp(document.getMetadata())),
                 toVectorLiteral(embedding)
         );
+        requireWrite(affected);
+    }
+
+    private static void requireWrite(int affected) {
+        if (affected != 1) {
+            throw new IllegalStateException("Could not confirm vector write for the requested source");
+        }
     }
 
     @Override
@@ -148,22 +168,11 @@ public class PostgresVectorStore implements VectorStore {
             );
         }
 
-        String upsertSql = """
-            INSERT INTO knowledge_chunks
-                (document_id, content, metadata, embedding)
-            VALUES (?, ?, ?::jsonb, ?::vector)
-            ON CONFLICT (document_id)
-            DO UPDATE SET
-                content = EXCLUDED.content,
-                metadata = EXCLUDED.metadata,
-                embedding = EXCLUDED.embedding
-            """;
+        // Serialize refreshes across replicas while allowing ordinary retrieval reads.
+        jdbcTemplate.execute("LOCK TABLE knowledge_chunks IN SHARE ROW EXCLUSIVE MODE");
 
-        /*
-         * Step 1: Upsert every current chunk in a batch.
-         */
-        jdbcTemplate.batchUpdate(
-                upsertSql,
+        int[][] counts = jdbcTemplate.batchUpdate(
+                UPSERT,
                 documents,
                 documents.size(),
                 (preparedStatement, embeddedDocument) -> {
@@ -183,7 +192,7 @@ public class PostgresVectorStore implements VectorStore {
 
                     preparedStatement.setString(
                             3,
-                            serializeMetadata(document.getMetadata())
+                            serializeMetadata(identity.stamp(document.getMetadata()))
                     );
 
                     preparedStatement.setString(
@@ -192,6 +201,12 @@ public class PostgresVectorStore implements VectorStore {
                     );
                 }
         );
+
+        for (int[] batch : counts) {
+            for (int count : batch) {
+                requireWrite(count);
+            }
+        }
 
         /*
          * Step 2: Delete obsolete chunks, but only
@@ -214,7 +229,8 @@ public class PostgresVectorStore implements VectorStore {
 
         String deleteSql = """
             DELETE FROM knowledge_chunks
-            WHERE metadata->>'sourceDocumentId' IN (%s)
+            WHERE jsonb_typeof(metadata->'sourceDocumentId') = 'string'
+              AND metadata->>'sourceDocumentId' IN (%s)
               AND document_id NOT IN (%s)
             """.formatted(sourcePlaceholders, chunkPlaceholders);
 
@@ -223,15 +239,24 @@ public class PostgresVectorStore implements VectorStore {
         parameters.addAll(sourceIds);
         parameters.addAll(currentChunkIds);
 
-        jdbcTemplate.update(
-                deleteSql,
-                parameters.toArray()
-        );
+        int pruned = jdbcTemplate.update(deleteSql, parameters.toArray());
+
+        // A partial refresh cannot distinguish a retired runbook from an unrelated source.
+        // Keep these rows and report only an aggregate, never their names or content.
+        Long outsideScope = jdbcTemplate.queryForObject("""
+                SELECT count(DISTINCT metadata->>'sourceDocumentId')
+                FROM knowledge_chunks
+                WHERE jsonb_typeof(metadata->'sourceDocumentId') = 'string'
+                  AND metadata->>'sourceDocumentId' NOT IN (%s)
+                """.formatted(sourcePlaceholders), Long.class, sourceIds.toArray());
+        log.info("Vector sync pending commit: {} obsolete chunks pruned, {} out-of-scope sources retained",
+                pruned, outsideScope);
     }
 
     @Override
     public List<RetrievalResult> search(float[] queryEmbedding, int topK) {
 
+        RetrievalLimits.checkTopK(topK);
         if (queryEmbedding == null ||
                 queryEmbedding.length != EMBEDDING_DIMENSION ||
                 topK <= 0) {
@@ -245,6 +270,8 @@ public class PostgresVectorStore implements VectorStore {
                     metadata,
                     1 - (embedding <=> ?::vector) AS similarity
                 FROM knowledge_chunks
+                WHERE metadata->>'embeddingModel' = ?
+                  AND metadata->>'embeddingDigest' = ?
                 ORDER BY embedding <=> ?::vector
                 LIMIT ?
                 """;
@@ -255,9 +282,44 @@ public class PostgresVectorStore implements VectorStore {
                 sql,
                 (rs, rowNum) -> mapResult(rs),
                 vector,
+                identity.model(),
+                identity.digest(),
                 vector,
                 topK
         );
+    }
+
+    @Override
+    public List<RetrievalResult> searchPackaged(float[] queryEmbedding, int topK, PackagedRunbooks runbooks) {
+        RetrievalLimits.checkTopK(topK);
+        if (queryEmbedding == null || queryEmbedding.length != EMBEDDING_DIMENSION
+                || topK <= 0 || runbooks.contents().isEmpty()) {
+            return List.of();
+        }
+
+        // Materialize the small approved corpus first. An approximate index over the whole
+        // table could otherwise spend its candidate budget on rows rejected by the join.
+        String sql = """
+                WITH eligible AS MATERIALIZED (
+                    SELECT k.document_id, k.embedding
+                    FROM knowledge_chunks k
+                    JOIN jsonb_each_text(?::jsonb) AS approved(id, body)
+                      ON k.document_id COLLATE "C" = approved.id
+                     AND k.content COLLATE "C" = approved.body
+                    WHERE k.metadata->>'embeddingModel' = ?
+                      AND k.metadata->>'embeddingDigest' = ?
+                )
+                SELECT document_id, 1 - (embedding <=> ?::vector) AS similarity
+                FROM eligible
+                ORDER BY similarity DESC NULLS LAST, document_id COLLATE "C"
+                LIMIT ?
+                """;
+        return jdbcTemplate.query(sql, (rs, rowNum) -> RetrievalResult.builder()
+                        .document(runbooks.chunk(rs.getString("document_id")))
+                        .score(rs.getDouble("similarity"))
+                        .build(),
+                serializeMetadata(runbooks.contents()), identity.model(), identity.digest(),
+                toVectorLiteral(queryEmbedding), topK);
     }
 
     private RetrievalResult mapResult(ResultSet rs) throws SQLException {
@@ -309,27 +371,15 @@ public class PostgresVectorStore implements VectorStore {
             );
         }
 
-        for (float value : embedding) {
-            if (!Float.isFinite(value)) {
-                throw new IllegalArgumentException(
-                        "Embedding contains a non-finite value"
-                );
-            }
-        }
-
+        EmbeddingChecks.requireUsable(embedding);
     }
 
     private String toVectorLiteral(float[] embedding) {
 
+        EmbeddingChecks.requireUsable(embedding);
         StringBuilder builder = new StringBuilder("[");
 
         for (int i = 0; i < embedding.length; i++) {
-
-            if (!Float.isFinite(embedding[i])) {
-                throw new IllegalArgumentException(
-                        "Embedding contains a non-finite value"
-                );
-            }
 
             if (i > 0) {
                 builder.append(",");

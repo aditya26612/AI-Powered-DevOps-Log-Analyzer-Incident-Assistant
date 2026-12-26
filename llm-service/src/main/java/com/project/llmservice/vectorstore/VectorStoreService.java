@@ -1,8 +1,10 @@
 
 package com.project.llmservice.vectorstore;
 
+import com.project.llmservice.rag.RetrievalLimits;
 import com.project.llmservice.embeddings.EmbeddingService;
 import com.project.llmservice.rag.KnowledgeDocument;
+import com.project.llmservice.rag.PackagedRunbooks;
 import com.project.llmservice.rag.RetrievalResult;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -183,11 +185,20 @@ public class VectorStoreService {
     /*
      * Existing retrieval operation.
      */
+    public List<RetrievalResult> searchPackaged(String query, int topK, PackagedRunbooks runbooks) {
+        RetrievalLimits.checkTopK(topK);
+        if (query == null || query.isBlank() || topK <= 0 || runbooks.contents().isEmpty()) {
+            return List.of();
+        }
+        return vectorStore.searchPackaged(embeddingService.embed(query), topK, runbooks);
+    }
+
     public List<RetrievalResult> search(
             String query,
             int topK
     ) {
 
+        RetrievalLimits.checkTopK(topK);
         if (query == null || query.isBlank()) {
             return List.of();
         }
