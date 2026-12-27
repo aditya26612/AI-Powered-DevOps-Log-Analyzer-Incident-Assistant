@@ -113,7 +113,8 @@ class RagIngestionRetrievalIntegrationTest {
         VectorRetriever vectorRetriever =
                 new VectorRetriever(
                         vectorStoreService,
-                        ragProperties
+                        ragProperties,
+                        new PackagedRunbooks(documentLoader, documentSplitter)
                 );
 
         // 11. Test dense retrieval
