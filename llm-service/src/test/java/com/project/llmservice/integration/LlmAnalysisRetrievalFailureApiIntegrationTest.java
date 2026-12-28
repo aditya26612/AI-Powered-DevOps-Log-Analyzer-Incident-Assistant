@@ -27,17 +27,24 @@ class LlmAnalysisRetrievalFailureApiIntegrationTest {
     @MockitoBean(name = "sharedDiagnosisRetriever")
     private Retriever retriever;
 
+    @MockitoBean
+    private com.project.llmservice.provider.OllamaProvider provider;
+
     @Test
-    void shouldReturnInternalServerErrorWhenRetrievalFails()
+    void diagnosesFromLogWhenRetrievalFails()
             throws Exception {
 
-        when(retriever.retrieve(anyString(), anyInt()))
+        when(retriever.retrieveForDiagnosis(anyString(), anyInt()))
                 .thenThrow(
                         new RetrievalException(
                                 "Knowledge retrieval failed"
                         )
                 );
 
+        when(provider.generate(anyString())).thenReturn("""
+                {"summary":"Database connection failed","rootCause":"Unverified outage",
+                 "severity":"HIGH","recommendation":"Check the database logs"}
+                """);
         String request = """
                 {
                     "timestamp": "2026-08-27T18:00:00",
@@ -53,12 +60,11 @@ class LlmAnalysisRetrievalFailureApiIntegrationTest {
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content(request)
                 )
-                .andExpect(status().isInternalServerError())
-                .andExpect(jsonPath("$.code")
-                        .value("RETRIEVAL_ERROR"))
-                .andExpect(jsonPath("$.message")
-                        .value("Knowledge retrieval failed."))
-                .andExpect(jsonPath("$.timestamp")
-                        .isNotEmpty());
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.rootCause").value("The underlying cause is not established by the log."))
+                .andExpect(jsonPath("$.summary").value("Database connection failed"));
+        org.mockito.Mockito.verify(provider).generate(org.mockito.ArgumentMatchers.argThat(prompt ->
+                prompt.contains("LOG_ONLY") && prompt.contains("Database connection failed")
+                        && !prompt.contains("Knowledge retrieval failed")));
     }
 }
