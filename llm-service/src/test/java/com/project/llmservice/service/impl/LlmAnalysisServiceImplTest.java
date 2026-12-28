@@ -9,6 +9,7 @@ import com.project.llmservice.prompt.PromptContext;
 import com.project.llmservice.prompt.PromptType;
 import com.project.llmservice.provider.LlmProvider;
 import com.project.llmservice.provider.ProviderFactory;
+import com.project.llmservice.rag.DiagnosisRetrieval;
 import com.project.llmservice.rag.KnowledgeDocument;
 import com.project.llmservice.rag.RetrievalResult;
 import com.project.llmservice.rag.Retriever;
@@ -132,10 +133,10 @@ class LlmAnalysisServiceImplTest {
         // Retriever mock
         // --------------------------------------------------
 
-        when(retriever.retrieve(
+        when(retriever.retrieveForDiagnosis(
                 "ERROR payment-service Database connection failed",
                 3
-        )).thenReturn(List.of(retrievalResult));
+        )).thenReturn(new DiagnosisRetrieval(List.of(retrievalResult), java.util.Set.of(), 0));
 
         // --------------------------------------------------
         // PromptBuilder mock
@@ -203,10 +204,10 @@ class LlmAnalysisServiceImplTest {
 
         assertNotNull(actualResponse);
 
-        assertEquals(
-                expectedResponse,
-                actualResponse
-        );
+        assertEquals(expectedResponse.getSummary(), actualResponse.getSummary());
+        assertEquals(expectedResponse.getSeverity(), actualResponse.getSeverity());
+        assertEquals(DiagnosisGrounding.UNKNOWN, actualResponse.getRootCause());
+        assertEquals(expectedResponse.getRecommendation(), actualResponse.getRecommendation());
 
         // --------------------------------------------------
         // Verify RequestMapper
@@ -220,7 +221,7 @@ class LlmAnalysisServiceImplTest {
         // --------------------------------------------------
 
         verify(retriever)
-                .retrieve(
+                .retrieveForDiagnosis(
                         "ERROR payment-service Database connection failed",
                         3
                 );
