@@ -18,14 +18,14 @@ export function ApplicationSelect({ applications, value, onChange }) {
   </label>;
 }
 
-export function Refresh({ resource }) {
+export function Refresh({ resource, name }) {
   const updated = resource.updatedAt && new Date(resource.updatedAt).toLocaleString(undefined, {
     dateStyle: "medium", timeStyle: "medium",
   });
   return <div className="work-refresh">
-    <span role="status">{resource.refreshing ? "Refreshing…" : resource.error ? "Refresh failed"
+    <span role="status">{resource.refreshing ? "Refreshing…" : resource.error ? (updated ? `Refresh failed. Last updated ${updated}` : "Refresh failed")
       : updated ? `Updated ${updated}` : "Waiting for data"}</span>
-    <button type="button" className="work-button" onClick={resource.refresh} disabled={resource.refreshing}>
+    <button type="button" className="work-button" aria-label={name ? `Refresh ${name}` : undefined} onClick={resource.refresh} disabled={resource.refreshing}>
       <RefreshCw size={15} aria-hidden="true" /> {resource.refreshing ? "Refreshing…" : "Refresh"}
     </button>
   </div>;
