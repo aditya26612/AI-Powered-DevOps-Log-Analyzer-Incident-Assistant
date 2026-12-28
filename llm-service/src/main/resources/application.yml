@@ -17,7 +17,7 @@ spring:
       base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
       chat:
         options:
-          model: phi3:mini
+          model: ${OLLAMA_CHAT_MODEL:qwen2.5:3b-instruct-q4_K_M}
           temperature: 0.2
           format: json
       embedding:
@@ -54,6 +54,9 @@ llm:
 
 rag:
   synchronize-on-start: ${RAG_SYNCHRONIZE_ON_START:false}
+  chunking:
+    size: ${RAG_CHUNKING_SIZE:1000}
+    overlap: ${RAG_CHUNKING_OVERLAP:200}
   vector-store: postgres
   retrieval:
     similarity-threshold: 0.65
