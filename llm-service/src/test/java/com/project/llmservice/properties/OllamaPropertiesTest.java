@@ -22,6 +22,10 @@ class OllamaPropertiesTest {
                 .getOptions()
                 .setTemperature(0.2);
 
+        properties.getChat()
+                .getOptions()
+                .setNumPredict(256);
+
         assertEquals(
                 "http://localhost:11434",
                 properties.getBaseUrl()
@@ -42,6 +46,13 @@ class OllamaPropertiesTest {
                 properties.getChat()
                         .getOptions()
                         .getTemperature()
+        );
+
+        assertEquals(
+                256,
+                properties.getChat()
+                        .getOptions()
+                        .getNumPredict()
         );
     }
 
