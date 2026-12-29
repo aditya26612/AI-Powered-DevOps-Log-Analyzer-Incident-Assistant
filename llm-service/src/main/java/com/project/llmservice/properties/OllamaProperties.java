@@ -2,6 +2,8 @@ package com.project.llmservice.properties;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.AssertTrue;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import lombok.Getter;
@@ -16,6 +18,11 @@ import java.net.URI;
 @Setter
 @ConfigurationProperties(prefix = "spring.ai.ollama")
 public class OllamaProperties {
+
+    public static final double MIN_TEMPERATURE = 0.0;
+    public static final double MAX_TEMPERATURE = 2.0;
+    public static final int MIN_NUM_PREDICT = 1;
+    public static final int MAX_NUM_PREDICT = 4096;
 
     private String baseUrl;
 
@@ -57,6 +64,18 @@ public class OllamaProperties {
             private String model;
 
             private Double temperature;
+
+            @Min(value = MIN_NUM_PREDICT, message = "Ollama num-predict must be between 1 and 4096")
+            @Max(value = MAX_NUM_PREDICT, message = "Ollama num-predict must be between 1 and 4096")
+            private Integer numPredict;
+
+            @AssertTrue(message = "Ollama temperature must be finite and between 0.0 and 2.0")
+            public boolean isTemperatureValid() {
+                return temperature == null
+                        || (Double.isFinite(temperature)
+                                && temperature >= MIN_TEMPERATURE
+                                && temperature <= MAX_TEMPERATURE);
+            }
         }
     }
 }
