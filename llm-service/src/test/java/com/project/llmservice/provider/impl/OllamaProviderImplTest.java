@@ -5,10 +5,15 @@ import ch.qos.logback.classic.Logger;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.read.ListAppender;
 import com.project.llmservice.exception.ProviderException;
+import com.project.llmservice.properties.OllamaProperties;
+import org.mockito.ArgumentCaptor;
 import org.slf4j.LoggerFactory;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.ollama.api.OllamaOptions;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -162,5 +167,65 @@ class OllamaProviderImplTest {
                 "LLM provider returned an empty response",
                 exception.getMessage()
         );
+    }
+
+    @Test
+    void structuredCallsUseDefaultGenerationParametersWhenUnset() {
+        stubStructuredCall("{\"evidence\":\"e\",\"summary\":\"s\",\"rootCause\":\"r\",\"severity\":\"LOW\"}");
+
+        provider.generateDiagnosis("diagnose");
+        provider.generateRecommendation("recommend");
+
+        ArgumentCaptor<OllamaOptions> options = ArgumentCaptor.forClass(OllamaOptions.class);
+        verify(requestSpec, times(2)).options(options.capture());
+        for (OllamaOptions captured : options.getAllValues()) {
+            assertEquals(0.2, captured.getTemperature());
+            assertEquals(192, captured.getNumPredict());
+            assertFalse(captured.getFormat() == null);
+        }
+    }
+
+    @Test
+    void structuredCallsHonorConfiguredTemperatureAndNumPredict() {
+        OllamaProperties properties = new OllamaProperties();
+        properties.getChat().getOptions().setTemperature(0.0);
+        properties.getChat().getOptions().setNumPredict(256);
+        OllamaProviderImpl configured = new OllamaProviderImpl(chatClient, properties);
+        stubStructuredCall("{\"recommendation\":\"Check pool usage.\"}");
+
+        configured.generateDiagnosis("diagnose");
+        configured.generateRecommendation("recommend");
+
+        ArgumentCaptor<OllamaOptions> options = ArgumentCaptor.forClass(OllamaOptions.class);
+        verify(requestSpec, times(2)).options(options.capture());
+        for (OllamaOptions captured : options.getAllValues()) {
+            assertEquals(0.0, captured.getTemperature());
+            assertEquals(256, captured.getNumPredict());
+        }
+    }
+
+    @ParameterizedTest
+    @ValueSource(doubles = {-0.1, 2.1, Double.NaN, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY})
+    void rejectsOutOfRangeTemperature(double invalid) {
+        OllamaProperties properties = new OllamaProperties();
+        properties.getChat().getOptions().setTemperature(invalid);
+        assertThrows(IllegalArgumentException.class, () -> new OllamaProviderImpl(chatClient, properties));
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {-1, 0, 4097})
+    void rejectsOutOfRangeNumPredict(int invalid) {
+        OllamaProperties properties = new OllamaProperties();
+        properties.getChat().getOptions().setNumPredict(invalid);
+        assertThrows(IllegalArgumentException.class, () -> new OllamaProviderImpl(chatClient, properties));
+    }
+
+    private void stubStructuredCall(String content) {
+        when(chatClient.prompt()).thenReturn(requestSpec);
+        when(requestSpec.system(anyString())).thenReturn(requestSpec);
+        when(requestSpec.user(anyString())).thenReturn(requestSpec);
+        when(requestSpec.options(any(OllamaOptions.class))).thenReturn(requestSpec);
+        when(requestSpec.call()).thenReturn(responseSpec);
+        when(responseSpec.content()).thenReturn(content);
     }
 }
