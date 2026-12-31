@@ -83,8 +83,14 @@ services:
         condition: service_healthy
     environment:
       OLLAMA_HOST: http://ollama:11434
+      OLLAMA_CHAT_MODEL: &chat-model ${OLLAMA_CHAT_MODEL:-qwen2.5:3b-instruct-q4_K_M}
     entrypoint: [/bin/sh, -ec]
-    command: ["ollama pull phi3:mini && ollama pull nomic-embed-text:latest"]
+    command:
+      - |
+        ollama pull "$$OLLAMA_CHAT_MODEL"
+        ollama pull nomic-embed-text:latest
+        ollama show "$$OLLAMA_CHAT_MODEL" >/dev/null
+        ollama show nomic-embed-text:latest >/dev/null
 
   ml-pipeline:
     image: devinsight/ml-pipeline:local
@@ -119,6 +125,7 @@ services:
       DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
       INTERNAL_API_KEY: ${INTERNAL_API_KEY:?Set INTERNAL_API_KEY}
       OLLAMA_BASE_URL: http://ollama:11434
+      OLLAMA_CHAT_MODEL: *chat-model
       SPRING_AI_OLLAMA_CHAT_OPTIONS_NUMPREDICT: "256"
       RAG_SYNCHRONIZE_ON_START: ${RAG_SYNCHRONIZE_ON_START:-false}
     depends_on:
