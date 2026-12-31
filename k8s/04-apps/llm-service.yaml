@@ -25,6 +25,11 @@ spec:
         - name: wait-for-ollama-models
           image: ollama/ollama:0.17.1
           env:
+            - name: OLLAMA_CHAT_MODEL
+              valueFrom:
+                configMapKeyRef:
+                  name: devinsight-config
+                  key: OLLAMA_CHAT_MODEL
             - name: OLLAMA_HOST
               value: http://ollama:11434
           command:
@@ -32,7 +37,7 @@ spec:
             - -ec
             - |
               for attempt in $(seq 1 180); do
-                if ollama show phi3:mini >/dev/null 2>&1 && ollama show nomic-embed-text:latest >/dev/null 2>&1; then
+                if ollama show "$OLLAMA_CHAT_MODEL" >/dev/null 2>&1 && ollama show nomic-embed-text:latest >/dev/null 2>&1; then
                   exit 0
                 fi
                 sleep 5
@@ -57,6 +62,11 @@ spec:
                 secretKeyRef:
                   name: devinsight-secrets
                   key: DB_PASSWORD
+            - name: OLLAMA_CHAT_MODEL
+              valueFrom:
+                configMapKeyRef:
+                  name: devinsight-config
+                  key: OLLAMA_CHAT_MODEL
             - name: OLLAMA_BASE_URL
               valueFrom:
                 configMapKeyRef:

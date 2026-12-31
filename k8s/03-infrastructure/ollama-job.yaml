@@ -20,6 +20,11 @@ spec:
         - name: model-puller
           image: ollama/ollama:0.17.1
           env:
+            - name: OLLAMA_CHAT_MODEL
+              valueFrom:
+                configMapKeyRef:
+                  name: devinsight-config
+                  key: OLLAMA_CHAT_MODEL
             - name: OLLAMA_HOST
               value: "ollama:11434"
           command:
@@ -33,7 +38,8 @@ spec:
               done
               echo "Pulling nomic-embed-text..."
               ollama pull nomic-embed-text:latest
-              echo "Pulling phi3:mini..."
-              ollama pull phi3:mini
+              ollama pull "$OLLAMA_CHAT_MODEL"
+              ollama show "$OLLAMA_CHAT_MODEL" >/dev/null
+              ollama show nomic-embed-text:latest >/dev/null
               echo "All models successfully ready in cluster!"
 
