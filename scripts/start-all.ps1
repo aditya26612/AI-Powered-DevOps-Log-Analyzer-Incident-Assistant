@@ -67,6 +67,9 @@ try {
             $workerEnvironment.NOTIFICATION_DELIVERY_TRANSPORT = 'OFF'
             foreach ($name in $kafkaSettings.Keys) { $workerEnvironment[$name] = $kafkaSettings[$name] }
         }
+        if ($service.Id -eq 'llm-service' -and $config.OLLAMA_CHAT_MODEL) {
+            $workerEnvironment.OLLAMA_CHAT_MODEL = $config.OLLAMA_CHAT_MODEL
+        }
         if ($databaseNames.ContainsKey($service.Id)) {
             $workerEnvironment.DB_PASSWORD = $config.DB_PASSWORD
             if ($PSBoundParameters.ContainsKey('DatabasePort')) {

@@ -133,6 +133,8 @@ if ($ollamaCheck.TcpTestSucceeded) {
 # ------------------------------------------------------------------------------
 # 6. Assemble configuration content
 # ------------------------------------------------------------------------------
+$chatModel = $config['OLLAMA_CHAT_MODEL']
+if ([string]::IsNullOrWhiteSpace($chatModel)) { $chatModel = 'qwen2.5:3b-instruct-q4_K_M' }
 $envContent = @"
 # ==============================================================================
 # DevInsight - Local Development Configuration (.env.local)
@@ -155,6 +157,7 @@ SLACK_WEBHOOK_ENCRYPTION_KEY=$webhookEncryptionKey
 # Machine Learning & AI Runtime
 ACTIVE_MODEL=v2
 OLLAMA_BASE_URL=http://localhost:11434
+OLLAMA_CHAT_MODEL=$chatModel
 
 # Inter-Service Gateway Routing URLs
 USER_SERVICE_URL=http://localhost:8081

@@ -24,7 +24,7 @@ function Get-DevInsightConfig {
             }
         }
     }
-    foreach ($name in 'DB_PASSWORD', 'JWT_SECRET', 'INTERNAL_API_KEY', 'SLACK_WEBHOOK_ENCRYPTION_KEY', 'LOG_LAYER_DB_USERNAME', 'LOG_LAYER_DB_PASSWORD') {
+    foreach ($name in 'DB_PASSWORD', 'JWT_SECRET', 'INTERNAL_API_KEY', 'SLACK_WEBHOOK_ENCRYPTION_KEY', 'LOG_LAYER_DB_USERNAME', 'LOG_LAYER_DB_PASSWORD', 'OLLAMA_CHAT_MODEL') {
         $value = [Environment]::GetEnvironmentVariable($name)
         if ($value) { $config[$name] = $value }
     }

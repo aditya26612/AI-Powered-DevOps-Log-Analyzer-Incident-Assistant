@@ -128,11 +128,19 @@ if ($pgTest.TcpTestSucceeded) {
 $ollamaTest = Test-NetConnection -ComputerName "localhost" -Port 11434 -WarningAction SilentlyContinue
 if ($ollamaTest.TcpTestSucceeded) {
     Write-Host "  Ollama (localhost:11434)   : [REACHABLE]" -ForegroundColor Green
-    # Check loaded models
+    # Check installed models. Ollama loads weights on demand.
     try {
         $tags = Invoke-RestMethod -Uri "http://localhost:11434/api/tags" -Method Get -TimeoutSec 3
         $models = ($tags.models | ForEach-Object { $_.name }) -join ", "
         Write-Host "    Available models: $models" -ForegroundColor Gray
+        $chat = Get-ConfigVal 'OLLAMA_CHAT_MODEL'
+        if ([string]::IsNullOrWhiteSpace($chat)) { $chat = 'qwen2.5:3b-instruct-q4_K_M' }
+        if ($chat.LastIndexOf(':') -le $chat.LastIndexOf('/')) { $chat += ':latest' }
+        foreach ($required in $chat, 'nomic-embed-text:latest') {
+            if ($tags.models.name -cnotcontains $required) {
+                Write-Warning "Missing Ollama model. Run ollama pull $required"
+            }
+        }
     } catch {
         Write-Host "    Could not query /api/tags: $($_.Exception.Message)" -ForegroundColor Yellow
     }
