@@ -73,14 +73,15 @@ class ResourceDocumentLoaderTest {
     }
 
     @Test
-    void sortsBySourceIdAndPreservesText() throws Exception {
+    void sortsBySourceIdAndCanonicalizesLineEndingsWhilePreservingText() throws Exception {
         String content = "  \u2603\r\nsecond line\n";
+        String expected = "  \u2603\nsecond line\n";
         var a = resource("a.md", content);
         var z = resource("z.md", "end");
         for (Resource[] order : List.of(new Resource[]{z, a}, new Resource[]{a, z})) {
             var docs = loadResources(order);
             assertEquals(List.of("a.md", "z.md"), docs.stream().map(KnowledgeDocument::getId).toList());
-            assertEquals(content, docs.getFirst().getContent());
+            assertEquals(expected, docs.getFirst().getContent());
         }
     }
 

@@ -61,7 +61,8 @@ public class ResourceDocumentLoader implements DocumentLoader {
                 throw new IllegalStateException("Knowledge size limit exceeded at " + id);
             }
             remaining -= bytes.length;
-            String content = StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString();
+            String content = KnowledgeDocument.normalizeLineEndings(
+                    StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString());
             KnowledgeDocument document = KnowledgeDocument.builder()
                     .id(id).content(content).metadata(Map.of("source", id)).build();
             document.validateSource();
