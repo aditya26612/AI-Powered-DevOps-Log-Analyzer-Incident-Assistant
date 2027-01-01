@@ -250,6 +250,42 @@ class RagIngestionServiceTest {
     }
 
     @Test
+    void canonicalizesLineEndingsBeforeSplittingAndSynchronizing() {
+        var crlfSource = KnowledgeDocument.builder()
+                .id("crlf.md")
+                .content("Line one\r\nLine two\rLine three")
+                .metadata(Map.of("source", "crlf.md"))
+                .build();
+        var canonicalChunk = KnowledgeDocument.builder()
+                .id("crlf.md-chunk-0")
+                .content("Line one\nLine two\nLine three")
+                .metadata(Map.of("source", "crlf.md", "sourceDocumentId", "crlf.md"))
+                .build();
+        var preparedIndex = mock(BM25Index.PreparedIndex.class);
+
+        when(documentLoader.load()).thenReturn(List.of(crlfSource));
+        when(documentSplitter.split(argThat(doc ->
+                doc != null && "Line one\nLine two\nLine three".equals(doc.getContent()))))
+                .thenReturn(List.of(KnowledgeDocument.builder()
+                        .id("crlf.md-chunk-0")
+                        .content("Line one\r\nLine two\nLine three")
+                        .metadata(Map.of("source", "crlf.md", "sourceDocumentId", "crlf.md"))
+                        .build()));
+        when(bm25Retriever.prepareIndex(argThat(chunks ->
+                chunks.size() == 1 && canonicalChunk.getContent().equals(chunks.getFirst().getContent()))))
+                .thenReturn(preparedIndex);
+
+        ragIngestionService.ingest();
+
+        verify(vectorStoreService).synchronizeDocuments(
+                argThat(chunks -> chunks.size() == 1
+                        && canonicalChunk.getContent().equals(chunks.getFirst().getContent())),
+                eq(Set.of("crlf.md"))
+        );
+        verify(bm25Retriever).publishIndex(preparedIndex);
+    }
+
+    @Test
     void shouldRejectDocumentWithoutChunks() {
 
         KnowledgeDocument document =
