@@ -1,6 +1,7 @@
 
 package com.project.llmservice.vectorstore;
 
+import com.project.llmservice.health.VectorIndexReport;
 import com.project.llmservice.rag.RetrievalLimits;
 import com.project.llmservice.embeddings.EmbeddingService;
 import com.project.llmservice.rag.KnowledgeDocument;
@@ -156,6 +157,7 @@ public class VectorStoreService {
          */
         List<EmbeddedDocument> embeddedDocuments =
                 new ArrayList<>(chunks.size());
+        Integer batchDimension = null;
 
         for (KnowledgeDocument chunk : chunks) {
 
@@ -163,6 +165,17 @@ public class VectorStoreService {
                     embeddingService.embed(
                             chunk.getContent()
                     );
+
+            if (batchDimension == null) {
+                batchDimension = embedding.length;
+            } else if (embedding.length != batchDimension) {
+                throw new IllegalStateException(
+                        "Inconsistent embedding dimension during sync. Expected: "
+                                + batchDimension
+                                + ", received: "
+                                + embedding.length
+                );
+            }
 
             embeddedDocuments.add(
                     new EmbeddedDocument(
@@ -180,6 +193,10 @@ public class VectorStoreService {
                 embeddedDocuments,
                 sourceIds
         );
+    }
+
+    public VectorIndexReport inspectPackagedIndex(PackagedRunbooks runbooks) {
+        return vectorStore.inspectPackaged(runbooks);
     }
 
     /*
