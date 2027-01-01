@@ -66,7 +66,7 @@ public class SimpleDocumentSplitter implements DocumentSplitter {
             );
         }
 
-        String content = document.getContent();
+        String content = KnowledgeDocument.normalizeLineEndings(document.getContent());
 
         if (content == null || content.isBlank()) {
             return List.of();

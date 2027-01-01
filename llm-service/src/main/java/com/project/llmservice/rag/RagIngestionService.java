@@ -50,31 +50,35 @@ public class RagIngestionService {
             );
         }
 
-        // 2. Validate all source documents before splitting.
+        // 2. Validate and canonicalize all source documents before splitting.
         Set<String> managedSourceDocumentIds =
                 new LinkedHashSet<>();
+        List<KnowledgeDocument> canonicalDocuments =
+                new ArrayList<>(documents.size());
 
         for (KnowledgeDocument document : documents) {
 
             if (document == null) {
                 throw new IllegalArgumentException("Missing knowledge document");
             }
-            document.validateSource();
+            KnowledgeDocument canonical = document.canonicalizeContent();
+            canonical.validateSource();
 
-            if (!managedSourceDocumentIds.add(document.getId())) {
+            if (!managedSourceDocumentIds.add(canonical.getId())) {
 
                 throw new IllegalArgumentException(
                         "Duplicate source document ID: "
-                                + document.getId()
+                                + canonical.getId()
                 );
             }
+            canonicalDocuments.add(canonical);
         }
 
         // 3. Split all validated source documents.
         List<KnowledgeDocument> allChunks =
                 new ArrayList<>();
 
-        for (KnowledgeDocument document : documents) {
+        for (KnowledgeDocument document : canonicalDocuments) {
 
             List<KnowledgeDocument> chunks =
                     documentSplitter.split(document);
@@ -87,7 +91,14 @@ public class RagIngestionService {
                 );
             }
 
-            allChunks.addAll(chunks);
+            for (KnowledgeDocument chunk : chunks) {
+                if (chunk == null) {
+                    throw new IllegalStateException(
+                            "Document produced null chunk: " + document.getId()
+                    );
+                }
+                allChunks.add(chunk.canonicalizeContent());
+            }
         }
 
         log.info(
