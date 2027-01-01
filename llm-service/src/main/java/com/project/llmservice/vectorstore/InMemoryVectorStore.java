@@ -2,6 +2,7 @@
 package com.project.llmservice.vectorstore;
 
 import com.project.llmservice.embeddings.EmbeddingChecks;
+import com.project.llmservice.health.VectorIndexReport;
 import com.project.llmservice.rag.RetrievalLimits;
 import com.project.llmservice.rag.KnowledgeDocument;
 import com.project.llmservice.rag.PackagedRunbooks;
@@ -277,6 +278,67 @@ public class InMemoryVectorStore implements VectorStore {
                 .filter(entry -> runbooks.matches(entry.document()))
                 .toList();
         return rank(queryEmbedding, topK, eligible, doc -> runbooks.chunk(doc.getId()));
+    }
+
+    @Override
+    public VectorIndexReport inspectPackaged(PackagedRunbooks runbooks) {
+        int packagedRunbooks = runbooks == null ? 0 : runbooks.sourceCount();
+        Map<String, String> approved = runbooks == null ? Map.of() : runbooks.contents();
+        int packagedChunks = approved.size();
+        List<VectorEntry> snapshot = entries;
+        if (snapshot.isEmpty()) {
+            return VectorIndexReport.empty(
+                    "memory",
+                    null,
+                    null,
+                    packagedRunbooks,
+                    packagedChunks,
+                    "Vector store contains no rows"
+            );
+        }
+        long compatible = 0;
+        long contentMismatch = 0;
+        long invalid = 0;
+        long invalidPackaged = 0;
+        long outOfScope = 0;
+        long matched = 0;
+        for (VectorEntry entry : snapshot) {
+            boolean usable = EmbeddingChecks.isUsable(entry.embedding());
+            if (!usable) {
+                invalid++;
+            }
+            String expectedContent = approved.get(entry.document().getId());
+            if (expectedContent == null) {
+                outOfScope++;
+                continue;
+            }
+            matched++;
+            if (!usable) {
+                invalidPackaged++;
+            }
+            if (!expectedContent.equals(entry.document().getContent())) {
+                contentMismatch++;
+            } else if (usable) {
+                compatible++;
+            }
+        }
+        return VectorIndexReport.classify(
+                "memory",
+                null,
+                null,
+                packagedRunbooks,
+                packagedChunks,
+                snapshot.size(),
+                compatible,
+                0,
+                0,
+                0,
+                contentMismatch,
+                invalid,
+                outOfScope,
+                matched,
+                invalidPackaged
+        );
     }
 
     private List<RetrievalResult> rank(float[] queryEmbedding, int topK, List<VectorEntry> snapshot,
