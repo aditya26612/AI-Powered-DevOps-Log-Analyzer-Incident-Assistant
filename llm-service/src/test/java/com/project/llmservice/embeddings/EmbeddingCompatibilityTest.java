@@ -120,4 +120,15 @@ class EmbeddingCompatibilityTest {
         assertThrows(IllegalArgumentException.class,
                 () -> new OllamaEmbeddingModelProvider(model, identity, Duration.ZERO));
     }
+
+    @Test
+    void embeddingChecksIsUsableMatchesRequireUsable() {
+        assertFalse(EmbeddingChecks.isUsable(null));
+        assertFalse(EmbeddingChecks.isUsable(new float[0]));
+        assertFalse(EmbeddingChecks.isUsable(new float[]{0f, -0.0f}));
+        assertFalse(EmbeddingChecks.isUsable(new float[]{Float.NaN, 1f}));
+        assertFalse(EmbeddingChecks.isUsable(new float[]{Float.POSITIVE_INFINITY}));
+        assertTrue(EmbeddingChecks.isUsable(new float[]{Float.MIN_VALUE}));
+        assertTrue(EmbeddingChecks.isUsable(new float[]{0.2f, -0.5f}));
+    }
 }
